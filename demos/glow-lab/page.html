@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>جلو لاب | Glow Lab — عناية بالبشرة صباح ومساء</title>
+<meta name="description" content="سيرومات وكريمات ليلية وواقي شمس تناسب جو الإمارات. اختبار بشرة مجاني وروتين صباح ومساء. ديمو متجر من Fakhry Studio.">
+<meta name="theme-color" content="#1d1a3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%231d1a3a'/%3E%3Ccircle cx='20' cy='20' r='8' fill='%23f2c7a8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@8ddd60f9c696e503a8e39481d13040fe63d48ffe/demos/glow-lab/assets/pm-hero.webp">
+<style>
+html,body{background:#1d1a3a;overflow-x:clip}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--k:1;--sink:0px;--ease:cubic-bezier(.22,1,.36,1);--hd:70px;
+--am-bg:#f6e3d4;--am-ink:#3a2219;--pm-bg:#1d1a3a;--pm-ink:#f1e9f7;
+--ink:color-mix(in oklab,var(--am-ink),var(--pm-ink) calc(var(--k)*100%));
+--bgk:color-mix(in oklab,var(--am-bg),var(--pm-bg) calc(var(--k)*100%));
+--acc:color-mix(in oklab,#d9784f,#b9a2ff calc(var(--k)*100%));
+--cream:#fbf5ef;--paper:#f6eee7;--plum:#2a1f45;--peach:#f2c7a8;--rose:#d9784f;--mute:#7b6c74;--line:rgba(42,31,69,.12)}
+body{font-family:"Readex Pro",system-ui,sans-serif;color:var(--plum);background:var(--cream);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+img{display:block;max-width:100%}
+.ser{font-family:"Instrument Serif",serif;font-weight:400}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skip{position:fixed;top:-60px;right:16px;z-index:999;background:var(--plum);color:#fff;padding:10px 16px;border-radius:30px}.skip:focus{top:12px}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 36px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 26px;border-radius:40px;background:var(--plum);color:#fff;font-weight:500;font-size:15px;transition:transform .35s var(--ease),background .3s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.98)}
+.btn.lt{background:#fff;color:var(--plum)}.btn.ln{background:transparent;box-shadow:inset 0 0 0 1px currentColor;color:inherit}
+.btn.peach{background:var(--peach);color:var(--plum)}
+.btn.sm{height:40px;padding:0 16px;font-size:14px}.btn.full{width:100%}
+.kick{font-size:13px;letter-spacing:.02em;color:var(--rose);font-weight:500}
+h2.t{font-weight:500;font-size:clamp(30px,3.6vw,52px);line-height:1.18;letter-spacing:-.01em;text-wrap:balance}
+.lead{color:var(--mute);font-size:17px;max-width:540px}
+
+/* header */
+.hd{position:fixed;inset:14px 14px auto;z-index:60;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 10px;border-radius:40px;transition:background .4s,box-shadow .4s,color .4s;color:var(--hc,var(--ink))}
+.hd.solid{background:rgba(251,245,239,.86);backdrop-filter:blur(14px);box-shadow:0 8px 30px -18px rgba(42,31,69,.4);--hc:var(--plum)}
+.logo{display:flex;align-items:center;gap:9px;font-weight:600;font-size:18px;padding:0 10px}
+.logo i{width:22px;height:22px;border-radius:50%;background:currentColor;position:relative}.logo i:after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--peach)}
+.nav{display:flex;gap:28px;font-size:15px}.nav a{opacity:.8}.nav a:hover,.nav a[aria-current=page]{opacity:1}
+.nav a[aria-current=page]{text-decoration:underline;text-underline-offset:6px}
+.hact{display:flex;gap:4px}
+.tb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;position:relative;transition:background .3s}.tb:hover{background:rgba(127,127,127,.15)}
+.cnt{position:absolute;top:4px;left:2px;min-width:18px;height:18px;border-radius:9px;background:var(--rose);color:#fff;font-size:11px;display:grid;place-items:center;padding:0 4px}
+.cnt:empty{display:none}
+.cnt.pop{animation:pop .5s var(--ease)}@keyframes pop{40%{transform:scale(1.5)}}
+.burger{display:none}
+
+/* HERO (lumen-roof style) */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;isolation:isolate;background:var(--bgk);color:var(--ink)}
+.sky{position:absolute;inset:0;z-index:0}
+.sky img{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;object-position:50% 50%}
+.sky .pm{opacity:var(--k)}
+.scene{position:absolute;inset:0;z-index:1;transform:translate3d(0,var(--sink),0);will-change:transform}
+.scene img{position:absolute;left:50%;bottom:-2vh;width:min(62vw,700px);height:auto;transform:translateX(-50%);filter:drop-shadow(0 30px 40px rgba(0,0,0,.18))}
+.scene .pm{opacity:0}.scene.night .pm{opacity:1}.scene.night .am{opacity:0}
+.scene .pm{width:min(64vw,760px);bottom:2vh}.scene .am{width:min(40vw,520px);bottom:-12vh}
+#fog{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.htx{position:absolute;inset:calc(var(--hd) + 40px) 0 auto;z-index:3;text-align:center;padding:0 20px}
+.htx .kick{color:var(--acc)}
+.htx h1{font-weight:400;font-size:clamp(44px,6.6vw,104px);line-height:1.02;letter-spacing:-.02em;margin:10px auto 14px;max-width:1000px;text-wrap:balance}
+.htx h1 .ser{font-style:italic;font-size:1.06em}
+.htx p{font-size:17px;max-width:520px;margin:0 auto 22px;opacity:.82}
+.hcta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hcta .btn{background:var(--ink);color:var(--bgk)}
+.hcta .btn.ln{background:transparent;color:var(--ink)}
+.tog{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:4;display:flex;padding:5px;border-radius:40px;background:rgba(255,255,255,.16);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 20px 40px -20px rgba(0,0,0,.4)}
+.tog button{height:46px;padding:0 22px;border-radius:30px;display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink);position:relative;z-index:1;transition:color .4s}
+.tog .pill{position:absolute;top:5px;bottom:5px;width:calc(50% - 5px);right:5px;border-radius:30px;background:var(--ink);transition:transform .7s var(--ease)}
+.tog[data-m=pm] .pill{transform:translateX(-100%)}
+.tog button[aria-pressed=true]{color:var(--bgk)}
+.hside{position:absolute;bottom:34px;z-index:3;font-size:13px;color:var(--ink);opacity:.8;max-width:220px}
+.hside.r{right:36px}.hside.l{left:36px;text-align:left}
+.hside b{display:block;font-size:22px;font-weight:500;opacity:1}
+
+/* routine strip */
+.rout{background:var(--bgk);color:var(--ink);padding:70px 0 90px;transition:none}
+.rsteps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.rs{border-radius:24px;padding:20px;background:color-mix(in oklab,var(--bgk),var(--ink) 7%);position:relative;overflow:hidden;cursor:pointer;transition:transform .5s var(--ease)}
+.rs:hover{transform:translateY(-6px)}
+.rs .n{font-family:"Instrument Serif";font-size:44px;line-height:1;opacity:.5}
+.rs img{height:150px;width:auto;margin:6px auto 12px;object-fit:contain;transition:transform .6s var(--ease)}
+.rs:hover img{transform:rotate(-6deg) scale(1.05)}
+.rs h3{font-weight:500;font-size:17px}.rs p{font-size:13px;opacity:.7}
+.rs .pr{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.rs .add{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--bgk);display:grid;place-items:center}
+.rbar{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.bundle{display:flex;align-items:center;gap:14px;border-radius:40px;padding:6px 6px 6px 18px;background:color-mix(in oklab,var(--bgk),var(--ink) 8%)}
+.bundle s{opacity:.5;font-size:14px}
+.bundle .btn{background:var(--ink);color:var(--bgk)}
+
+/* marquee */
+.mq{background:var(--plum);color:var(--peach);overflow:hidden;padding:16px 0;white-space:nowrap;font-size:18px}
+.mq div{display:inline-flex;gap:40px;animation:mq 34s linear infinite;padding-right:40px}
+.mq span{display:inline-flex;gap:40px;align-items:center}.mq span:after{content:"✦";opacity:.6}
+@keyframes mq{to{transform:translateX(50%)}}
+
+/* tagline reveal */
+.tag{padding:150px 0;background:var(--cream)}
+.tag p{font-weight:400;font-size:clamp(30px,4.2vw,62px);line-height:1.3;max-width:1100px;margin:0 auto;text-align:center;text-wrap:balance}
+.tag p span{color:rgba(42,31,69,.18);transition:color .5s var(--ease)}
+.tag p span.on{color:var(--plum)}.tag p span.a.on{color:var(--rose)}
+
+/* shop */
+.sec{padding:110px 0}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{height:40px;padding:0 16px;border-radius:30px;border:1px solid var(--line);font-size:14px;background:#fff;transition:all .3s}
+.chip[aria-pressed=true]{background:var(--plum);color:#fff;border-color:var(--plum)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#fff;border-radius:26px;padding:14px;position:relative;transition:transform .5s var(--ease),box-shadow .5s}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(42,31,69,.35)}
+.card .ph{aspect-ratio:1;border-radius:18px;display:grid;place-items:center;overflow:hidden;position:relative}
+.card .ph img{max-height:76%;max-width:70%;object-fit:contain;transition:transform .7s var(--ease)}
+.card:hover .ph img{transform:scale(1.08) rotate(-4deg)}
+.card .tg{position:absolute;top:10px;right:10px;font-size:11px;padding:3px 10px;border-radius:20px;background:rgba(255,255,255,.8)}
+.card .tm{position:absolute;top:10px;left:10px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.8);font-size:13px}
+.card h3{font-weight:500;font-size:16px;margin-top:12px;line-height:1.4}
+.card .ds{font-size:13px;color:var(--mute)}
+.card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.card .ft b{font-weight:500}
+.card .add{width:40px;height:40px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;transition:transform .3s}
+.card .add:hover{transform:rotate(90deg)}
+.stars{color:#e0a43f;font-size:12px;letter-spacing:1px}
+.srch{position:relative;max-width:320px;flex:1}
+.srch input{width:100%;height:46px;border-radius:30px;border:1px solid var(--line);background:#fff;padding:0 44px 0 16px}
+.srch svg{position:absolute;right:14px;top:13px;opacity:.5}
+.empty{grid-column:1/-1;text-align:center;padding:60px 0;color:var(--mute)}
+
+/* editorial */
+.edit{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--peach);border-radius:36px;overflow:hidden}
+.edit .im{position:relative;min-height:600px}
+.edit .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.edit .tx{padding:60px}
+.ing{display:grid;gap:10px;margin-top:26px}
+.ing button{display:flex;justify-content:space-between;align-items:center;text-align:right;padding:16px 20px;border-radius:18px;background:rgba(255,255,255,.45);transition:background .3s}
+.ing button[aria-expanded=true]{background:#fff}
+.ing .bd{display:none;font-size:14px;color:var(--mute);padding:0 20px 6px}
+.ing button[aria-expanded=true]+.bd{display:block}
+.ing b{font-weight:500;font-size:17px}
+
+/* quiz teaser */
+.qz{background:var(--plum);color:#fff;border-radius:36px;padding:60px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.qz:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(242,199,168,.45),transparent 70%);left:-80px;top:-120px}
+.qz .ser{font-size:clamp(60px,8vw,120px);line-height:.9;color:var(--peach)}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{background:#fff;border-radius:26px;padding:26px}
+.rev p{font-size:17px;margin:12px 0 18px}.rev small{color:var(--mute)}
+
+.faq details{border-bottom:1px solid var(--line);padding:20px 0}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:500;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none;transition:transform .4s var(--ease)}
+.faq details[open] summary i{transform:rotate(45deg);background:var(--plum);color:#fff}
+.faq p{color:var(--mute);margin-top:10px}
+
+footer.ft{background:var(--plum);color:rgba(255,255,255,.7);padding:80px 0 120px;margin-top:40px}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.4fr;gap:40px}
+.ft h4{color:#fff;font-weight:500;margin-bottom:10px}.ft li{list-style:none;margin:6px 0}.ft a:hover{color:#fff}
+.nl{display:flex;gap:8px;margin-top:10px}.nl input{flex:1;height:46px;border-radius:30px;border:0;padding:0 16px;color:var(--plum);min-width:0}
+.ft .big{font-family:"Instrument Serif";font-size:clamp(70px,16vw,240px);line-height:.85;color:var(--peach);text-align:center;margin-top:50px;direction:ltr}
+.legal{border-top:1px solid rgba(255,255,255,.12);margin-top:26px;padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px}
+
+/* views */
+.view{display:none}.view.on{display:block}
+.page{padding:calc(var(--hd) + 60px) 0 100px;min-height:100vh}
+.page h1{font-weight:400;font-size:clamp(40px,5vw,76px);line-height:1.05;letter-spacing:-.02em;margin-bottom:12px}
+.crumb{font-size:14px;color:var(--mute);margin-bottom:14px}.crumb a{text-decoration:underline;text-underline-offset:3px;color:var(--plum)}
+.pd{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:start}
+.pd .gal{border-radius:32px;aspect-ratio:1;display:grid;place-items:center;position:sticky;top:100px;overflow:hidden}
+.pd .gal img{max-height:70%;max-width:60%;object-fit:contain;animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-14px) rotate(-2deg)}}
+.opts{display:flex;gap:8px;margin:8px 0 18px}
+.opts button{height:44px;padding:0 18px;border-radius:30px;border:1px solid var(--line);background:#fff}
+.opts button[aria-pressed=true]{background:var(--plum);color:#fff}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:30px;background:#fff;height:50px}
+.qty button{width:44px;height:48px}.qty span{min-width:28px;text-align:center}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:30px}
+.tabs button{padding:12px 16px;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--mute)}
+.tabs button[aria-selected=true]{border-color:var(--plum);color:var(--plum);font-weight:500}
+.tabp{padding:16px 0;color:var(--mute)}
+.ingc{display:flex;flex-wrap:wrap;gap:6px}.ingc span{background:var(--paper);border-radius:20px;padding:4px 12px;font-size:13px;color:var(--plum)}
+
+/* quiz */
+.qwrap{max-width:780px;margin:0 auto}
+.qprog{height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin:24px 0 30px}.qprog i{display:block;height:100%;background:var(--rose);transition:width .6s var(--ease)}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qopts button{padding:22px;border-radius:22px;background:#fff;border:1px solid var(--line);text-align:right;transition:all .3s}
+.qopts button:hover{border-color:var(--plum)}
+.qopts button b{display:block;font-weight:500;font-size:18px}.qopts button small{color:var(--mute)}
+.qopts button[aria-pressed=true]{background:var(--plum);color:#fff}.qopts button[aria-pressed=true] small{color:rgba(255,255,255,.7)}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin:20px 0}
+
+/* drawer cart */
+.ov{position:fixed;inset:0;background:rgba(29,26,58,.45);opacity:0;pointer-events:none;transition:opacity .4s;z-index:80}
+.ov.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(440px,100%);background:var(--cream);z-index:90;transform:translateX(-102%);transition:transform .6s var(--ease);display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+.db{flex:1;overflow:auto;padding:16px 22px}
+.df{padding:18px 22px;border-top:1px solid var(--line);background:#fff}
+.ship{font-size:13px;margin-bottom:8px}.shipb{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-bottom:14px}.shipb i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--peach));transition:width .6s var(--ease)}
+.ci{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ci .ph{width:72px;height:72px;border-radius:16px;display:grid;place-items:center}.ci .ph img{max-height:80%;max-width:70%}
+.ci h4{font-weight:500;font-size:15px}.ci small{color:var(--mute)}
+.ci .q{display:inline-flex;align-items:center;gap:6px;margin-top:4px;border:1px solid var(--line);border-radius:20px}.ci .q button{width:28px;height:28px}
+.tot div{display:flex;justify-content:space-between;font-size:14px;margin:4px 0}.tot .g{font-size:18px;font-weight:500;margin-top:8px}
+.promo{display:flex;gap:8px;margin:10px 0}.promo input{flex:1;height:42px;border-radius:30px;border:1px solid var(--line);padding:0 14px;min-width:0}
+
+/* checkout */
+.co{display:grid;grid-template-columns:1fr 400px;gap:40px;align-items:start}
+.co>*{min-width:0}
+.box{background:#fff;border-radius:26px;padding:26px;margin-bottom:16px}
+.box h3{font-weight:500;margin-bottom:14px}
+.fld{margin-bottom:12px}.fld label{display:block;font-size:13px;font-weight:500;margin-bottom:5px}
+.inp,.sel{width:100%;height:50px;border-radius:14px;border:1px solid var(--line);background:var(--cream);padding:0 14px;font-size:15px}
+.inp:focus,.sel:focus{outline:none;border-color:var(--plum)}
+.inp[aria-invalid=true]{border-color:#c4472b}
+.err{color:#b23d22;font-size:13px;min-height:16px;margin-top:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rad{display:grid;gap:8px}
+.rad label{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);cursor:pointer}
+.rad label:has(input:checked){border-color:var(--plum);background:var(--paper)}
+.rad input{accent-color:var(--plum);width:18px;height:18px}
+.note{background:var(--paper);border-radius:14px;padding:12px 14px;font-size:13px;margin-top:10px}
+.ok{text-align:center;padding:40px 20px}.ok svg{width:80px;height:80px;margin:0 auto 16px;stroke:var(--rose);fill:none;stroke-width:1.4}
+.trk{display:flex;justify-content:center;gap:0;margin:26px auto;max-width:520px}
+.trk div{flex:1;text-align:center;font-size:12px;color:var(--mute);position:relative;padding-top:24px}
+.trk div:before{content:"";position:absolute;top:6px;right:50%;width:12px;height:12px;margin-right:-6px;border-radius:50%;background:var(--line)}
+.trk div.on{color:var(--plum)}.trk div.on:before{background:var(--rose);box-shadow:0 0 0 5px rgba(217,120,79,.2)}
+
+.mm{position:fixed;inset:0;z-index:100;background:var(--plum);color:#fff;padding:20px 24px 40px;display:flex;flex-direction:column;transform:translateY(-100%);transition:transform .7s var(--ease);visibility:hidden}
+.mm.open{transform:none;visibility:visible}
+.mm nav{display:flex;flex-direction:column;margin-top:40px}
+.mm nav a{font-size:40px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12);opacity:0;transform:translateY(24px);transition:all .5s var(--ease)}
+.mm.open nav a{opacity:1;transform:none}
+.toast{position:fixed;top:84px;left:50%;transform:translate(-50%,-20px);background:var(--plum);color:#fff;padding:12px 20px;border-radius:30px;font-size:14px;opacity:0;pointer-events:none;transition:all .4s var(--ease);z-index:200;display:flex;gap:10px;align-items:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.demo{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:12px;background:rgba(29,26,58,.92);backdrop-filter:blur(10px);color:#fff;border-radius:30px;padding:6px 6px 6px 16px;font-size:13px;white-space:nowrap}
+.demo a{background:#25d366;color:#08311a;font-weight:600;padding:8px 14px;border-radius:24px}
+.home .demo{bottom:96px}
+[data-r]{opacity:0;transform:translateY(32px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+[data-r].in{opacity:1;transform:none}
+
+@media (max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}.rsteps{grid-template-columns:repeat(2,1fr)}.edit,.qz,.pd,.co{grid-template-columns:1fr}.edit .im{min-height:420px}.revs{grid-template-columns:1fr}.pd .gal{position:static}.fgrid{grid-template-columns:1fr 1fr}.hside{display:none}}
+@media (max-width:700px){
+ :root{--hd:62px}
+ .wrap{padding:0 18px}
+ .hd{inset:10px 10px auto;height:52px}
+ .nav{display:none}.burger{display:grid}
+ .htx{inset:calc(var(--hd) + 28px) 0 auto}
+ .htx h1{font-size:44px}.htx p{font-size:15px;margin-bottom:16px}
+ .scene img{width:118vw;bottom:2vh}.scene .pm{width:124vw;bottom:8vh}.scene .am{width:78vw;bottom:-6vh}
+ .tog{bottom:20px}.tog button{padding:0 16px;height:44px}
+ .home .demo{bottom:84px}
+ .rout{padding:56px 0 70px}
+ .rsteps{gap:10px}.rs{padding:14px;border-radius:20px}.rs img{height:110px}.rs .n{font-size:32px}
+ .tag{padding:100px 0}
+ .sec{padding:76px 0}
+ .grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:10px;border-radius:20px}.card h3{font-size:14px}
+ .edit .tx,.qz{padding:30px 22px}.edit{border-radius:26px}
+ .qopts{grid-template-columns:1fr}
+ .two{grid-template-columns:1fr}
+ .demo span{display:none}.demo{padding:6px}
+ .page{padding-top:calc(var(--hd) + 36px)}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01ms!important}[data-r]{opacity:1;transform:none}}
+</style>
+</head>
+<body class="home">
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="hd" id="hd">
+ <a class="logo" href="#/" aria-label="جلو لاب، الرئيسية"><i></i>جلو لاب</a>
+ <nav class="nav" aria-label="القائمة"><a href="#/" data-v="home">الرئيسية</a><a href="#/shop" data-v="shop">المتجر</a><a href="#/quiz" data-v="quiz">اختبار البشرة</a><a href="#/shop?c=set" data-v="sets">الروتين الكامل</a></nav>
+ <div class="hact"><a class="tb" href="#/shop" aria-label="بحث"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a><button class="tb" id="cartB" aria-label="السلة"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8zM9 8a3 3 0 0 1 6 0"/></svg><span class="cnt" id="cnt"></span></button><button class="tb burger" id="burger" aria-label="القائمة"><svg class="i" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16"/></svg></button></div>
+</header>
+
+<main id="main">
+<div class="view" id="v-home">
+ <section class="hero" id="hero" aria-label="روتين صباح ومساء">
+  <div class="sky"><img class="am" src="https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@8ddd60f9c696e503a8e39481d13040fe63d48ffe/demos/glow-lab/assets/am-sky.webp" alt=""><img class="pm" src="https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@8ddd60f9c696e503a8e39481d13040fe63d48ffe/demos/glow-lab/assets/pm-sky.webp" alt=""></div>
+  <div class="scene night" id="scene"><img class="am" src="https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@8ddd60f9c696e503a8e39481d13040fe63d48ffe/demos/glow-lab/assets/am-hero.webp" alt="سيروم فيتامين C على حجر ترافرتين"><img class="pm" src="https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@8ddd60f9c696e503a8e39481d13040fe63d48ffe/demos/glow-lab/assets/pm-hero.webp" alt="كريم الليل بالبيبتيد على حجر داكن"></div>
+  <canvas id="fog" aria-hidden="true"></canvas>
+  <div class="htx">
+   <span class="kick" id="hk">روتين المساء · ٤ خطوات</span>
+   <h1 id="ht">بشرتك ترتاح <span class="ser">بالليل</span><br>وتشكرك الصبح.</h1>
+   <p id="hp">ريتينول لطيف وببتيدات تشتغل وأنتي نايمة. مجرّبة على بشرة الخليج ومناسبة للمكيّف والشمس.</p>
+   <div class="hcta"><a class="btn" href="#/quiz">سوّي اختبار البشرة</a><a class="btn ln" href="#/shop">تسوّقي</a></div>
+  </div>
+  <div class="hside r"><b class="num" id="hs1">94%</b><span id="hs2">قالوا إن بشرتهم صارت أنعم بعد ٤ أسابيع</span></div>
+  <div class="hside l"><b class="num">4.8 ★</b>من ٣٬٢١٧ تقييم</div>
+  <div class="tog" id="tog" data-m="pm" role="group" aria-label="اختاري الوقت"><span class="pill"></span><button data-m="am" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>الصباح</button><button data-m="pm" aria-pressed="true"><svg class="i" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>المساء</button></div>
+ </section>
+
+ <section class="rout" id="rout" aria-labelledby="hr"><div class="wrap">
+  <div class="rbar"><div><span class="kick" style="color:var(--acc)" id="rk">روتين المساء</span><h2 class="t" id="hr" style="margin-top:6px">٤ خطوات. ٥ دقايق.</h2></div><div class="bundle"><span>الروتين كامل <s class="num" id="bOld"></s> <b class="num" id="bNew"></b></span><button class="btn sm" id="bAdd">أضيفي الروتين</button></div></div>
+  <div class="rsteps" id="rsteps"></div>
+ </div></section>
+
+ <div class="mq" aria-hidden="true"><div><span>توصيل نفس اليوم في دبي</span><span>شحن مجاني فوق ٢٠٠ د.إ</span><span>بدون عطور مضافة</span><span>مجرّب على البشرة الحساسة</span><span>حلال ونباتي</span><span>توصيل نفس اليوم في دبي</span><span>شحن مجاني فوق ٢٠٠ د.إ</span><span>بدون عطور مضافة</span><span>مجرّب على البشرة الحساسة</span><span>حلال ونباتي</span></div></div>
+
+ <section class="tag" aria-label="فلسفتنا"><div class="wrap"><p id="tagp">ما نبيع وعود. نبيع <span class="a">مكوّنات بنسب صحيحة</span>، مكتوبة على العلبة، تشتغل مع <span class="a">شمس الإمارات</span> مو ضدها.</p></div></section>
+
+ <section class="sec" aria-labelledby="hsh" style="padding-top:20px"><div class="wrap">
+  <div class="shead"><div><span class="kick">الأكثر مبيعاً</span><h2 class="t" id="hsh">اختاري حسب بشرتك</h2></div><div class="chips" id="chipsH"></div></div>
+  <div class="grid" id="gridH"></div>
+  <div style="text-align:center;margin-top:30px"><a class="btn ln" href="#/shop">كل المنتجات</a></div>
+ </div></section>
+
+ <section class="sec" style="padding-top:0"><div class="wrap"><div class="edit" data-r>
+  <div class="im"><img src="https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@8ddd60f9c696e503a8e39481d13040fe63d48ffe/demos/glow-lab/assets/face.webp" alt="بشرة صحية ولامعة" loading="lazy"></div>
+  <div class="tx"><span class="kick" style="color:var(--plum)">داخل العلبة</span><h2 class="t" style="margin:8px 0">أربع مكونات، بدون حشو.</h2><p class="lead" style="color:#5e4a50">اضغطي على أي مكوّن وشوفي ليش حطيناه وبأي نسبة.</p>
+   <div class="ing" id="ing"></div></div>
+ </div></div></section>
+
+ <section class="sec" style="padding-top:0"><div class="wrap"><div class="qz" data-r>
+  <div style="position:relative"><span class="ser">٦٠ ثانية</span><h2 class="t" style="margin:12px 0">مو متأكدة شو يناسبك؟</h2><p style="opacity:.75;max-width:440px">٣ أسئلة بس، ونطلع لك روتين صباح ومساء مع خصم ١٥٪ على الطقم.</p></div>
+  <div style="position:relative;display:grid;gap:10px"><a class="btn peach" href="#/quiz">ابدئي الاختبار</a><a class="btn ln" href="#/shop" style="color:#fff">أعرف بشرتي، خذني للمتجر</a></div>
+ </div></div></section>
+
+ <section class="sec" style="padding-top:0" aria-labelledby="hrv"><div class="wrap">
+  <span class="kick">قالوا عنا</span><h2 class="t" id="hrv" style="margin:6px 0 30px">بشرة حقيقية، كلام حقيقي.</h2>
+  <div class="revs"><div class="rev" data-r><span class="stars">★★★★★</span><p>«السيروم خفيف وما يلمّع تحت الشيلة. بعد شهر الكلف خف بشكل واضح.»</p><small>شما · أبوظبي · بشرة مختلطة</small></div><div class="rev" data-r><span class="stars">★★★★★</span><p>«أول ريتينول ما يقشّر وجهي. بديت مرتين بالأسبوع زي ما قالوا.»</p><small>ريم · دبي · بشرة حساسة</small></div><div class="rev" data-r><span class="stars">★★★★☆</span><p>«الواقي ما يخلي طبقة بيضا، والتوصيل وصل نفس اليوم.»</p><small>نورة · الشارقة · بشرة دهنية</small></div></div>
+ </div></section>
+
+ <section class="sec faq" style="padding-top:0"><div class="wrap" style="max-width:900px"><h2 class="t" style="margin-bottom:20px">أسئلة متكررة</h2>
+  <details><summary>المنتجات حلال؟<i><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i></summary><p>إيه، كل المنتجات بدون كحول إيثيلي ولا مكونات حيوانية.</p></details>
+  <details><summary>أقدر أستخدم الريتينول وأنا حامل؟<i><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i></summary><p>لا. وقفي الريتينول خلال الحمل والرضاعة، واستشيري طبيبتك.</p></details>
+  <details><summary>متى يوصل طلبي؟<i><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i></summary><p>دبي نفس اليوم لو طلبتي قبل ٢ الظهر. باقي الإمارات خلال يوم إلى يومين.</p></details>
+  <details><summary>أقدر أرجّع المنتج؟<i><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i></summary><p>خلال ١٤ يوم لو المنتج ما انفتح، أو لو صار لك تحسس نرجّع لك المبلغ كامل.</p></details>
+ </div></section>
+</div>
+
+<div class="view" id="v-shop"><div class="page"><div class="wrap">
+ <div class="crumb"><a href="#/">الرئيسية</a> / المتجر</div><h1>المتجر</h1>
+ <div class="shead" style="margin-top:20px"><div class="chips" id="chipsC"></div><label class="srch"><span class="sr">ابحثي</span><input id="q" type="search" placeholder="سيروم، واقي، ريتينول…"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></label></div>
+ <div class="chips" id="chipsK" style="margin:-14px 0 24px"></div>
+ <div class="grid" id="gridS"></div>
+</div></div></div>
+
+<div class="view" id="v-p"><div class="page"><div class="wrap" id="pIn"></div></div></div>
+
+<div class="view" id="v-quiz"><div class="page"><div class="wrap qwrap" id="qIn"></div></div></div>
+
+<div class="view" id="v-checkout"><div class="page"><div class="wrap" id="coIn"></div></div></div>
+</main>
+
+<footer class="ft"><div class="wrap">
+ <div class="fgrid"><div><span class="logo" style="color:#fff;padding:0"><i></i>جلو لاب</span><p style="margin-top:10px;max-width:320px">عناية بالبشرة مصممة لجو الإمارات. علامة تجريبية.</p></div>
+ <div><h4>المتجر</h4><ul><li><a href="#/shop?c=serum">سيرومات</a></li><li><a href="#/shop?c=moist">مرطبات</a></li><li><a href="#/shop?c=spf">واقي شمس</a></li><li><a href="#/shop?c=set">الروتين الكامل</a></li></ul></div>
+ <div><h4>مساعدة</h4><ul><li><a href="#/quiz">اختبار البشرة</a></li><li><a href="https://wa.me/971588563303" target="_blank" rel="noopener">واتساب</a></li><li><a href="#/" data-faq>الأسئلة</a></li></ul></div>
+ <div><h4>خصم ١٠٪ على أول طلب</h4><form class="nl" id="nl" novalidate><label class="sr" for="nle">البريد</label><input id="nle" type="email" placeholder="بريدك" dir="ltr"><button class="btn peach sm" type="submit">اشتركي</button></form><p class="err" id="nleE" style="color:#ffb39a"></p></div></div>
+ <div class="big">glow lab</div>
+ <div class="legal"><span>© ٢٠٢٦ جلو لاب. موقع تجريبي.</span><span><a href="#/">الخصوصية</a> · <a href="#/">الشروط</a></span></div>
+</div></footer>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="cart" aria-hidden="true" role="dialog" aria-modal="true" aria-label="السلة"><div class="dh"><b style="font-weight:500;font-size:18px">سلتك</b><button class="tb" data-close aria-label="إغلاق"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="db" id="cartB2"></div><div class="df" id="cartF"></div></aside>
+<div class="mm" id="mm" role="dialog" aria-modal="true" aria-label="القائمة"><div style="display:flex;justify-content:space-between;align-items:center"><span class="logo" style="padding:0"><i></i>جلو لاب</span><button class="tb" data-close aria-label="إغلاق"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><nav><a href="#/">الرئيسية</a><a href="#/shop">المتجر</a><a href="#/quiz">اختبار البشرة</a><a href="#/shop?c=set">الروتين الكامل</a></nav><a class="btn peach full" style="margin-top:auto" href="#/quiz">ابدئي الاختبار</a></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="demo"><span>هذا موقع تجريبي من Fakhry Studio</span><a href="https://wa.me/971588563303?text=%D8%A3%D8%A8%D9%8A%20%D9%85%D9%88%D9%82%D8%B9%20%D9%85%D8%AB%D9%84%20%D8%AC%D9%84%D9%88%20%D9%84%D8%A7%D8%A8" target="_blank" rel="noopener">اطلب موقع مثله</a></div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id),QA=(s,r=document)=>[...r.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,A='https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@8ddd60f9c696e503a8e39481d13040fe63d48ffe/demos/glow-lab/assets/',ar=n=>n.toLocaleString('en-US');
+const P=[
+ {id:'serum',n:'سيروم فيتامين C ١٥٪',d:'نضارة وتوحيد اللون',pr:149,c:'serum',t:'am',k:['dull','spots'],bg:'#fbe3cf',r:4.9,rv:1204,ing:['فيتامين C مستقر ١٥٪','فيتامين E','حمض الفيروليك'],use:'٣ إلى ٤ قطرات الصبح بعد الغسول، وبعدها مرطب وواقي.'},
+ {id:'cleanser',n:'غسول الشوفان اللطيف',d:'ينظّف بدون شد',pr:79,c:'clean',t:'both',k:['sens','dry'],bg:'#eef0f2',r:4.8,rv:842,ing:['شوفان غروي','سيراميد','جلسرين'],use:'كمية صغيرة على بشرة مبلولة، دلّكي دقيقة واشطفي.'},
+ {id:'jelly',n:'جل مرطب بالصبار',d:'ترطيب خفيف للبشرة الدهنية',pr:119,c:'moist',t:'am',k:['oily','hydra'],bg:'#fbe7ea',r:4.7,rv:611,ing:['صبار ٤٠٪','حمض الهيالورونيك','نياسيناميد ٢٪'],use:'طبقة خفيفة بعد السيروم صباحاً ومساءً.'},
+ {id:'spf',n:'واقي شمس SPF 50 شفاف',d:'بدون أثر أبيض',pr:99,c:'spf',t:'am',k:['all','spots'],bg:'#fde6d6',r:4.9,rv:1890,ing:['فلاتر حديثة واسعة الطيف','نياسيناميد','ماء مقاوم'],use:'آخر خطوة الصبح. جددي كل ساعتين لو أنتي برا.'},
+ {id:'toner',n:'تونر ماء الورد الطائفي',d:'يهدّي ويرطّب',pr:89,c:'toner',t:'both',k:['sens','hydra'],bg:'#fbe9ec',r:4.6,rv:403,ing:['ماء ورد طائفي','بانثينول','ألانتوين'],use:'على قطنة أو بالكف بعد الغسول.'},
+ {id:'night',n:'كريم الليل بالببتيد',d:'شد ومرونة وأنتي نايمة',pr:189,c:'moist',t:'pm',k:['aging','dry'],bg:'#e9e2f2',r:4.8,rv:732,ing:['٥ ببتيدات','سكوالين','زبدة الشيا'],use:'آخر خطوة بالليل، على الوجه والرقبة.'},
+ {id:'retinol',n:'زيت الريتينول ٠٫٢٪',d:'للخطوط والحبوب، لطيف',pr:169,c:'serum',t:'pm',k:['aging','acne'],bg:'#f6e6d4',r:4.7,rv:529,ing:['ريتينول مغلّف ٠٫٢٪','باكوتشيول','زيت السكوالين'],use:'ابدئي مرتين بالأسبوع بالليل، وزيدي تدريجياً.'},
+ {id:'clay',n:'ماسك الطين الأخضر',d:'للمسام والدهون',pr:109,c:'mask',t:'pm',k:['oily','acne'],bg:'#e5ede6',r:4.6,rv:318,ing:['طين كاولين','شاي أخضر','زنك'],use:'مرة إلى مرتين بالأسبوع لمدة ١٠ دقايق.'},
+ {id:'balm',n:'بلسم الشفايف بالعسل',d:'لشفايف المكيّف',pr:39,c:'lips',t:'both',k:['dry'],bg:'#f6ecd7',r:4.9,rv:956,ing:['عسل سدر','شمع العسل','زيت اللوز'],use:'كل ما حسيتي بجفاف.'}
+];
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const ROUT={am:['cleanser','serum','jelly','spf'],pm:['cleanser','toner','retinol','night']};
+const CAT=[['all','الكل'],['serum','سيرومات'],['moist','مرطبات'],['spf','واقي شمس'],['clean','غسول وتونر'],['mask','ماسكات'],['set','الروتين الكامل']];
+const CON=[['','كل المشاكل'],['dull','بهتان'],['spots','كلف وبقع'],['acne','حبوب'],['aging','خطوط'],['dry','جفاف'],['oily','دهون'],['sens','حساسية']];
+const COPY={
+ am:{k:'روتين الصباح · ٤ خطوات',h:'نوّري وجهك <span class="ser">الصبح</span><br>واحميه من الشمس.',p:'فيتامين C وواقي SPF 50 ما يلمّع تحت الشيلة. خفيف، يمتص بسرعة، ويكمّل معك لين المغرب.',s1:'+38%',s2:'نضارة أكثر خلال ٤ أسابيع (اختبار داخلي)',rk:'روتين الصباح'},
+ pm:{k:'روتين المساء · ٤ خطوات',h:'بشرتك ترتاح <span class="ser">بالليل</span><br>وتشكرك الصبح.',p:'ريتينول لطيف وببتيدات تشتغل وأنتي نايمة. مجرّبة على بشرة الخليج ومناسبة للمكيّف والشمس.',s1:'94%',s2:'قالوا إن بشرتهم صارت أنعم بعد ٤ أسابيع',rk:'روتين المساء'}
+};
+let mode='pm';
+
+/* ---------- fog shader ---------- */
+const cv=$('fog');let gl=null,U={},fogC=[.12,.10,.24],surge=0;
+(function initGL(){try{gl=cv.getContext('webgl',{premultipliedAlpha:false,alpha:true})}catch(e){}if(!gl)return;
+ const vs=`attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
+ const fs=`precision mediump float;uniform vec2 r;uniform float t;uniform float s;uniform vec3 c;
+ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+ float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}
+ void main(){vec2 uv=gl_FragCoord.xy/r;vec2 q=vec2(uv.x*r.x/r.y,uv.y);
+  float f=fb(q*2.2+vec2(t*.05,-t*.02))*.6+fb(q*4.5-vec2(t*.09,t*.03))*.4;
+  float line=.30+s*.62;float m=smoothstep(line+.18,line-.22,uv.y+ (f-.5)*.35);
+  float a=m*(.55+.45*f)*.92;gl_FragColor=vec4(c+f*.08,a);}`;
+ const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+ if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){gl=null;return}gl.useProgram(pr);
+ const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ const l=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+ ['r','t','s','c'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA)})();
+function sizeGL(){if(!gl)return;const d=Math.min(devicePixelRatio,1.5)*.6;cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;gl.viewport(0,0,cv.width,cv.height)}
+addEventListener('resize',sizeGL);sizeGL();
+const AMC=[.98,.86,.78],PMC=[.16,.13,.30];
+let K=1,anim=null,heroVis=true;
+const mix=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
+function frame(t){requestAnimationFrame(frame);if(!heroVis)return;
+ if(anim){const e=(t-anim.t0)/1700;const p=Math.min(1,e);
+  const bell=Math.sin(Math.PI*p);surge=bell;
+  document.documentElement.style.setProperty('--sink',(bell*innerHeight*.3).toFixed(1)+'px');
+  const kk=p<.35?0:p>.65?1:(p-.35)/.3;K=anim.from+(anim.to-anim.from)*kk;
+  if(!anim.sw&&p>=.5){anim.sw=1;$('scene').classList.toggle('night',anim.to===1);setCopy(anim.to?'pm':'am')}
+  if(p>=1)anim=null}
+ document.documentElement.style.setProperty('--k',K.toFixed(3));
+ if(gl){gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform2f(U.r,cv.width,cv.height);gl.uniform1f(U.t,calm?0:t/1000);gl.uniform1f(U.s,surge);gl.uniform3fv(U.c,mix(AMC,PMC,K));gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}}
+requestAnimationFrame(frame);
+new IntersectionObserver(es=>heroVis=es[0].isIntersecting).observe($('hero'));
+function setCopy(m){const c=COPY[m];$('hk').textContent=c.k;$('ht').innerHTML=c.h;$('hp').textContent=c.p;$('hs1').textContent=c.s1;$('hs2').textContent=c.s2;$('rk').textContent=c.rk;renderRout(m)}
+function setMode(m){if(m===mode||anim)return;mode=m;$('tog').dataset.m=m;QA('#tog button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+ if(calm){K=m==='pm'?1:0;$('scene').classList.toggle('night',m==='pm');setCopy(m);return}
+ anim={t0:performance.now(),from:K,to:m==='pm'?1:0}}
+$('tog').onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)};
+/* first-visit hint: auto flip to AM after 3.5s once */
+let hinted=false;setTimeout(()=>{if(!hinted&&location.hash.replace('#','')in{'':1,'/':1}&&scrollY<50){hinted=true;setMode('am')}},3500);
+$('tog').addEventListener('click',()=>hinted=true,{capture:true});
+
+/* ---------- routine ---------- */
+function renderRout(m){const ids=ROUT[m];$('rsteps').innerHTML=ids.map((id,i)=>{const p=byId[id];return `<article class="rs" data-go="${id}"><span class="n">0${i+1}</span><img src="${A+id}.webp" alt="${p.n}" loading="lazy"><h3>${p.n}</h3><p>${p.d}</p><div class="pr"><b class="num">${p.pr} د.إ</b><button class="add" data-add="${id}" aria-label="أضيفي ${p.n}"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></article>`}).join('');
+ const tot=ids.reduce((a,id)=>a+byId[id].pr,0);$('bOld').textContent=tot+' د.إ';$('bNew').textContent=Math.round(tot*.85)+' د.إ'}
+$('bAdd').onclick=()=>{ROUT[mode].forEach(id=>addCart(id,1,true));cart.bundle=cart.bundle||{};toast('أضفنا روتين '+(mode==='am'?'الصباح':'المساء')+' للسلة. خصم ١٥٪ يطبق عند الدفع.');openCart()};
+
+/* ---------- cards ---------- */
+const stars=r=>'★'.repeat(Math.round(r))+'☆'.repeat(5-Math.round(r));
+const card=p=>`<article class="card" data-r><a href="#/p/${p.id}" aria-label="${p.n}"><div class="ph" style="background:${p.bg}"><img src="${A+p.id}.webp" alt="${p.n}" loading="lazy"><span class="tg">${p.t==='am'?'صباحي':p.t==='pm'?'مسائي':'صباح ومساء'}</span><span class="tm" aria-hidden="true">${p.t==='am'?'☀':p.t==='pm'?'☾':'◐'}</span></div><h3>${p.n}</h3></a><div class="ds">${p.d}</div><div class="stars" aria-label="${p.r} من 5">${stars(p.r)} <span class="num" style="color:var(--mute)">(${p.rv})</span></div><div class="ft"><b class="num">${p.pr} د.إ</b><button class="add" data-add="${p.id}" aria-label="أضيفي ${p.n} للسلة"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></article>`;
+let hCat='all';
+$('chipsH').innerHTML=[['all','الكل'],['am','صباحي'],['pm','مسائي']].map(([k,n])=>`<button class="chip" data-hc="${k}" aria-pressed="${k===hCat}">${n}</button>`).join('');
+$('chipsH').onclick=e=>{const b=e.target.closest('[data-hc]');if(!b)return;hCat=b.dataset.hc;QA('#chipsH .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));renderH()};
+function renderH(){const l=P.filter(p=>hCat==='all'||p.t===hCat||p.t==='both').slice(0,8);$('gridH').innerHTML=l.map(card).join('');observe()}
+/* shop */
+let sCat='all',sCon='',sQ='';
+$('chipsC').innerHTML=CAT.map(([k,n])=>`<button class="chip" data-c="${k}">${n}</button>`).join('');
+$('chipsK').innerHTML=CON.map(([k,n])=>`<button class="chip" data-k="${k}">${n}</button>`).join('');
+$('chipsC').onclick=e=>{const b=e.target.closest('[data-c]');if(b){sCat=b.dataset.c;renderS()}};
+$('chipsK').onclick=e=>{const b=e.target.closest('[data-k]');if(b){sCon=b.dataset.k;renderS()}};
+$('q').oninput=e=>{sQ=e.target.value.trim();renderS()};
+function renderS(){QA('#chipsC .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===sCat));QA('#chipsK .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===sCon));
+ if(sCat==='set'){$('gridS').innerHTML=['am','pm'].map(m=>{const ids=ROUT[m],tot=ids.reduce((a,id)=>a+byId[id].pr,0);return `<article class="card" style="grid-column:span 2"><div class="ph" style="background:${m==='am'?'#fbe3cf':'#2a1f45'};aspect-ratio:2/1;display:flex;gap:4%;justify-content:center;align-items:flex-end;padding-bottom:8%">${ids.map(id=>`<img src="${A+id}.webp" alt="" style="max-height:62%;max-width:18%">`).join('')}</div><h3>روتين ${m==='am'?'الصباح':'المساء'} الكامل</h3><div class="ds">${ids.map(id=>byId[id].n).join(' · ')}</div><div class="ft"><b class="num"><s style="opacity:.5;font-weight:400">${tot}</s> ${Math.round(tot*.85)} د.إ</b><button class="btn sm" data-set="${m}">أضيفي الطقم</button></div></article>`}).join('');return}
+ const l=P.filter(p=>(sCat==='all'||p.c===sCat||(sCat==='clean'&&p.c==='toner'))&&(!sCon||p.k.includes(sCon))&&(!sQ||(p.n+p.d+p.ing.join(' ')).includes(sQ)));
+ $('gridS').innerHTML=l.length?l.map(card).join(''):`<div class="empty"><p style="font-size:18px;color:var(--plum)">ما لقينا شي يطابق «${sQ||'الفلتر'}»</p><p>جربي كلمة ثانية أو <button class="chip" id="clr" style="margin-top:10px">امسحي الفلاتر</button></p></div>`;
+ const c=$('clr');if(c)c.onclick=()=>{sCat='all';sCon='';sQ='';$('q').value='';renderS()};observe()}
+
+/* ingredients */
+const ING=[['فيتامين C ١٥٪','مضاد أكسدة يوحّد اللون ويخفف الكلف. نستخدم شكل مستقر ما يتأكسد بالحرارة.'],['نياسيناميد ٢٪','يقلّل اللمعة ويقوّي حاجز البشرة. نسبة لطيفة ما تسبب احمرار.'],['ريتينول مغلّف ٠٫٢٪','يجدد البشرة بالليل بدون تقشير قوي، لأنه يتحرر ببطء.'],['ماء الورد الطائفي','من مزارع الطائف. يهدّي البشرة بعد الشمس ويرطب.']];
+$('ing').innerHTML=ING.map(([n,d],i)=>`<button aria-expanded="${i===0}"><b>${n}</b><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><div class="bd">${d}</div>`).join('');
+$('ing').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=b.getAttribute('aria-expanded')==='true';QA('#ing button').forEach(x=>x.setAttribute('aria-expanded','false'));b.setAttribute('aria-expanded',!o)};
+
+/* product */
+function renderP(id){const p=byId[id];if(!p){location.hash='#/shop';return}let size=0,qty=1;
+ const draw=()=>{const price=Math.round(p.pr*(size?1.6:1));$('pIn').innerHTML=`<div class="crumb"><a href="#/">الرئيسية</a> / <a href="#/shop">المتجر</a> / ${p.n}</div><div class="pd"><div class="gal" style="background:${p.bg}"><img src="${A+p.id}.webp" alt="${p.n}"></div><div><span class="kick">${p.t==='am'?'☀ للصباح':p.t==='pm'?'☾ للمساء':'◐ صباح ومساء'}</span><h1 style="font-size:clamp(34px,4vw,56px)">${p.n}</h1><div class="stars">${stars(p.r)} <span class="num" style="color:var(--mute)">${p.r} · ${p.rv} تقييم</span></div><p class="lead" style="margin:14px 0">${p.d}. ${p.use}</p><b class="num" style="font-size:28px;font-weight:500">${price} د.إ</b><p style="font-size:13px;color:var(--mute)">أو ٤ دفعات <span class="num">${(price/4).toFixed(2)}</span> د.إ بدون فوايد</p><div style="margin-top:18px;font-size:14px;font-weight:500">الحجم</div><div class="opts"><button data-sz="0" aria-pressed="${!size}">٣٠ مل</button><button data-sz="1" aria-pressed="${!!size}">٥٠ مل <small>(أوفر)</small></button></div><div style="display:flex;gap:10px;flex-wrap:wrap"><div class="qty"><button data-q="-1" aria-label="أقل">−</button><span class="num" id="pq">${qty}</span><button data-q="1" aria-label="أكثر">+</button></div><button class="btn" id="pAdd" style="flex:1">أضيفي للسلة · <span class="num">${price*qty}</span> د.إ</button></div><p class="note">✓ توصيل نفس اليوم في دبي لو طلبتي قبل ٢ الظهر · ✓ إرجاع خلال ١٤ يوم</p><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="0">المكونات</button><button role="tab" aria-selected="false" data-t="1">طريقة الاستخدام</button><button role="tab" aria-selected="false" data-t="2">يناسب</button></div><div class="tabp" id="tabp"><div class="ingc">${p.ing.map(x=>`<span>${x}</span>`).join('')}</div></div></div></div><h2 class="t" style="font-size:32px;margin:70px 0 20px">يكمل معه</h2><div class="grid">${P.filter(x=>x.id!==p.id&&(x.t===p.t||x.t==='both')).slice(0,4).map(card).join('')}</div>`;
+  const tabs=[`<div class="ingc">${p.ing.map(x=>`<span>${x}</span>`).join('')}</div>`,p.use,'يناسب: '+p.k.map(k=>(CON.find(c=>c[0]===k)||['','كل البشرات'])[1]).join('، ')+'. خالي من العطور المضافة والكحول.'];
+  QA('[data-t]',$('pIn')).forEach(b=>b.onclick=()=>{QA('[data-t]',$('pIn')).forEach(x=>x.setAttribute('aria-selected',x===b));$('tabp').innerHTML=tabs[b.dataset.t]});
+  QA('[data-sz]',$('pIn')).forEach(b=>b.onclick=()=>{size=+b.dataset.sz;draw()});
+  QA('[data-q]',$('pIn')).forEach(b=>b.onclick=()=>{qty=Math.max(1,Math.min(9,qty+ +b.dataset.q));draw()});
+  $('pAdd').onclick=()=>{addCart(p.id+(size?':50':''),qty);openCart()};observe()};draw()}
+
+/* ---------- cart ---------- */
+let cart=JSON.parse(localStorage.getItem('gl-cart')||'{}');if(!cart.items)cart={items:{},promo:''};
+const keyInfo=k=>{const [id,sz]=k.split(':');const p=byId[id];return {p,sz:sz?'٥٠ مل':'٣٠ مل',price:Math.round(p.pr*(sz?1.6:1))}};
+function save(){localStorage.setItem('gl-cart',JSON.stringify(cart));const n=Object.values(cart.items).reduce((a,b)=>a+b,0);const c=$('cnt');c.textContent=n||'';c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}
+function addCart(k,q=1,silent){cart.items[k]=(cart.items[k]||0)+q;save();renderCart();if(!silent)toast('أضفنا '+keyInfo(k).p.n+' للسلة')}
+function totals(){const items=Object.entries(cart.items);let sub=items.reduce((a,[k,q])=>a+keyInfo(k).price*q,0);
+ let bundle=0;['am','pm'].forEach(m=>{const ids=ROUT[m];const sets=Math.min(...ids.map(id=>cart.items[id]||0));if(sets>0)bundle+=Math.round(ids.reduce((a,id)=>a+byId[id].pr,0)*.15)*sets});
+ const promo=cart.promo==='GLOW10'?Math.round((sub-bundle)*.1):0;const after=sub-bundle-promo;const ship=after>=200||after===0?0:20;return {sub,bundle,promo,ship,total:after+ship,after}}
+function renderCart(){const items=Object.entries(cart.items);const T=totals();
+ $('cartB2').innerHTML=items.length?items.map(([k,q])=>{const {p,sz,price}=keyInfo(k);return `<div class="ci"><div class="ph" style="background:${p.bg}"><img src="${A+p.id}.webp" alt=""></div><div><h4>${p.n}</h4><small>${sz} · <span class="num">${price}</span> د.إ</small><br><span class="q"><button data-cq="${k}" data-d="-1" aria-label="أقل">−</button><span class="num">${q}</span><button data-cq="${k}" data-d="1" aria-label="أكثر">+</button></span></div><b class="num" style="font-weight:500">${price*q}</b></div>`}).join(''):`<div class="empty" style="padding:50px 0"><p style="font-size:18px;color:var(--plum)">سلتك فاضية</p><p style="margin:6px 0 16px">ابدئي بروتين كامل ووفّري ١٥٪</p><a class="btn" href="#/shop?c=set" data-close>شوفي الأطقم</a></div>`;
+ const left=Math.max(0,200-T.after);
+ $('cartF').innerHTML=items.length?`<p class="ship">${left?`باقي <b class="num">${left}</b> د.إ وتحصلين شحن مجاني`:'✓ شحنك مجاني'}</p><div class="shipb"><i style="width:${Math.min(100,T.after/2)}%"></i></div><form class="promo" id="promoF"><label class="sr" for="pc">كود خصم</label><input id="pc" placeholder="كود الخصم (جربي GLOW10)" value="${cart.promo}" dir="ltr"><button class="btn sm ln" type="submit">طبّقي</button></form><p class="err" id="pcE"></p><div class="tot"><div><span>المجموع</span><span class="num">${T.sub} د.إ</span></div>${T.bundle?`<div style="color:var(--rose)"><span>خصم الروتين ١٥٪</span><span class="num">−${T.bundle}</span></div>`:''}${T.promo?`<div style="color:var(--rose)"><span>GLOW10</span><span class="num">−${T.promo}</span></div>`:''}<div><span>الشحن</span><span class="num">${T.ship?T.ship+' د.إ':'مجاني'}</span></div><div class="g"><span>الإجمالي</span><span class="num">${T.total} د.إ</span></div></div><a class="btn full" href="#/checkout" data-close style="margin-top:12px">إتمام الطلب</a>`:'';
+ const pf=$('promoF');if(pf)pf.onsubmit=e=>{e.preventDefault();const v=$('pc').value.trim().toUpperCase();if(v==='GLOW10'){cart.promo=v;save();renderCart();toast('تم تطبيق خصم ١٠٪')}else{$('pcE').textContent=v?'الكود غير صحيح. جربي GLOW10':'اكتبي الكود'}}}
+$('cartB2').onclick=e=>{const b=e.target.closest('[data-cq]');if(!b)return;const k=b.dataset.cq;cart.items[k]+=+b.dataset.d;if(cart.items[k]<=0)delete cart.items[k];save();renderCart()};
+
+/* ---------- checkout ---------- */
+function renderCo(){const T=totals();const items=Object.entries(cart.items);
+ if(!items.length){$('coIn').innerHTML=`<div class="ok"><h1>سلتك فاضية</h1><p class="lead" style="margin:10px auto 20px">أضيفي منتجات أول.</p><a class="btn" href="#/shop">رجوع للمتجر</a></div>`;return}
+ $('coIn').innerHTML=`<div class="crumb"><a href="#/">الرئيسية</a> / إتمام الطلب</div><h1>إتمام الطلب</h1><div class="co" style="margin-top:24px"><form id="coF" novalidate><div class="box"><h3>معلوماتك</h3><div class="two"><div class="fld"><label for="cn">الاسم</label><input class="inp" id="cn" autocomplete="name"><p class="err" id="cnE"></p></div><div class="fld"><label for="cp">الجوال</label><input class="inp" id="cp" dir="ltr" inputmode="tel" placeholder="05X XXX XXXX" style="text-align:right"><p class="err" id="cpE"></p></div></div></div>
+ <div class="box"><h3>التوصيل</h3><div class="two"><div class="fld"><label for="ce">الإمارة</label><select class="sel" id="ce"><option>دبي</option><option>أبوظبي</option><option>الشارقة</option><option>عجمان</option><option>رأس الخيمة</option><option>الفجيرة</option><option>أم القيوين</option></select></div><div class="fld"><label for="ca">العنوان</label><input class="inp" id="ca" placeholder="المنطقة، الشارع، رقم الفيلا أو الشقة"><p class="err" id="caE"></p></div></div><div class="rad" id="spd"><label><span><input type="radio" name="sp" value="0" checked> عادي · ١ إلى ٢ يوم</span><span class="num">${T.ship?T.ship+' د.إ':'مجاني'}</span></label><label><span><input type="radio" name="sp" value="15"> نفس اليوم (دبي فقط)</span><span class="num">+15 د.إ</span></label></div><p class="err" id="spE"></p></div>
+ <div class="box"><h3>الدفع</h3><div class="rad"><label><span><input type="radio" name="pay" value="card" checked> بطاقة</span><span style="font-size:12px;color:var(--mute)">Visa · Mastercard · Apple Pay</span></label><label><span><input type="radio" name="pay" value="split"> قسّطي على ٤ دفعات</span><span style="font-size:12px;color:var(--mute)">بدون فوايد</span></label><label><span><input type="radio" name="pay" value="cod"> الدفع عند الاستلام</span><span class="num" style="font-size:12px">+5</span></label></div><p class="note">دفع تجريبي. ما راح نطلب منك أي رقم بطاقة.</p></div>
+ <button class="btn full" type="submit" style="height:56px">ادفعي <span class="num" id="coT">${T.total}</span> د.إ</button></form>
+ <aside class="box" style="position:sticky;top:100px"><h3>طلبك</h3>${items.map(([k,q])=>{const {p,sz,price}=keyInfo(k);return `<div class="ci" style="grid-template-columns:56px 1fr auto"><div class="ph" style="background:${p.bg};width:56px;height:56px"><img src="${A+p.id}.webp" alt=""></div><div><h4 style="font-size:14px">${p.n}</h4><small>${sz} × ${q}</small></div><b class="num" style="font-weight:500">${price*q}</b></div>`}).join('')}<div class="tot" style="margin-top:12px" id="coTot"></div></aside></div>`;
+ const upd=()=>{const T=totals();const sp=+QA('[name=sp]').find(x=>x.checked).value,cod=QA('[name=pay]').find(x=>x.checked).value==='cod'?5:0;const tot=T.total+sp+cod;$('coT').textContent=tot;
+  $('coTot').innerHTML=`<div><span>المجموع</span><span class="num">${T.sub}</span></div>${T.bundle?`<div style="color:var(--rose)"><span>خصم الروتين</span><span class="num">−${T.bundle}</span></div>`:''}${T.promo?`<div style="color:var(--rose)"><span>GLOW10</span><span class="num">−${T.promo}</span></div>`:''}<div><span>الشحن</span><span class="num">${T.ship+sp||'مجاني'}</span></div>${cod?'<div><span>رسوم الاستلام</span><span class="num">5</span></div>':''}<div class="g"><span>الإجمالي</span><span class="num">${tot} د.إ</span></div>`;return tot};
+ upd();$('coF').onchange=upd;
+ $('coF').onsubmit=e=>{e.preventDefault();let ok=val('cn',v=>v.length>=3,'اكتبي اسمك');ok=val('cp',v=>/^(\+?971|0)?5\d{8}$/.test(v.replace(/[\s-]/g,'')),'رقم إماراتي مثل 050 123 4567')&&ok;ok=val('ca',v=>v.length>=6,'اكتبي العنوان بالتفصيل')&&ok;
+  const sp=+QA('[name=sp]').find(x=>x.checked).value;if(sp&&$('ce').value!=='دبي'){$('spE').textContent='توصيل نفس اليوم متوفر في دبي بس';ok=false}else $('spE').textContent='';
+  if(!ok){const f=document.querySelector('[aria-invalid=true]');f&&f.focus();return}
+  const tot=upd(),no='GL-'+((48000+Math.random()*9000)|0),name=$('cn').value.split(' ')[0];cart={items:{},promo:''};save();renderCart();
+  $('coIn').innerHTML=`<div class="ok"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><h1 style="font-size:46px">شكراً ${name}</h1><p class="lead" style="margin:8px auto">طلبك <b class="num">${no}</b> بقيمة <b class="num">${tot}</b> د.إ وصلنا.</p><div class="trk" id="trk"><div class="on">استلمنا الطلب</div><div>نجهّزه</div><div>مع المندوب</div><div>وصل</div></div><p class="note" style="max-width:480px;margin:0 auto 20px">طلب تجريبي. في المتجر الحقيقي يوصلك تتبع على واتساب.</p><a class="btn" href="#/">رجوع للرئيسية</a></div>`;
+  let s=1;const tk=setInterval(()=>{const d=QA('#trk div');if(!d.length||s>=3)return clearInterval(tk);d[s++].classList.add('on')},1400);scrollTo(0,0)}}
+function val(id,f,msg){const el=$(id),ok=f(el.value.trim());$(id+'E').textContent=ok?'':msg;ok?el.removeAttribute('aria-invalid'):el.setAttribute('aria-invalid','true');return ok}
+$('nl').onsubmit=e=>{e.preventDefault();if(!/^\S+@\S+\.\S+$/.test($('nle').value.trim())){$('nleE').textContent='اكتبي بريد صحيح';return}$('nleE').textContent='';e.target.reset();toast('كودك GLOW10 وصل بريدك')};
+
+/* ---------- quiz ---------- */
+const QS=[{q:'كيف بشرتك آخر اليوم؟',k:'type',o:[['dry','جافة','تشد بعد الغسول'],['oily','دهنية','تلمع خصوصاً منطقة T'],['combo','مختلطة','دهنية بالنص وجافة بالخدود'],['sens','حساسة','تحمّر بسرعة']]},
+ {q:'شو أكثر شي يضايقك؟',k:'con',o:[['dull','بهتان','وجهي تعبان'],['spots','كلف وبقع','من الشمس'],['acne','حبوب','تطلع وتروح'],['aging','خطوط','حول العيون والجبهة']]},
+ {q:'كم وقت عندك للروتين؟',k:'time',o:[['min','دقيقتين','٣ خطوات وبس'],['full','خمس دقايق','روتين كامل صباح ومساء']]}];
+let QA2={},qi=0;
+function renderQ(){if(qi<QS.length){const Q=QS[qi];$('qIn').innerHTML=`<div class="crumb"><a href="#/">الرئيسية</a> / اختبار البشرة</div><span class="kick">سؤال ${qi+1} من ${QS.length}</span><h1 style="font-size:clamp(34px,4.4vw,60px)">${Q.q}</h1><div class="qprog"><i style="width:${qi/QS.length*100}%"></i></div><div class="qopts">${Q.o.map(([v,n,s])=>`<button data-qv="${v}" aria-pressed="${QA2[Q.k]===v}"><b>${n}</b><small>${s}</small></button>`).join('')}</div>${qi?'<button class="btn ln sm" id="qb" style="margin-top:20px">رجوع</button>':''}`;
+  QA('[data-qv]',$('qIn')).forEach(b=>b.onclick=()=>{QA2[Q.k]=b.dataset.qv;b.setAttribute('aria-pressed','true');setTimeout(()=>{qi++;renderQ()},calm?0:260)});const qb=$('qb');if(qb)qb.onclick=()=>{qi--;renderQ()};return}
+ const am=['cleanser',QA2.con==='acne'?'jelly':'serum',QA2.type==='dry'?'night':'jelly','spf'],pm=['cleanser',QA2.type==='sens'?'toner':'retinol','night'];
+ let ids=[...new Set(QA2.time==='min'?['cleanser',QA2.con==='aging'||QA2.con==='acne'?'retinol':'serum','spf']:[...am,...pm])];if(QA2.type==='oily'&&QA2.time==='full')ids.push('clay');
+ const tot=ids.reduce((a,id)=>a+byId[id].pr,0);const tn={dry:'جافة',oily:'دهنية',combo:'مختلطة',sens:'حساسة'}[QA2.type];
+ $('qIn').innerHTML=`<div class="crumb"><a href="#/">الرئيسية</a> / نتيجتك</div><span class="kick">بشرة ${tn}</span><h1 style="font-size:clamp(34px,4.4vw,60px)">روتينك جاهز.</h1><div class="qprog"><i style="width:100%"></i></div><p class="lead">اخترنا لك ${ids.length} منتجات تناسب بشرتك ${tn} ومشكلة ${(CON.find(c=>c[0]===QA2.con)||['',''])[1]}.</p><div class="res">${ids.map(id=>card(byId[id])).join('')}</div><div class="bundle" style="background:#fff;justify-content:space-between;flex-wrap:wrap"><span>الطقم <s class="num">${tot}</s> <b class="num">${Math.round(tot*.85)} د.إ</b> · خصم ١٥٪ بالكود GLOW10 أول طلب</span><button class="btn" id="qAdd">أضيفي الكل للسلة</button></div><button class="btn ln sm" id="qR" style="margin-top:14px">أعيدي الاختبار</button>`;
+ $('qAdd').onclick=()=>{ids.forEach(id=>addCart(id,1,true));cart.promo='GLOW10';save();renderCart();toast('أضفنا روتينك للسلة مع GLOW10');openCart()};$('qR').onclick=()=>{QA2={};qi=0;renderQ()};observe()}
+
+/* ---------- overlays ---------- */
+const ov=$('ov');let openS=[],lastF;
+function openO(el){lastF=document.activeElement;el.classList.add('open');el.setAttribute('aria-hidden','false');ov.classList.add('open');document.body.classList.add('lock');openS.push(el);setTimeout(()=>{const f=el.querySelector('button,a');f&&f.focus({preventScroll:true})},80)}
+function closeO(el){el=el||openS[openS.length-1];if(!el)return;el.classList.remove('open');el.setAttribute('aria-hidden','true');openS=openS.filter(x=>x!==el);if(!openS.length){ov.classList.remove('open');document.body.classList.remove('lock');lastF&&lastF.focus&&lastF.focus({preventScroll:true})}}
+function openCart(){renderCart();if(!$('cart').classList.contains('open'))openO($('cart'))}
+$('cartB').onclick=openCart;ov.onclick=()=>{while(openS.length)closeO()};
+$('burger').onclick=()=>{QA('#mm nav a').forEach((a,i)=>a.style.transitionDelay=(.2+i*.06)+'s');openO($('mm'))};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeO()});
+document.addEventListener('click',e=>{const t=e.target;let b;
+ if(b=t.closest('[data-add]')){e.preventDefault();e.stopPropagation();addCart(b.dataset.add);return}
+ if(b=t.closest('[data-set]')){ROUT[b.dataset.set].forEach(id=>addCart(id,1,true));toast('أضفنا الطقم للسلة');openCart();return}
+ if(b=t.closest('[data-go]')){location.hash='#/p/'+b.dataset.go;return}
+ if(t.closest('[data-close]')){closeO(t.closest('.drawer,.mm'));return}
+ if(t.closest('#mm a'))closeO($('mm'))});
+let tT;function toast(m){const t=$('toast');t.innerHTML='<svg class="i" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>'+m;t.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('show'),2400)}
+
+/* reveal + tagline */
+let io;function observe(){if(calm||!('IntersectionObserver'in window)){QA('[data-r]').forEach(e=>e.classList.add('in'));return}io=io||new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});QA('[data-r]:not(.in)').forEach(e=>io.observe(e))}
+(()=>{const p=$('tagp');const out=[];p.childNodes.forEach(c=>{const a=c.nodeType===1;c.textContent.split(/(\s+)/).forEach(w=>out.push(w.trim()?`<span${a?' class="a"':''}>${w}</span>`:w))});p.innerHTML=out.join('')})();
+const words=QA('#tagp span');
+let tick=false;function onScroll(){tick=false;const home=$('v-home').classList.contains('on');$('hd').classList.toggle('solid',!home||scrollY>innerHeight*.7);
+ if(home){const r=$('tagp').getBoundingClientRect(),vh=innerHeight;const p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.3)));const n=Math.floor(p*words.length*1.08);words.forEach((w,i)=>w.classList.toggle('on',calm||i<n))}}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+
+/* router */
+function route(){while(openS.length)closeO();const h=location.hash.replace(/^#/,'')||'/';const [p,q]=h.split('?');const sp=new URLSearchParams(q||'');let v='home';
+ if(p==='/shop'){v='shop';sCat=sp.get('c')||'all';sCon='';renderS()}
+ else if(p.startsWith('/p/')){v='p';renderP(p.slice(3))}
+ else if(p==='/quiz'){v='quiz';QA2={};qi=0;renderQ()}
+ else if(p==='/checkout'){v='checkout';renderCo()}
+ QA('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));document.body.classList.toggle('home',v==='home');
+ QA('.nav a').forEach(a=>{const on=(a.dataset.v===v&&!(v==='shop'&&sCat==='set'))||(a.dataset.v==='sets'&&v==='shop'&&sCat==='set');on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ document.title=v==='home'?'جلو لاب | Glow Lab — عناية بالبشرة صباح ومساء':({shop:'المتجر',p:(byId[p.slice(3)]||{n:''}).n,quiz:'اختبار البشرة',checkout:'إتمام الطلب'}[v])+' | جلو لاب';
+ scrollTo(0,0);onScroll();observe()}
+addEventListener('hashchange',route);
+renderRout('pm');renderH();renderCart();save();$('cnt').classList.remove('pop');route();
+})();
+</script>
+</body>
+</html>
