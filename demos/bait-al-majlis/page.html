@@ -98,11 +98,22 @@ section{position:relative}
 .spices span{border:1px solid var(--line);border-radius:30px;padding:6px 14px;font-size:13px;color:var(--cream)}
 
 /* menu scroller */
-.mscroll{height:520vh;background:var(--bg2)}
-.mpin{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden}
+.mscroll{min-height:100svh;background:var(--bg2);position:relative}
+.mpin{position:relative;min-height:100svh;padding:90px 0 60px;display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden}
 .mlist{padding-right:7vw;position:relative;z-index:40}
 .mlist .kick{margin-bottom:14px}
 .mlist h2{font-family:Amiri,serif;font-size:clamp(34px,4vw,54px);line-height:1.2;margin-bottom:26px}
+.mpin>*{min-width:0}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px;max-width:520px;margin-top:6px}
+.th{background:none;border:0;padding:0;cursor:pointer;text-align:center;color:var(--cream);opacity:.55;transition:opacity .4s,transform .5s var(--ease)}
+.th:hover{opacity:.9;transform:translateY(-3px)}
+.th.on{opacity:1}
+.th .ci{display:block;width:74px;height:74px;margin:0 auto 6px;border-radius:50%;border:1.5px solid transparent;padding:3px;transition:border-color .4s}
+.th.on .ci{border-color:var(--gold)}
+.th img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.th small{display:block;font-size:12.5px;line-height:1.3}
+.mname{font-family:Amiri,serif;font-size:34px;font-weight:700;color:var(--gold2);margin-top:26px;line-height:1.2}
+.mname span{font-family:inherit;font-size:20px;color:var(--cream);opacity:.8;margin-inline-start:12px}
 .mi{display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;opacity:.38;transition:opacity .45s,transform .6s var(--ease)}
 .mi:hover{opacity:.75}
 .mi.on{opacity:1;transform:translateX(-10px)}
@@ -308,8 +319,12 @@ footer li a:hover{color:var(--cream)}
  .hfacts .scrl{display:none}
  .story{min-height:auto;padding:58vh 0 80px;align-items:flex-end}
  .story .tx{margin:0 20px}
- .mscroll{height:560vh}
- .mpin{grid-template-columns:1fr;align-content:end;padding-bottom:84px}
+ .mscroll{min-height:0}
+ .mpin{grid-template-columns:1fr;align-content:end;padding:calc(36svh + 160px) 0 90px}
+ .thumbs{display:flex;overflow-x:auto;gap:10px;scrollbar-width:none;padding-bottom:4px;max-width:none}
+ .thumbs::-webkit-scrollbar{display:none}
+ .th{flex:none;width:72px}.th .ci{width:62px;height:62px}
+ .mname{font-size:26px;margin-top:16px}
  .mlist{padding:0 20px}
  .mlist h2{font-size:30px;margin-bottom:10px}
  .mi{padding:7px 0;grid-template-columns:26px 1fr auto}
@@ -355,7 +370,7 @@ footer li a:hover{color:var(--cream)}
  </div>
 </header>
 
-<div class="plate" id="plate" aria-hidden="true"><div class="sp" id="plateSp"><img id="pA" src="https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@ec1608deae54ed9d838fadc68bc60abaa9502051/demos/bait-al-majlis/assets/machboos.webp" alt=""><img id="pB" class="out" src="https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@ec1608deae54ed9d838fadc68bc60abaa9502051/demos/bait-al-majlis/assets/machboos.webp" alt=""></div><div class="steam"><i></i><i></i><i></i></div></div>
+<div class="plate" id="plate" aria-hidden="true"><div class="sp" id="plateSp"><img id="pA" src="https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@02a53f0082ac0ff3c06b2dbc610ee7c9fb710ea3/demos/bait-al-majlis/assets/machboos.webp" alt=""><img id="pB" class="out" src="https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@02a53f0082ac0ff3c06b2dbc610ee7c9fb710ea3/demos/bait-al-majlis/assets/machboos.webp" alt=""></div><div class="steam"><i></i><i></i><i></i></div></div>
 
 <main id="main">
 <!-- HOME -->
@@ -387,16 +402,17 @@ footer li a:hover{color:var(--cream)}
    <div class="mlist">
     <span class="kick">من المنيو</span>
     <h2>ثمانية أطباق<br>يرجعون لها الناس</h2>
-    <div id="mlist" role="list"></div>
+    <div class="thumbs" id="mlist" role="tablist" aria-label="أطباقنا المميزة"></div>
+    <div class="mname" id="mname"></div>
     <div class="mdesc" id="mdesc" aria-live="polite"></div>
    </div>
    <div></div>
-   <div class="mprog" id="mprog" aria-hidden="true"></div>
+   
   </div>
  </section>
 
  <section class="film" id="s-film" data-pose="film">
-  <video id="vid" muted loop playsinline preload="metadata" poster="https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@ec1608deae54ed9d838fadc68bc60abaa9502051/demos/bait-al-majlis/assets/film-poster.webp" aria-label="جولة داخل مجلس المطعم بإضاءة الفوانيس"><source src="https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@ec1608deae54ed9d838fadc68bc60abaa9502051/demos/bait-al-majlis/assets/film.mp4" type="video/mp4"></video>
+  <video id="vid" muted loop playsinline preload="metadata" poster="https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@02a53f0082ac0ff3c06b2dbc610ee7c9fb710ea3/demos/bait-al-majlis/assets/film-poster.webp" aria-label="جولة داخل مجلس المطعم بإضاءة الفوانيس"><source src="https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@02a53f0082ac0ff3c06b2dbc610ee7c9fb710ea3/demos/bait-al-majlis/assets/film.mp4" type="video/mp4"></video>
   <div class="tx" data-r>
    <h2>مجلسك جاهز.</h2>
    <p>ستة مجالس خاصة بأبواب مشربية، تتسع من ٦ لين ٤٠ ضيف. للعزايم، الملكة، أو غدا الشركة.</p>
@@ -447,13 +463,13 @@ footer li a:hover{color:var(--cream)}
 <!-- RESERVE -->
 <div class="view" id="v-reserve"><section class="page"><div class="wrap">
  <div class="sh"><div><span class="kick">الحجز</span><h2>احجز طاولتك أو مجلسك</h2></div><p>نأكد حجزك على واتساب خلال دقائق. التأخير أكثر من ٢٠ دقيقة يلغي الحجز تلقائياً.</p></div>
- <div class="res"><div class="card" id="resCard"></div><div class="resimg"><img src="https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@ec1608deae54ed9d838fadc68bc60abaa9502051/demos/bait-al-majlis/assets/majlis.webp" alt="مجلس خاص بإضاءة فوانيس نحاسية" loading="lazy"></div></div>
+ <div class="res"><div class="card" id="resCard"></div><div class="resimg"><img src="https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@02a53f0082ac0ff3c06b2dbc610ee7c9fb710ea3/demos/bait-al-majlis/assets/majlis.webp" alt="مجلس خاص بإضاءة فوانيس نحاسية" loading="lazy"></div></div>
 </div></section></div>
 
 <!-- EVENTS -->
 <div class="view" id="v-events"><section class="page"><div class="wrap">
  <div class="sh"><div><span class="kick">المجالس الخاصة والمناسبات</span><h2>عزيمتك علينا.</h2></div><p>اختار المجلس والباقة، ونجهز لك القهوة والبخور والسفرة. الأسعار للشخص وتشمل القهوة العربية والتمر.</p></div>
- <div class="evhero" data-r><img src="https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@ec1608deae54ed9d838fadc68bc60abaa9502051/demos/bait-al-majlis/assets/majlis.webp" alt="مجلس خاص بجلسات خضراء وفوانيس" loading="lazy"></div>
+ <div class="evhero" data-r><img src="https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@02a53f0082ac0ff3c06b2dbc610ee7c9fb710ea3/demos/bait-al-majlis/assets/majlis.webp" alt="مجلس خاص بجلسات خضراء وفوانيس" loading="lazy"></div>
  <div class="evgrid" id="evgrid"></div>
 </div></section></div>
 
@@ -505,7 +521,7 @@ footer li a:hover{color:var(--cream)}
 
 <script>
 (function(){
-const A='https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@ec1608deae54ed9d838fadc68bc60abaa9502051/demos/bait-al-majlis/assets/';
+const A='https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@02a53f0082ac0ff3c06b2dbc610ee7c9fb710ea3/demos/bait-al-majlis/assets/';
 const $=i=>document.getElementById(i),QA=(s,r=document)=>[...r.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const fmt=n=>n.toLocaleString('en-US')+' د.إ';
@@ -566,16 +582,15 @@ let showing='machboos',front=$('pA'),back=$('pB');
 function setPlate(id){if(id===showing)return;showing=id;back.src=A+id+'.webp';back.classList.remove('out');front.classList.add('out');[front,back]=[back,front]}
 
 /* ---------- menu scroller ---------- */
-$('mlist').innerHTML=FEAT.map((id,i)=>{const d=byId[id];return `<div class="mi" role="listitem" data-i="${i}" tabindex="0"><span class="no">0${i+1}</span><h3>${d.n}</h3><span class="pr">${fmt(d.pr)}</span></div>`}).join('');
-$('mprog').innerHTML=FEAT.map(()=>'<i></i>').join('');
+$('mlist').innerHTML=FEAT.map((id,i)=>{const d=byId[id];return `<button class="th" role="tab" aria-selected="false" data-i="${i}"><span class="ci"><img src="${A+id}.webp" alt="" loading="lazy"></span><small>${d.n}</small></button>`}).join('');
 let act=-1;
-function setAct(i){if(i===act)return;act=i;QA('.mi').forEach((m,k)=>m.classList.toggle('on',k===i));QA('#mprog i').forEach((m,k)=>m.classList.toggle('on',k===i));
- const d=byId[FEAT[i]];$('mdesc').innerHTML=`<p>${d.d}</p><div class="row">${d.t.map(t=>`<span class="tag">${t}</span>`).join('')}<button class="btn sm" data-add="${d.id}">أضف للطلب · ${fmt(d.pr)}</button><button class="btn sm line" data-dish="${d.id}">التفاصيل</button></div>`;setPlate(d.id)}
+function setAct(i){if(i===act)return;act=i;QA('.th').forEach((m,k)=>{m.classList.toggle('on',k===i);m.setAttribute('aria-selected',k===i)});
+ const d=byId[FEAT[i]];$('mname').innerHTML=d.n+'<span>'+fmt(d.pr)+'</span>';$('mdesc').innerHTML=`<p>${d.d}</p><div class="row">${d.t.map(t=>`<span class="tag">${t}</span>`).join('')}<button class="btn sm" data-add="${d.id}">أضف للطلب · ${fmt(d.pr)}</button><button class="btn sm line" data-dish="${d.id}">التفاصيل</button></div>`;setPlate(d.id)}
 setAct(0);
-$('mlist').addEventListener('click',e=>{const m=e.target.closest('.mi');if(!m)return;const s=secs.find(x=>x.k==='menu');const i=+m.dataset.i;scrollTo({top:s.top+(i+.5)/FEAT.length*(s.h-innerHeight),behavior:calm?'auto':'smooth'})});
-$('mlist').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.click()});
-function menuProgress(){const s=secs.find(x=>x.k==='menu');if(!s)return;const p=clamp((scrollY-s.top)/(s.h-innerHeight),0,.999);
- if(scrollY<s.top-innerHeight*.5)setPlate('machboos');else setAct(Math.floor(p*FEAT.length))}
+let userPick=false;
+$('mlist').addEventListener('click',e=>{const m=e.target.closest('.th');if(!m)return;userPick=true;setAct(+m.dataset.i)});
+setInterval(()=>{if(userPick||calm||cur!=='home')return;const s=secs.find(x=>x.k==='menu');if(!s||scrollY<s.top-innerHeight*.3||scrollY>s.top+s.h*.6)return;setAct((act+1)%FEAT.length)},4200);
+function menuProgress(){const s=secs.find(x=>x.k==='menu');if(!s)return;if(scrollY<s.top-innerHeight*.5)setPlate('machboos');else setPlate(FEAT[act])}
 
 /* ---------- scroll ---------- */
 let tick=false;
