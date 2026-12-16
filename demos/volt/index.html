@@ -8,8 +8,9 @@
 <meta name="theme-color" content="#07080d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2307080d'/%3E%3Cpath d='M22 6 11 23h8l-2 11 12-18h-8z' fill='%23d4ff3a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/hero.webp">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Unbounded:wght@200;300;500;700;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/atlas.webp">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <style>
 html,body{background:#07080d;overflow-x:clip}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -53,50 +54,27 @@ h2.t{font-weight:600;font-size:clamp(28px,3.4vw,48px);line-height:1.2;letter-spa
 .burger{display:none}
 
 /* DIVE */
-.dive{position:relative;height:340vh}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#05060a}
-.world{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
-.world img{position:absolute;left:0;top:0;max-width:none}
-.world.port img{-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)}
-.world:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 40%,rgba(5,6,10,.7));opacity:var(--vg,1)}
-.glow{position:absolute;left:0;top:0;width:100px;height:100px;transform-origin:0 0;will-change:transform;background:radial-gradient(120% 120% at 70% 20%,#1d2a55 0%,#0b0f22 55%,#06070c 100%);opacity:0}
-.glow:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(124,247,255,.18) 48%,transparent 60%);background-size:250% 100%;animation:sh 3.2s linear infinite}
-@keyframes sh{to{background-position:-150% 0}}
-.htx{position:absolute;inset:calc(var(--hd) + 30px) 0 auto;text-align:center;padding:0 20px;z-index:3;will-change:opacity,transform}
-.htx .wm{font-family:Unbounded;font-weight:900;font-size:clamp(64px,13vw,220px);line-height:.9;letter-spacing:-.04em;direction:ltr;background:linear-gradient(180deg,#fff,rgba(255,255,255,.15));-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.9}
-.htx h1{font-weight:600;font-size:clamp(22px,2.4vw,34px);margin-top:4px}
-.htx p{color:#c9cee0;font-size:16px;margin-top:6px}
-.cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;color:#c9cee0}
-.cue i{width:24px;height:38px;border-radius:14px;border:1.5px solid rgba(255,255,255,.5);position:relative}
-.cue i:after{content:"";position:absolute;top:7px;left:50%;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:var(--lime);animation:cu 1.6s var(--ease) infinite}
-@keyframes cu{60%{transform:translateY(12px);opacity:0}}
-.hchips{position:absolute;z-index:3;display:flex;flex-direction:column;gap:8px;font-size:13px}
-.hchips span{background:rgba(10,12,20,.6);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:flex;gap:8px;align-items:center}
-.hchips b{color:var(--lime);font-weight:600}
-.hchips.r{right:28px;bottom:110px}.hchips.l{left:28px;bottom:110px}
-
-/* screen UI */
-.sui{position:absolute;inset:0;z-index:4;opacity:0;pointer-events:none;display:grid;grid-template-rows:auto 1fr auto;padding:calc(var(--hd) + 16px) 32px 26px}
-.sui.on{pointer-events:auto}
-.stabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
-.stabs button{height:38px;padding:0 16px;border-radius:10px;font-size:14px;color:var(--mute);border:1px solid var(--line);background:rgba(255,255,255,.03)}
-.stabs button[aria-pressed=true]{color:#000;background:var(--lime);border-color:var(--lime)}
-.sbody{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:30px;max-width:1200px;margin:0 auto;width:100%}
-.sinfo .kick{color:var(--cyan)}
-.sinfo h2{font-weight:700;font-size:clamp(34px,4.6vw,72px);line-height:1.05;margin:10px 0}
-.sinfo .sp{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}.sinfo .sp span{font-size:13px;padding:5px 12px;border-radius:30px;border:1px solid var(--line);color:#c9cee0}
-.price{display:flex;align-items:baseline;gap:12px}
-.price b{font-family:Unbounded;font-size:clamp(28px,3vw,44px);font-weight:700}
-.price s{color:var(--mute)}.price em{font-style:normal;background:var(--lime);color:#000;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px}
-.sact{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
-.spic{position:relative;height:min(58vh,520px);display:grid;place-items:center}
-.spic:before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(124,247,255,.28),rgba(169,139,255,.14) 45%,transparent 70%);filter:blur(10px)}
-.spic img{position:absolute;left:5%;top:6%;width:90%;height:88%;object-fit:contain;filter:drop-shadow(0 40px 50px rgba(0,0,0,.6));transition:transform .8s var(--ease),opacity .5s}
-.spic img.out{opacity:0;transform:translateX(-60px) rotate(-8deg) scale(.9)}
-.sfoot{display:flex;justify-content:space-between;align-items:center;gap:14px;max-width:1200px;margin:0 auto;width:100%}
-.dots{display:flex;gap:6px}.dots button{width:26px;height:4px;border-radius:3px;background:rgba(255,255,255,.18);transition:all .4s}.dots button[aria-current=true]{background:var(--lime);width:44px}
-.arw{display:flex;gap:8px}.arw button{width:48px;height:48px;border-radius:14px;border:1px solid var(--line);display:grid;place-items:center;background:rgba(255,255,255,.04)}
-.arw button:hover{border-color:var(--lime);color:var(--lime)}
+.fh{position:relative;height:100vh;height:100svh;min-height:600px;background:#000;overflow:hidden}
+.fwm{position:absolute;left:0;right:0;--fs:min(40vh,25vw);top:calc(46.5vh - var(--fs)*.86);text-align:center;font:200 var(--fs)/1 Unbounded,sans-serif;letter-spacing:-.05em;direction:ltr;color:#f3f4f8;z-index:1;opacity:0;pointer-events:none;white-space:nowrap}
+.fwm span{color:var(--lime)}
+.frow{position:absolute;top:calc(var(--hd) + 52px);left:0;right:0;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 26px;z-index:1;font-size:15px;font-weight:500;padding:0 24px;opacity:0}
+.frow a{opacity:.72;transition:opacity .3s}.frow a:hover{opacity:1;color:var(--lime)}
+.fsub{position:absolute;top:calc(var(--hd) + 22px);left:0;right:0;text-align:center;color:var(--mute);font-size:14px;z-index:1;opacity:0}
+.fsub b{color:var(--lime);font-weight:600}
+#fgl{position:absolute;inset:0;width:100%;height:100%;z-index:2;display:block;touch-action:pan-y}
+.fh.hot #fgl{cursor:pointer}
+.ftip{position:absolute;z-index:4;left:0;top:0;pointer-events:none;background:rgba(10,12,20,.88);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.5;opacity:0;transform:translate(-50%,-120%) scale(.96);transition:opacity .25s,transform .25s var(--ease);white-space:nowrap}
+.ftip.on{opacity:1;transform:translate(-50%,-130%) scale(1)}
+.ftip small{display:block;color:var(--lime);font-size:13px}
+.fcta{position:absolute;z-index:3;left:32px;bottom:90px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;max-width:330px}
+.fcta h1{font-size:clamp(22px,2vw,30px);font-weight:600;line-height:1.35}
+.fcta p{color:var(--mute);font-size:14px}
+.fcta .row{display:flex;gap:10px;flex-wrap:wrap}
+.fstat{position:absolute;z-index:3;right:32px;top:calc(var(--hd) + 18px);display:flex;flex-direction:column;gap:6px;font-size:13px;color:#c9cee0}
+.fstat b{color:var(--lime);font-weight:600}
+.ffall{position:absolute;inset:auto 0 0;z-index:2;display:none;gap:10px;padding:0 20px 120px;justify-content:center}
+.ffall a{width:15%;max-width:150px;border-radius:10px;overflow:hidden}.ffall img{width:100%;height:auto}
+.fh.nogl .ffall{display:flex}
 
 /* sections */
 .sec{padding:100px 0}
@@ -220,15 +198,12 @@ footer.ft{border-top:1px solid var(--line);padding:70px 0 110px;color:var(--mute
  :root{--hd:60px}
  .wrap{padding:0 16px}.hd{padding:0 12px}
  .nav{display:none}.burger{display:grid}.hact{margin-inline-start:auto}
- .dive{height:300vh}
- .htx .wm{font-size:22vw}.htx p{font-size:14px}
- .hchips{display:none}
- .sui{padding:calc(var(--hd) + 10px) 16px 90px}
- .sbody{grid-template-columns:1fr;gap:0;align-content:center}
- .spic{height:30vh;order:-1}
- .sinfo h2{font-size:34px;margin:6px 0}.sinfo .sp{margin:8px 0 10px}.sinfo .sp span:nth-child(n+3){display:none}
- .sact .btn{flex:1}
- .stabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}.stabs button{flex:none}
+  .sact .btn{flex:1}
+ .fwm{--fs:30vw;top:calc(var(--hd) + 9svh)}
+ .frow{top:calc(var(--hd) + 9svh + 34vw);font-size:14px;gap:4px 16px;padding:0 18px}
+ .fsub{display:none}.fstat{display:none}
+ .fcta{right:16px;left:16px;bottom:88px;max-width:none}
+ .fcta h1{font-size:21px}.fcta p{display:none}.fcta .btn{height:46px}
  .sec{padding:70px 0}
  .cats{grid-template-columns:repeat(3,1fr);gap:8px}.cat{padding:10px;border-radius:16px}.cat img{height:64px}.cat b{font-size:13px}.cat small{display:none}
  .grid{grid-template-columns:1fr 1fr;gap:8px}.card{padding:10px;border-radius:18px}.card h3{font-size:14px}.card .ft b{font-size:15px}.card .bd{top:16px;right:16px}
@@ -251,20 +226,15 @@ footer.ft{border-top:1px solid var(--line);padding:70px 0 110px;color:var(--mute
 
 <main id="main">
 <div class="view" id="v-home">
- <section class="dive" id="dive" aria-label="ادخل الشاشة">
-  <div class="stage" id="stage">
-   <div class="world" id="world"><img src="assets/hero.webp" alt="لابتوب على مكتب في غرفة مطلة على أبراج دبي بالليل"></div>
-   <div class="glow" id="glow" aria-hidden="true"></div>
-   <div class="htx" id="htx"><div class="wm">VOLT</div><h1>كل جهاز تبيه، بسعره الصح.</h1><p>توصيل نفس اليوم · ضمان سنتين · قسّط على ٤ بدون فوايد</p></div>
-   <div class="hchips r" id="hc1"><span><b class="num">60 min</b> توصيل سريع في دبي</span><span><b>+2</b> سنة ضمان فولت</span></div>
-   <div class="hchips l" id="hc2"><span><b class="num">4.8★</b> من ١٢ ألف طلب</span><span><b>٧</b> فروع بالإمارات</span></div>
-   <div class="cue" id="cue"><i></i>انزل وادخل الشاشة</div>
-   <div class="sui" id="sui" aria-label="عروض الأسبوع">
-    <div class="stabs" id="stabs" role="group" aria-label="القسم"></div>
-    <div class="sbody"><div class="sinfo" id="sinfo" aria-live="polite"></div><div class="spic"><img id="spimg" src="assets/phone.webp" alt=""></div></div>
-    <div class="sfoot"><div class="dots" id="dots"></div><div class="arw"><button id="sPrev" aria-label="السابق"><svg class="i" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button><button id="sNext" aria-label="التالي"><svg class="i" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button></div></div>
-   </div>
-  </div>
+ <section class="fh" id="fh" aria-label="فولت، تصفح الأجهزة">
+  <p class="fsub">جديد هالأسبوع: <b>١٨ جهاز</b> وصلت مخازن دبي</p>
+  <div class="fstat"><span><b class="num">60 min</b> توصيل في دبي</span><span><b>+2</b> سنة ضمان</span><span><b class="num">4.8★</b> من ١٢ ألف طلب</span></div>
+  <div class="fwm" id="fwm" aria-hidden="true">VOLT</div>
+  <nav class="frow" id="frow" aria-label="الأقسام"><a href="#/shop?c=phone">جوالات</a><a href="#/shop?c=laptop">لابتوب وتابلت</a><a href="#/shop?c=audio">صوتيات</a><a href="#/shop?c=wear">ساعات</a><a href="#/shop?c=gaming">ألعاب</a><a href="#/shop?c=camera">كاميرات</a><a href="#/shop?c=deal">العروض</a><a href="#/trade">استبدل جهازك</a></nav>
+  <canvas id="fgl" aria-label="صف علب الأجهزة. مرّر عليها وانقر على أي علبة عشان تفتح الجهاز." role="img"></canvas>
+  <div class="ffall" id="ffall"></div>
+  <div class="ftip" id="ftip" role="status"></div>
+  <div class="fcta"><h1>كل جهاز تبيه، بسعره الصح.</h1><p>مرّر على العلب واختار. توصيل نفس اليوم وقسّط على ٤ بدون فوايد.</p><div class="row"><a class="btn" href="#/shop">تسوق الحين</a><a class="btn gh" href="#/trade">بدّل جهازك القديم</a></div></div>
  </section>
 
  <section class="sec" aria-labelledby="hc"><div class="wrap">
@@ -355,45 +325,6 @@ const CATS=[['all','الكل'],['phone','جوالات'],['laptop','لابتوب 
 const off=p=>p.was?Math.round((1-p.pr/p.was)*100):0;
 const inst=v=>ar(v/4);
 
-/* ---------- dive geometry ---------- */
-const IMW=2752,IMH=1536,SR={x:919,y:377,w:913,h:589};
-const world=$('world'),glow=$('glow'),htx=$('htx'),sui=$('sui'),cue=$('cue');
-let G={};
-function geo(){const vw=innerWidth,vh=$('stage').clientHeight;const port=vw/vh<1.1;let s,ox,oy;
- if(port){s=Math.min(vw*.86/SR.w,vh*.5/SR.h);ox=vw/2-(SR.x+SR.w/2)*s;oy=vh*.52-(SR.y+SR.h/2)*s}else{s=Math.max(vw/IMW,vh/IMH);ox=(vw-IMW*s)/2;oy=(vh-IMH*s)/2}
- const im=world.querySelector('img');im.style.width=IMW*s+'px';im.style.height=IMH*s+'px';im.style.left=ox+'px';im.style.top=oy+'px';world.classList.toggle('port',port);
- const r={x:ox+SR.x*s,y:oy+SR.y*s,w:SR.w*s,h:SR.h*s};const S=Math.max(vw/r.w,vh/r.h)*1.04;G={vw,vh,r,S}}
-const ez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-let diveP=-1;
-function dive(){if(!$('v-home').classList.contains('on'))return;const d=$('dive');const tot=d.offsetHeight-G.vh;const raw=Math.min(1,Math.max(0,-d.getBoundingClientRect().top/tot));
- const p=calm?(raw>.3?1:0):ez(Math.min(1,raw/.55));if(Math.abs(p-diveP)<.0005)return;diveP=p;
- const {vw,vh,r,S}=G;const s=1+(S-1)*p;const cx=r.x+r.w/2,cy=r.y+r.h/2;const tx=vw/2-cx*s,ty=vh/2-cy*s;
- const T=`translate3d(${(tx*p+(0)*(1-p)).toFixed(2)}px,${(ty*p).toFixed(2)}px,0) scale(${s.toFixed(4)})`;
- /* interpolate translation so screen center glides to viewport center */
- const ix=(cx-cx*s)+(vw/2-cx)*p, iy=(cy-cy*s)+(vh/2-cy)*p;
- world.style.transform=`translate3d(${ix.toFixed(2)}px,${iy.toFixed(2)}px,0) scale(${s.toFixed(4)})`;
- const gx=ix+r.x*s,gy=iy+r.y*s;glow.style.transform=`translate3d(${gx.toFixed(2)}px,${gy.toFixed(2)}px,0) scale(${(r.w*s/100).toFixed(4)},${(r.h*s/100).toFixed(4)})`;
- glow.style.opacity=Math.min(1,p*2.2).toFixed(3);world.style.setProperty('--vg',(1-p).toFixed(3));
- const tp=Math.min(1,p*3);htx.style.opacity=(1-tp).toFixed(3);htx.style.transform=`translateY(${(-40*tp).toFixed(1)}px)`;
- ['hc1','hc2'].forEach(id=>$(id).style.opacity=(1-tp).toFixed(3));cue.style.opacity=(1-Math.min(1,p*5)).toFixed(3);
- const up=Math.max(0,(p-.82)/.18);sui.style.opacity=up.toFixed(3);sui.style.transform=`scale(${(.96+.04*up).toFixed(4)})`;sui.classList.toggle('on',up>.6);
- if(up>.6&&!auto)startAuto();if(up<.3&&auto){clearInterval(auto);auto=null}}
-
-/* ---------- screen carousel ---------- */
-const SLIDES=['phone','laptop','headphones','watch','camera','controller'];
-const TABS=[['phone','جوالات'],['laptop','لابتوبات'],['headphones','صوتيات'],['watch','ساعات'],['camera','كاميرات'],['controller','ألعاب']];
-let si=0,auto=null;
-$('stabs').innerHTML=TABS.map(([id,n],i)=>`<button data-si="${i}" aria-pressed="${i===0}">${n}</button>`).join('');
-$('dots').innerHTML=SLIDES.map((_,i)=>`<button data-si="${i}" aria-label="شريحة ${i+1}" aria-current="${i===0}"></button>`).join('');
-function show(i,dir=1){si=(i+SLIDES.length)%SLIDES.length;const p=byId[SLIDES[si]];
- QA('#stabs button,#dots button').forEach(b=>{const on=+b.dataset.si===si;b.hasAttribute('aria-current')?b.setAttribute('aria-current',on):b.setAttribute('aria-pressed',on)});
- $('sinfo').innerHTML=`<span class="kick">عرض الأسبوع${off(p)?` · وفّر ${ar(p.was-p.pr)} د.إ`:''}</span><h2>${p.n}</h2><p class="lead" style="color:#c9cee0">${p.d}</p><div class="sp">${p.sp.map(x=>`<span>${x}</span>`).join('')}</div><div class="price"><b class="num">${ar(p.pr)}</b><span>د.إ</span>${p.was?`<s class="num">${ar(p.was)}</s><em>-${off(p)}%</em>`:''}</div><p style="font-size:13px;color:var(--cyan);margin-top:4px">أو ٤ دفعات <span class="num">${inst(p.pr)}</span> د.إ بدون فوايد</p><div class="sact"><button class="btn" data-add="${p.id}">أضف للسلة</button><a class="btn gh" href="#/p/${p.id}">التفاصيل</a></div>`;
- const im=$('spimg');if(calm){im.src=A+p.id+'.webp';im.alt=p.n;return}im.classList.add('out');setTimeout(()=>{im.src=A+p.id+'.webp';im.alt=p.n;im.classList.remove('out')},320)}
-function startAuto(){if(calm)return;clearInterval(auto);auto=setInterval(()=>show(si+1),5200)}
-$('sNext').onclick=()=>{show(si+1);startAuto()};$('sPrev').onclick=()=>{show(si-1);startAuto()};
-QA('#stabs,#dots').forEach(c=>c.onclick=e=>{const b=e.target.closest('[data-si]');if(b){show(+b.dataset.si);startAuto()}});
-let tx0=null;sui.addEventListener('touchstart',e=>tx0=e.touches[0].clientX,{passive:true});sui.addEventListener('touchend',e=>{if(tx0==null)return;const dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>50){show(si+(dx>0?1:-1));startAuto()}tx0=null});
-
 /* ---------- cards ---------- */
 const card=p=>`<article class="card" data-r><a href="#/p/${p.id}" aria-label="${p.n}"><div class="ph"><img src="${A+p.id}.webp" alt="${p.n}" loading="lazy"></div>${off(p)?`<span class="bd">-${off(p)}%</span>`:''}<h3>${p.n}</h3></a><div class="ds">${p.d}</div><div class="ft"><div><b class="num">${ar(p.pr)} د.إ</b>${p.was?`<s class="num">${ar(p.was)}</s>`:''}<div class="inst">٤ × <span class="num">${inst(p.pr)}</span></div></div><button class="add" data-add="${p.id}" aria-label="أضف ${p.n} للسلة"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></article>`;
 $('cats').innerHTML=[['phone','phone','جوالات','١٢٠ موديل'],['laptop','laptop','لابتوبات','٨٤ موديل'],['audio','headphones','صوتيات','٢١٠ منتج'],['wear','watch','ساعات','٤٦ موديل'],['gaming','controller','ألعاب','٩٠ منتج'],['camera','camera','كاميرات','٣٨ موديل']].map(([c,im,n,s])=>`<a class="cat" href="#/shop?c=${c}" data-r><img src="${A+im}.webp" alt="" loading="lazy"><b>${n}</b><small>${s}</small></a>`).join('');
@@ -483,14 +414,13 @@ function closeO(el){el=el||openS[openS.length-1];if(!el)return;el.classList.remo
 function openCart(){renderCart();if(!$('cart').classList.contains('open'))openO($('cart'))}
 $('cartB').onclick=openCart;ov.onclick=()=>{while(openS.length)closeO()};
 $('burger').onclick=()=>{QA('#mm nav a').forEach((a,i)=>a.style.transitionDelay=(.2+i*.06)+'s');openO($('mm'))};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeO();if($('v-home').classList.contains('on')&&sui.classList.contains('on')&&!openS.length){if(e.key==='ArrowLeft'){show(si+1);startAuto()}if(e.key==='ArrowRight'){show(si-1);startAuto()}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeO()});
 document.addEventListener('click',e=>{const t=e.target;let b;if(b=t.closest('[data-add]')){e.preventDefault();addCart(b.dataset.add);return}if(t.closest('[data-close]')){closeO(t.closest('.drawer,.mm'));return}if(t.closest('#mm a'))closeO($('mm'))});
 let tT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('show'),2200)}
 
 let io;function observe(){if(calm||!('IntersectionObserver'in window)){QA('[data-r]').forEach(e=>e.classList.add('in'));return}io=io||new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.1});QA('[data-r]:not(.in)').forEach(e=>io.observe(e))}
-let tk=false;function onScroll(){tk=false;const home=$('v-home').classList.contains('on');$('hd').classList.toggle('solid',!home||scrollY>$('dive').offsetHeight-innerHeight-10);dive()}
+let tk=false;function onScroll(){tk=false;const home=$('v-home').classList.contains('on');$('hd').classList.toggle('solid',!home||scrollY>innerHeight*.6)}
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onScroll)}},{passive:true});
-addEventListener('resize',()=>{geo();diveP=-1;dive()});
 
 function route(){while(openS.length)closeO();const h=location.hash.replace(/^#/,'')||'/';const [p,q]=h.split('?');const sp=new URLSearchParams(q||'');let v='home';
  if(p==='/shop'){v='shop';sc=sp.get('c')||'all';if(!CATS.find(c=>c[0]===sc))sc='all';renderS()}
@@ -498,11 +428,70 @@ function route(){while(openS.length)closeO();const h=location.hash.replace(/^#/,
  QA('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
  QA('.nav a').forEach(a=>{const on=a.dataset.v===v&&!(v==='shop'&&sc==='deal')||(a.dataset.v==='deal'&&v==='shop'&&sc==='deal');on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  document.title=v==='home'?'فولت | Volt Electronics — جوالات ولابتوبات وسماعات في الإمارات':({shop:'المتجر',p:(byId[p.slice(3)]||{n:''}).n,trade:'استبدل جهازك',stores:'الفروع',checkout:'إتمام الطلب'}[v])+' | فولت';
- if(v!=='home'&&auto){clearInterval(auto);auto=null}
- scrollTo(0,0);geo();diveP=-1;onScroll();observe()}
+ scrollTo(0,0);onScroll();observe();window.__fhActive&&window.__fhActive(v==='home')}
 addEventListener('hashchange',route);
-show(0);renderCart();save();$('cnt').classList.remove('pop');route();
+renderCart();save();$('cnt').classList.remove('pop');window.__V={byId,ar,A,calm};route();
 })();
+</script>
+<script type="module">
+/* folio-style product box row */
+const {byId,ar,A,calm}=window.__V,$=id=>document.getElementById(id);
+const fh=$('fh'),cv=$('fgl'),tip=$('ftip');
+const BX=[['p','phone','#dffc7c'],['p','laptop','#2e4261'],['p','headphones','#f8a45c'],['p','earbuds','#fefefd'],['p','watch','#555658'],['p','camera','#4771bf'],['p','controller','#fd928a'],['p','tablet','#acdbc8'],['p','speaker','#c03551'],
+ ['c','camera','#a9a8ad','درون تصوير 4K'],['c','gaming','#ead9c8','نظارة واقع افتراضي'],['c','laptop','#9d6fd8','كيبورد ميكانيكي'],['c','laptop','#dcf978','ماوس لاسلكي'],['c','audio','#334767','سبيكر ذكي'],['c','camera','#f6a760','كاميرا أكشن'],['c','laptop','#fdfdfd','قارئ كتب إلكتروني'],['c','phone','#545456','جوال قابل للطي'],['c','phone','#436dbb','باور بانك ٢٠ ألف']];
+const info=i=>{const b=BX[i];if(b[0]==='p'){const p=byId[b[1]];return{href:'#/p/'+p.id,n:p.n,s:ar(p.pr)+' د.إ'}}return{href:'#/shop?c='+b[1],n:b[3],s:'تصفح القسم ←'}};
+$('ffall').innerHTML=[0,1,2,4,5,6].map(i=>`<a href="${info(i).href}" aria-label="${info(i).n}"><img src="${A}b${i}.webp" alt=""></a>`).join('');
+function intro(){if(calm){['fwm','frow'].forEach(id=>$(id).style.opacity=1);document.querySelector('.fsub').style.opacity=1;return}
+ $('fwm').animate([{opacity:0,transform:'translateY(4vh)',filter:'blur(14px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:1400,delay:150,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
+ ['frow','.fsub'].forEach((id,k)=>(id[0]==='.'?document.querySelector(id):$(id)).animate([{opacity:0,transform:'translateY(1.2vh)'},{opacity:1,transform:'none'}],{duration:900,delay:850+k*150,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'}))}
+let THREE,RE;
+try{THREE=await import('three');RE=(await import('three/addons/environments/RoomEnvironment.js')).RoomEnvironment}catch(e){}
+const okGL=(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})();
+if(!THREE||!okGL){fh.classList.add('nogl');intro()}else{
+ const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.outputColorSpace=THREE.SRGBColorSpace;
+ const sc=new THREE.Scene();const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RE(),.04).texture;sc.environmentIntensity=.55;
+ const k=new THREE.DirectionalLight(0xfff3e4,2.4);k.position.set(-4,6,6);sc.add(k);const rim=new THREE.DirectionalLight(0xbfd2ff,1.1);rim.position.set(6,3,-4);sc.add(rim);sc.add(new THREE.AmbientLight(0xffffff,.12));
+ const cam=new THREE.PerspectiveCamera(19.5,1,.1,100);
+ const ld=new THREE.TextureLoader();ld.setCrossOrigin('anonymous');
+ const atlas=await new Promise(res=>ld.load(A+'atlas.webp',res,undefined,()=>res(null)));
+ if(!atlas){fh.classList.add('nogl');intro()}else{
+ atlas.colorSpace=THREE.SRGBColorSpace;atlas.anisotropy=r.capabilities.getMaxAnisotropy();
+ const geo=new THREE.BoxGeometry(1,1.5,.34);const N=BX.length;const boxes=[];
+ BX.forEach((b,i)=>{const col=i%6,row=Math.floor(i/6);const t=atlas.clone();t.needsUpdate=true;const e=2/1920,f=2/1440;t.repeat.set(1/6-2*e,1/3-2*f);t.offset.set(col/6+e,1-(row+1)/3+f);
+  const c=new THREE.Color(b[2]),side=c.clone().multiplyScalar(.7),top=c.clone().multiplyScalar(.9);
+  const sm=new THREE.MeshPhysicalMaterial({color:side,roughness:.55,clearcoat:.3}),tm=new THREE.MeshPhysicalMaterial({color:top,roughness:.5,clearcoat:.3});
+  const front=new THREE.MeshPhysicalMaterial({map:t,roughness:.42,clearcoat:.55,clearcoatRoughness:.35});
+  const m=new THREE.Mesh(geo,[sm,sm,tm,tm,front,new THREE.MeshPhysicalMaterial({color:side,roughness:.6})]);m.userData.i=i;
+  const g=new THREE.Group();g.position.set(1.55+i*-.62,-1.12,.9+i*-.5);g.rotation.y=.32;g.add(m);sc.add(g);
+  boxes.push({m,y:-3,v:0,z:0,vz:0})});
+ let W=1,H=1;function size(){W=fh.clientWidth;H=fh.clientHeight;r.setSize(W,H,false);const port=W<H;cam.fov=port?40:21;cam.aspect=W/H;
+  if(port){cam.position.set(3.2,2.6,9.6);cam.lookAt(-2.2,-.2,-1.6)}else{cam.position.set(3.6,2.15,7.4);cam.lookAt(-1.2,.38,-.6)}cam.updateProjectionMatrix()}
+ size();addEventListener('resize',size);
+ let px=-1e4,py=-1e4,inside=false,lastMove=-1e4,active=true,hov=-1;const coarse=matchMedia('(pointer:coarse)').matches;
+ const rc=new THREE.Raycaster(),nd=new THREE.Vector2();
+ function pick(x,y){nd.set(x/W*2-1,-(y/H)*2+1);rc.setFromCamera(nd,cam);const h=rc.intersectObjects(boxes.map(b=>b.m),false)[0];return h?h.object.userData.i:-1}
+ const rel=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+ cv.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;[px,py]=rel(e);inside=true;lastMove=performance.now();const i=pick(px,py);
+  if(i!==hov){hov=i;fh.classList.toggle('hot',i>=0);if(i>=0){const o=info(i);tip.innerHTML=o.n+'<small>'+o.s+'</small>'}tip.classList.toggle('on',i>=0)}
+  if(i>=0){tip.style.left=px+'px';tip.style.top=py+'px'}});
+ cv.addEventListener('pointerleave',()=>{inside=false;hov=-1;tip.classList.remove('on');fh.classList.remove('hot')});
+ addEventListener('blur',()=>{inside=false});
+ cv.addEventListener('click',e=>{const [x,y]=rel(e);const i=pick(x,y);if(i>=0)location.hash=info(i).href.slice(1)});
+ const v3=new THREE.Vector3();
+ function proj(i){boxes[i].m.getWorldPosition(v3);v3.y+=.1;v3.project(cam);return[(v3.x+1)/2*W,(1-v3.y)/2*H]}
+ const t0=performance.now();let last=t0;
+ window.__fhActive=a=>{active=a};
+ (function loop(now){requestAnimationFrame(loop);if(!active||scrollY>H*1.1)return;const dt=Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000;
+  let cx=px,cy=py,on=inside;
+  if(!calm&&(coarse||now-lastMove>4000)){const u=(Math.sin(t*.45)+1)/2;const a=proj(Math.min(N-2,13)),b=proj(1);cx=a[0]+(b[0]-a[0])*u;cy=a[1]+(b[1]-a[1])*u;on=true}
+  const s=Math.max(W,H)*.085;
+  boxes.forEach((b,i)=>{let lift=0;if(on){const [sx,sy]=proj(i);lift=.78*Math.exp(-((sx-cx)**2+((sy-cy)*.55)**2)/(s*s))}
+   if(i===hov)lift=Math.max(lift,.78);
+   const ty=calm?0:(t>.25+(N-i)*.035?lift:-3),tz=lift*.35;
+   if(calm){b.y=ty;b.z=tz;b.v=0}else{const h=dt/4;for(let k=0;k<4;k++){b.v+=((ty-b.y)*70-b.v*12.5)*h;b.y+=b.v*h;b.vz+=((tz-b.z)*70-b.vz*12.5)*h;b.z+=b.vz*h}}
+   b.m.position.y=b.y;b.m.position.z=b.z;b.m.rotation.x=-b.v*.012});
+  r.render(sc,cam)})(t0);
+ intro()}}
 </script>
 </body>
 </html>
