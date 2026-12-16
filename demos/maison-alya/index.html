@@ -636,7 +636,7 @@ async function start(){
  const pc=document.createElement('canvas'),ctx=pc.getContext('2d');const tex=new THREE.CanvasTexture(pc);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
  const printMat=new THREE.MeshBasicMaterial({map:tex,transparent:true,toneMapped:false,depthWrite:false});
  await Promise.all([document.fonts.load('500 80px "Noto Kufi Arabic"'),document.fonts.load('300 20px "Noto Kufi Arabic"'),document.fonts.load('600 30px "Cormorant Garamond"'),document.fonts.load('400 16px "IBM Plex Sans Arabic"')]).catch(()=>{});
- const photo=new Image();photo.src='assets/cuff.webp';await photo.decode().catch(()=>{});
+ const photo=new Image();photo.crossOrigin='anonymous';photo.src='assets/cuff.webp';await photo.decode().catch(()=>{});
  let W,H,L={},pieces=[],port=false,hoverK=null,S=1;
  // pattern (x right, y down); landscape mirrored for RTL, portrait transposed
  const base={tAB:[.22,0],tBC:[.515,0],tCE:[.84,0],bAD:[.34,1],bDE:[.865,1],J0:[.385,.72],J1:[.48,.62],J2:[.716,.49]};
