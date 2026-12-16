@@ -67,27 +67,27 @@ body.glass .hd .in{pointer-events:none}
 /* runway lookbook hero */
 .hero{position:relative;height:100vh;height:100svh;min-height:600px;background:#f6f2eb;display:grid;grid-template-rows:76px 1fr;overflow:hidden}
 .lb{position:relative;display:grid;grid-template-columns:clamp(250px,23vw,360px) 1fr;direction:ltr;min-height:0}
-.stage{position:relative;overflow:hidden;min-width:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;outline:none;
- background:linear-gradient(transparent 62%,rgba(255,255,255,.6) 100%),linear-gradient(90deg,#f7f3ec 0%,#efe7da 40%,#ebe2d3 64%,#f3ede4 100%)}
+.stage{position:relative;overflow:hidden;min-width:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;outline:none;color:#f3ece1;
+ background:radial-gradient(60% 70% at 30% 52%,#3d332d 0%,#2e2622 55%,#221c19 100%)}
 .stage.drag{cursor:grabbing}
 .line{position:absolute;inset:0}
 .mdl{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,filter}
-.mdl img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
-.mdl:before{content:"";position:absolute;left:10%;right:10%;bottom:-1.4%;height:3.4%;border-radius:50%;background:radial-gradient(closest-side,rgba(90,70,45,.28),transparent)}
+.mdl img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
+.mdl:before{content:"";position:absolute;inset:-12%;border-radius:50%;background:radial-gradient(closest-side,rgba(232,196,128,.16),transparent);pointer-events:none}
 .intro{position:absolute;z-index:200;right:clamp(20px,3.4vw,52px);top:clamp(18px,4vh,42px);width:min(400px,44%);direction:rtl;pointer-events:none}
-.intro .ey{font-family:"Cormorant Garamond";font-weight:600;letter-spacing:.32em;font-size:13px;color:#8a6a35}
-.intro h1{font-size:clamp(28px,3vw,46px);font-weight:400;line-height:1.25;margin-top:10px;color:#15120f}
-.intro p{margin-top:12px;font-size:15px;line-height:1.8;color:#6d6256}
+.intro .ey{font-family:"Cormorant Garamond";font-weight:600;letter-spacing:.32em;font-size:13px;color:#d4b072}
+.intro h1{font-size:clamp(28px,3vw,46px);font-weight:400;line-height:1.25;margin-top:10px;color:#f6efe4}
+.intro p{margin-top:12px;font-size:15px;line-height:1.8;color:#bcae9c}
 .tag{position:absolute;z-index:200;right:clamp(20px,3.4vw,52px);bottom:clamp(20px,4.6vh,46px);direction:rtl}
-.look{display:flex;align-items:flex-end;gap:14px;color:#15120f}
-.look span:first-child{font-size:15px;color:#6d6256;padding-bottom:8px}
+.look{display:flex;align-items:flex-end;gap:14px;color:#f6efe4}
+.look span:first-child{font-size:15px;color:#bcae9c;padding-bottom:8px}
 .win{height:64px;overflow:hidden}
 .roll{display:block;will-change:transform}
 .roll b{display:block;height:64px;line-height:64px;font-family:"Cormorant Garamond";font-weight:500;font-size:64px;letter-spacing:.02em}
-.tag .nm{font-size:16px;margin:2px 0 12px;color:#15120f;min-height:26px}
+.tag .nm{font-size:16px;margin:2px 0 12px;color:#f6efe4;min-height:26px}.tag .nm small{color:#d4b072;margin-inline-start:8px;font-size:14px}
 .tag .row{display:flex;gap:10px;align-items:center;pointer-events:auto}
-.tag .arr{width:44px;height:44px;border-radius:99px;border:1px solid rgba(21,18,15,.25);background:rgba(255,255,255,.4);display:grid;place-items:center;cursor:pointer;transition:background .3s}
-.tag .arr:hover{background:#fff}
+.tag .arr{width:44px;height:44px;border-radius:99px;border:1px solid rgba(246,239,228,.3);background:rgba(255,255,255,.06);color:#f6efe4;display:grid;place-items:center;cursor:pointer;transition:background .3s}
+.tag .arr:hover{background:rgba(255,255,255,.16)}.tag .btn.d{background:#d4b072;color:#1a1512}
 .hint3{display:none;position:absolute;z-index:200;left:50%;bottom:22px;transform:translateX(-50%);font-size:12px;letter-spacing:.06em;color:#8b8073;direction:rtl;pointer-events:none;white-space:nowrap}
 .rail{position:relative;overflow:hidden;background:#15120f;min-height:0;direction:rtl}
 .rcard{position:absolute;left:0;top:0;width:100%;display:flex;flex-direction:column;padding:16px 18px;will-change:transform;background:#15120f;border-bottom:1px solid rgba(255,255,255,.06)}
@@ -104,7 +104,7 @@ body.glass .hd .in{pointer-events:none}
 .rcard .fv{position:absolute;top:24px;right:26px;z-index:2;width:36px;height:36px;border-radius:99px;border:0;background:rgba(21,18,15,.55);color:#efe9df;display:grid;place-items:center;cursor:pointer}
 .rcard .fv svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
 .rcard .fv[aria-pressed=true] svg{fill:#c9a66b;stroke:#c9a66b}
-.hero .wait{position:absolute;inset:0;z-index:300;background:#f6f2eb;transition:opacity .6s;pointer-events:none}
+.hero .wait{position:absolute;inset:0;z-index:300;background:#2a231f;transition:opacity .6s;pointer-events:none}
 .hero .wait.gone{opacity:0}
 @media(max-width:820px){
  .hero{grid-template-rows:72px 1fr;min-height:640px}
@@ -366,16 +366,16 @@ body.lock{overflow:hidden}
 
 <main id="main">
 <div class="view" data-view="home">
- <section class="hero" id="hero" aria-label="ميزون عليا، عرض الإطلالات">
+ <section class="hero" id="hero" aria-label="ميزون عليا، عرض المجوهرات">
   <div></div>
   <div class="lb">
    <aside class="rail" id="rail" aria-label="قطع الإطلالة"></aside>
-   <div class="stage" id="stage" tabindex="0" aria-label="إطلالات الموسم. اسحبي أو استخدمي الأسهم عشان تتنقلين بين الإطلالات.">
+   <div class="stage" id="stage" tabindex="0" aria-label="مجوهرات الموسم. اسحبي أو استخدمي الأسهم عشان تتنقلين بين القطع.">
     <div class="line" id="line"></div>
-    <div class="intro"><div class="ey">MAISON ALYA · AW 2027</div><h1>إطلالات الموسم،<br>وقطع تبقى معك.</h1><p>ست إطلالات من أتيليه البوابة. كل إطلالة معها الحقيبة والمجوهرات اللي تكمّلها، بكميات محدودة ومرقّمة.</p></div>
-    <div class="tag"><div class="look" aria-live="polite"><span>الإطلالة</span><span class="win"><span class="roll" id="roll"></span></span></div><div class="nm" id="lkName"></div>
-     <div class="row"><button class="arr" id="lkNext" aria-label="الإطلالة اللي بعدها"><svg class="i" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><button class="arr" id="lkPrev" aria-label="الإطلالة اللي قبلها"><svg class="i" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button><a class="btn d" id="lkShop" href="#/shop">تسوّقي الإطلالة</a></div></div>
-    <div class="hint3">اسحبي يمين ويسار عشان تمشي العارضات</div>
+    <div class="intro"><div class="ey">MAISON ALYA · AW 2027</div><h1>مجوهرات الموسم،<br>قطع تبقى معك.</h1><p>ذهب ١٨ قيراط وألماس طبيعي، مصنوعة يدوياً في أتيليه البوابة. كل قطعة مرقّمة وبكمية محدودة.</p></div>
+    <div class="tag"><div class="look" aria-live="polite"><span>القطعة</span><span class="win"><span class="roll" id="roll"></span></span></div><div class="nm" id="lkName"></div>
+     <div class="row"><button class="arr" id="lkNext" aria-label="القطعة اللي بعدها"><svg class="i" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><button class="arr" id="lkPrev" aria-label="القطعة اللي قبلها"><svg class="i" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button><a class="btn d" id="lkShop" href="#/shop">شوفي القطعة</a></div></div>
+    <div class="hint3">اسحبي يمين ويسار</div>
    </div>
   </div>
   <div class="wait" id="lbWait"></div>
@@ -630,18 +630,12 @@ addEventListener('hashchange',route);route();
 <script>
 /* runway lookbook */
 (function(){
- const LOOKS=[
-  {n:'عباية حرير عاجية',w:'ivory silk',items:['tophandle','cuff']},
-  {n:'عباية كريب سوداء',items:['tote','chain']},
-  {n:'معطف كشمير جملي',items:['ring','wallet']},
-  {n:'قفطان ساتان وردي',items:['studs','carre']},
-  {n:'عباية كحلية مطرّزة',items:['pendant','chain']},
-  {n:'عباية بليسيه شمبانيا',items:['carre','wallet']}];
+ const LOOKS=['cuff','pendant','studs','ring','chain'].map(id=>({id,n:pById(id).n}));
  const KX=[-.2,.256,.504,.654,.765,.85,.915],KF=[1.14,.9,.787,.714,.661,.626,.6],KH=[1.18,.8,.56,.43,.33,.255,.19],KB=[0,0,1.5,4,8,12,17],KO=[1,1,1,1,.86,.5,0];
  const N=LOOKS.length,stage=$('stage'),line=$('line'),rail=$('rail'),roll=$('roll');
  const wrap=(x,n)=>((x%n)+n)%n,clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
- const ppl=LOOKS.map((l,i)=>{const e=document.createElement('div');e.className='mdl';e.dataset.i=i;const im=new Image();im.src=A+'m'+i+'.webp';im.alt='';e.append(im);line.append(e);return{e,im,r:.33,f:'',o:''}});
- const ITEMS=[];LOOKS.forEach(l=>l.items.forEach(id=>ITEMS.push(id)));
+ const ppl=LOOKS.map((l,i)=>{const e=document.createElement('div');e.className='mdl';e.dataset.i=i;const im=new Image();im.src=A+l.id+'.webp';im.alt='';e.append(im);line.append(e);return{e,im,r:.33,f:'',o:''}});
+ const ITEMS=LOOKS.map(l=>l.id).concat(LOOKS.map(l=>l.id));
  const cards=ITEMS.map((id,i)=>{const p=pById(id);const e=document.createElement('article');e.className='rcard'+(i%2?' alt':'');
   e.innerHTML='<a class="shot" href="#/p/'+id+'" aria-label="'+p.n+'"><img src="'+A+id+'.webp" alt="" loading="lazy"></a><button class="fv" data-wish="'+id+'" aria-pressed="'+WISH.includes(id)+'" aria-label="أضيفي '+p.n+' للمفضلة"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><div class="meta"><div><h3>'+p.n+'</h3><small>'+fmt(p.p)+' د.إ</small></div><a class="add" href="#/p/'+id+'" aria-label="شوفي '+p.n+'"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M12 5v14M5 12h14"/></svg></a></div>';rail.append(e);return e});
  for(let i=0;i<=N;i++){const b=document.createElement('b');b.textContent='0'+(1+i%N);roll.append(b)}
@@ -651,18 +645,18 @@ addEventListener('hashchange',route);route();
   cs=side?156:rail.clientHeight/3;cards.forEach(c=>c.style.height=side?'100%':cs+'px');dirty=true}
  function paint(){
   ppl.forEach((m,i)=>{let d=wrap(i-p,N);if(d>N-1)d-=N;const k=clamp(d+1,0,6),a=Math.floor(k),b=Math.min(6,a+1),t=k-a,mix=A=>A[a]+(A[b]-A[a])*t;
-   const h=mix(KH)*H*(side?.92:1),s=h/base,w=h*m.r,x=mix(KX)*W-w/2,y=mix(KF)*H-h;
+   const h=Math.min(mix(KH)*H*(side?.92:1)*.78,W*(side?.78:.62)*mix(KH)/KH[1]),s=h/base,w=h*m.r,x=mix(KX)*W-w/2,y=mix(KF)*H*(side?.8:1)-h;
    m.e.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) scale('+s.toFixed(4)+')';
    const f=mix(KB)/s,fs=f<.2?'none':'blur('+f.toFixed(1)+'px)',o=mix(KO).toFixed(3);if(fs!==m.f){m.f=fs;m.e.style.filter=fs}if(o!==m.o){m.o=o;m.e.style.opacity=o}m.e.style.zIndex=100-Math.round(d*10)});
   const all=cs*ITEMS.length;cards.forEach((c,i)=>{let y=wrap(i*cs-p*2*cs,all);if(y>all-cs)y-=all;c.style.transform=side?'translate3d('+(-y).toFixed(1)+'px,0,0)':'translate3d(0,'+y.toFixed(1)+'px,0)';if(side)c.style.left='auto',c.style.right='0'});
   roll.style.transform='translate3d(0,'+(-wrap(p,N)*roll.firstChild.offsetHeight).toFixed(1)+'px,0)';
-  const cur=wrap(Math.round(p),N);if(cur!==shown){shown=cur;$('lkName').textContent=LOOKS[cur].n;$('lkShop').href='#/p/'+LOOKS[cur].items[0]}}
+  const cur=wrap(Math.round(p),N);if(cur!==shown){shown=cur;const q=pById(LOOKS[cur].id);$('lkName').innerHTML=q.n+'<small>'+fmt(q.p)+' د.إ</small>';$('lkShop').href='#/p/'+q.id}}
  function frame(now){const dt=Math.min(50,now-last)||16;last=now;const was=p;if(RM)p=target;else p+=(target-p)*(1-Math.exp(-dt*.0072));if(Math.abs(target-p)<.0004)p=target;if(p!==was||dirty){dirty=false;paint()}requestAnimationFrame(frame)}
  let down=false,sx=0,st=0,moved=0,wheelT=0,idle=0;const PULL=()=>Math.max(150,W*.2);
  stage.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;down=true;sx=e.clientX;st=target;moved=0;idle=performance.now();stage.setPointerCapture(e.pointerId);stage.classList.add('drag')});
  stage.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));target=st-dx/PULL()});
  function rel(e){if(!down)return;down=false;stage.classList.remove('drag');idle=performance.now();
-  if(moved<6){const hit=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.classList&&x.classList.contains('mdl'));if(hit){let d=Math.round(wrap(+hit.dataset.i-target,N));if(d>0&&d<N)target=Math.round(target)+d;else if(d===0)location.hash='#/p/'+LOOKS[+hit.dataset.i].items[0]}}else target=Math.round(target)}
+  if(moved<6){const hit=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.classList&&x.classList.contains('mdl'));if(hit){let d=Math.round(wrap(+hit.dataset.i-target,N));if(d>0&&d<N)target=Math.round(target)+d;else if(d===0)location.hash='#/p/'+LOOKS[+hit.dataset.i].id}}else target=Math.round(target)}
  stage.addEventListener('pointerup',rel);stage.addEventListener('pointercancel',rel);
  stage.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();target+=clamp(e.deltaX,-120,120)/420;idle=performance.now();clearTimeout(wheelT);wheelT=setTimeout(()=>{target=Math.round(target)},150)},{passive:false});
  stage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();target=Math.round(target)+1;idle=performance.now()}if(e.key==='ArrowRight'){e.preventDefault();target=Math.round(target)-1;idle=performance.now()}});
