@@ -549,7 +549,7 @@ let tick=false;function onScroll(){tick=false;const home=$('v-home').classList.c
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
 
 /* router */
-function route(){const h=location.hash.replace(/^#/,'')||'/';const [p,q]=h.split('?');const sp=new URLSearchParams(q||'');let v='home';
+function route(){while(openS.length)closeO();const h=location.hash.replace(/^#/,'')||'/';const [p,q]=h.split('?');const sp=new URLSearchParams(q||'');let v='home';
  if(p==='/shop'){v='shop';sCat=sp.get('c')||'all';sCon='';renderS()}
  else if(p.startsWith('/p/')){v='p';renderP(p.slice(3))}
  else if(p==='/quiz'){v='quiz';QA2={};qi=0;renderQ()}
