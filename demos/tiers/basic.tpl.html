@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>موقع تجريبي | باقة 300</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{background:#fff;margin:0}
+*{box-sizing:border-box}
+body{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;color:#1d1d1f;line-height:1.6;font-size:16px}
+a{color:inherit}
+img{display:block;max-width:100%}
+.tier{background:#111;color:#ddd;font-size:13px;text-align:center;padding:8px 12px}
+.tier a{color:#fff;font-weight:600;margin:0 4px}
+.tier b{color:#fff}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid #e5e5e5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-size:20px;font-weight:700;text-decoration:none}
+.btn{display:inline-block;background:var(--acc);color:var(--on);text-decoration:none;font-weight:600;font-size:15px;padding:10px 18px;border-radius:6px;border:0;cursor:pointer;font-family:inherit}
+.btn.sm{padding:8px 12px;font-size:14px}
+.hero .wrap{display:grid;gap:24px;padding-top:32px;padding-bottom:32px;align-items:center}
+@media(min-width:800px){.hero .wrap{grid-template-columns:1fr 1fr;padding-top:48px;padding-bottom:48px}}
+h1{font-size:30px;line-height:1.3;margin:0 0 12px}
+.hero p{color:#555;margin:0 0 20px}
+.hero img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#eee}
+section{padding:32px 0;border-top:1px solid #eee}
+h2{font-size:24px;margin:0 0 16px}
+.cats{color:#666;font-size:14px;margin:-8px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:800px){.grid{grid-template-columns:repeat(4,1fr);gap:16px}}
+.card{border:1px solid #e5e5e5;border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:1;object-fit:var(--fit);background:var(--ib)}
+.card .in{padding:10px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-size:15px;line-height:1.4;margin:0}
+.card small{color:#777;font-size:13px}
+.card .pr{font-weight:700;margin-top:auto}
+.card .btn{text-align:center;margin-top:6px}
+.about .wrap{display:grid;gap:20px;align-items:center}
+@media(min-width:800px){.about .wrap{grid-template-columns:1fr 1fr}}
+.about img{border-radius:8px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.contact ul{list-style:none;padding:0;margin:0 0 16px}
+.contact li{padding:6px 0;border-bottom:1px solid #f0f0f0}
+footer{background:#f6f6f6;color:#666;font-size:13px;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<div class="tier" id="tier"></div>
+<header><div class="wrap"><a class="logo" id="logo" href="#"></a><a class="btn sm" id="wa1" target="_blank" rel="noopener">واتساب</a></div></header>
+<main>
+<div class="hero"><div class="wrap"><div><h1 id="h1"></h1><p id="sub"></p><a class="btn" id="wa2" target="_blank" rel="noopener">اطلب على واتساب</a></div><img id="hero" alt=""></div></div>
+<section id="items"><div class="wrap"><h2 id="h2"></h2><p class="cats" id="cats"></p><div class="grid" id="grid"></div></div></section>
+<section class="about"><div class="wrap"><div><h2>من نحن</h2><p id="about"></p></div><img id="aimg" alt=""></div></section>
+<section class="contact"><div class="wrap"><h2>تواصل معنا</h2><ul id="info"></ul><a class="btn" id="wa3" target="_blank" rel="noopener">كلمنا على واتساب</a></div></section>
+</main>
+<footer id="foot"></footer>
+<script>
+(function(){
+var ALL=__DATA__,AB='__AB__',TB='__TB__',WA='971588563303';
+var k=(location.search.match(/[?&]k=([a-z]+)/)||[])[1]||'perfumes';
+var d=ALL.filter(function(x){return x.key===k})[0]||ALL[0];
+function img(f){return f.indexOf('T:')===0?TB+f.slice(2):AB+d.dir+'/assets/'+f}
+function num(n){return typeof n==='number'?n.toLocaleString('en-US'):n}
+function wa(m){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(m)}
+var R=document.documentElement.style;R.setProperty('--acc',d.acc);R.setProperty('--on',d.on);R.setProperty('--fit',d.fit);R.setProperty('--ib',d.imgbg);
+document.title=d.name+' | '+d.kind;
+var base='/d/example-'+d.key+'-'+d.slug;
+document.getElementById('tier').innerHTML='هذي نسخة <b>باقة 300</b> (أساسية) · شوف <a href="/d/t500/index.html?k='+d.key+'">باقة 500</a> · <a href="'+base+'">باقة 800</a> · <a href="/d/demos">كل المواقع</a>';
+document.getElementById('logo').textContent=d.name;
+document.getElementById('h1').textContent=d.tag;
+document.getElementById('sub').textContent=d.sub;
+var h=document.getElementById('hero');h.src=img(d.hero);h.alt=d.name;
+var lbl={shop:'منتجاتنا',food:'المنيو',service:'خدماتنا',property:'عقارات متاحة'}[d.type];
+document.getElementById('h2').textContent=lbl;
+document.getElementById('cats').textContent=d.cats.join(' · ');
+var order=d.type==='property'?'اطلب معاينة':d.type==='service'?'احجز':'اطلب';
+document.getElementById('grid').innerHTML=d.items.map(function(it){
+  return '<div class="card"><img loading="lazy" src="'+img(it[0])+'" alt="'+it[1]+'"><div class="in"><h3>'+it[1]+'</h3><small>'+it[4]+'</small><div class="pr">'+num(it[2])+' درهم</div><a class="btn sm" target="_blank" rel="noopener" href="'+wa('السلام عليكم، أبي '+it[1]+' من '+d.name)+'">'+order+'</a></div></div>'}).join('');
+document.getElementById('about').textContent=d.name+' في الإمارات. '+d.sub;
+var a=document.getElementById('aimg');a.src=img(d.about_img);a.alt=d.name;
+document.getElementById('info').innerHTML='<li>العنوان: دبي، الإمارات</li><li>الدوام: يومياً من 10 الصبح إلى 10 بالليل</li><li>الهاتف: 971588563303+</li>';
+var m='السلام عليكم، أبي أطلب من '+d.name;
+['wa1','wa2','wa3'].forEach(function(i){document.getElementById(i).href=wa(m)});
+document.getElementById('foot').textContent='© '+d.name+' '+new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
