@@ -66,19 +66,42 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:24px 16px 40px
 .tiers a{flex:1;text-align:center;font:600 12px/1 Manrope,sans-serif;padding:8px 0;border-radius:8px;border:1px solid var(--line);transition:background .3s var(--ease),color .3s var(--ease)}
 .tiers a:hover{background:var(--fg);color:var(--bg)}
 .tiers a.t8{background:var(--gold);color:#1a130a;border-color:var(--gold)}
-.pk{display:grid;gap:12px;margin:8px 0 8px}
-@media(min-width:800px){.pk{grid-template-columns:repeat(3,1fr);gap:16px}}
-.pc{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:20px;display:flex;flex-direction:column;gap:8px}
-.pc.hot{border-color:var(--gold)}
-.pc .pn{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.pc h3{margin:0;font-size:18px}
-.pc .pr{font:700 28px/1 Manrope,sans-serif;color:var(--gold)}
-.pc .pr small{font-size:13px;color:var(--mute);font-weight:500}
-.pc p{margin:0;color:var(--mute);font-size:14px}
-.pc ul{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:6px;font-size:14px}
-.pc li{display:flex;gap:8px}.pc li::before{content:"✓";color:var(--gold);font-weight:700}
-.pc li.no{color:var(--mute)}.pc li.no::before{content:"–";color:var(--mute)}
-.pc .wa{margin-top:auto;justify-content:center}
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 12px}
+.pt{position:relative;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px 10px 12px;text-align:center;display:flex;flex-direction:column;gap:2px;cursor:pointer;font:inherit;color:inherit;transition:border-color .3s var(--ease),transform .3s var(--ease)}
+.pt:active{transform:scale(.98)}
+.pt .pr{font:700 26px/1.1 Manrope,sans-serif}
+.pt .pr small{display:block;font-size:12px;color:var(--mute);font-weight:500}
+.pt b{font-size:14px;font-weight:600;margin-top:4px}
+.pt span{font-size:12px;color:var(--mute);line-height:1.4}
+.pt.hot{border-color:var(--gold)}
+.pt.hot::before{content:attr(data-badge);position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--gold);color:#1a130a;font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px;white-space:nowrap}
+.pt[aria-pressed=true]{background:#221f1b;border-color:var(--fg)}
+.cmp{width:100%;max-width:900px;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);font-size:14px}
+.cmp th,.cmp td{padding:11px 6px;text-align:center;border-bottom:1px solid var(--line)}
+.cmp tr:last-child td{border-bottom:0}
+.cmp th:first-child,.cmp td:first-child{text-align:start;padding-inline-start:14px;width:46%;color:var(--fg)}
+.cmp thead th{font:700 16px Manrope,sans-serif;color:var(--fg);background:#141311}
+.cmp thead th small{display:block;font:500 11px inherit;font-family:inherit;color:var(--mute)}
+.cmp td{color:var(--mute)}
+.cmp .y{color:var(--gold);font-weight:700;font-size:16px}
+.cmp .n{color:#4a463f}
+.cmp .c8{background:rgba(214,178,122,.06)}
+.cmp .sel{background:rgba(244,239,230,.07)}
+.cmp a.try{display:inline-block;font-size:12px;font-weight:600;padding:6px 10px;border-radius:99px;border:1px solid var(--line);color:var(--fg)}
+.cmp a.ord{display:inline-block;font-size:12px;font-weight:700;padding:7px 10px;border-radius:99px;background:#25d366;color:#06170c}
+.pkd{margin:12px 0 0;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:16px}
+.pkd h3{margin:0 0 4px;font-size:18px}
+.pkd p{margin:0 0 12px;color:var(--mute);font-size:14px}
+.pkd .row{display:flex;gap:8px}
+.pkd .row a{flex:1;justify-content:center}
+.pkd .inc{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:6px;font-size:14px}.pkd .inc li{display:flex;gap:8px}.pkd .inc li::before{content:"✓";color:var(--gold);font-weight:700}
+.ghost{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:14px}
+@media(min-width:800px){.pk{gap:16px}.pt{padding:20px}.pt .pr{font-size:34px}}
+.vsel{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 4px;font-size:14px;color:var(--mute)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg button{height:34px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:var(--fg);font:600 13px Manrope,"IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#1a130a}
+.vtag{position:absolute;bottom:8px;inset-inline-end:8px;background:var(--gold);color:#1a130a;padding:2px 8px;border-radius:999px;font:700 12px Manrope,"IBM Plex Sans Arabic",sans-serif}
 .sec-h{font-size:24px;line-height:1.3;margin:40px 0 4px}
 .sec-p{color:var(--mute);margin:0 0 16px;font-size:14px}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
@@ -107,10 +130,14 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:24px 16px 40px
     </ul>
   </section>
   <h2 class="sec-h" data-t="pkH">الباقات: شو الفرق؟</h2>
-  <p class="sec-p" data-t="pkP">كل موقع في المكتبة له ٣ نسخ. افتح أي واحد وقارن بنفسك.</p>
+  <p class="sec-p" data-t="pkP">٣ باقات بس. اضغط على أي باقة تشوف شو فيها، وجرب موقع بنفس مستواها.</p>
   <div class="pk" id="pk"></div>
+  <div class="pkd" id="pkd"></div>
+  <h2 class="sec-h" data-t="cmpH">قارن الباقات</h2>
+  <p class="sec-p" data-t="cmpP">✓ يعني موجود في الباقة.</p>
+  <div id="cmp"></div>
   <h2 class="sec-h" data-t="gH">المواقع</h2>
-  <p class="sec-p" data-t="gP">اضغط على الصورة تشوف نسخة ٨٠٠، أو اختار الباقة من تحت.</p>
+  <div class="vsel"><span data-t="vsel">افتح المواقع بنسخة باقة:</span><div class="seg" id="seg"></div></div>
   <nav class="filters" id="filters" aria-label="تصنيف"></nav>
   <div class="grid" id="grid"></div>
   <section class="cta reveal">
@@ -140,15 +167,25 @@ var D=[
 ['realestate','kae99h','svc','مفتاح النخلة','Palm Key','عقارات','Real estate']];
 
 var PK=[
- {p:300,ar:'أساسية',en:'Basic',dar:'موقع بسيط ونظيف يعرض محلك وتستقبل الطلبات على الواتساب.',den:'A clean, simple site that shows your shop and takes orders on WhatsApp.',
-  f:[['صفحة وحدة فيها كل شي','One page with everything',1],['منتجاتك بالصور والأسعار','Your products with photos and prices',1],['الطلب على واتساب','Orders on WhatsApp',1],['يشتغل على الجوال','Works on phones',1],['حركة وأنيميشن','Motion and animation',0],['سلة ودفع أونلاين','Cart and online payment',0]]},
- {p:500,ar:'متقدمة',en:'Advanced',hot:1,dar:'تصميم بألوان محلك مع حركة ناعمة، وسلة ودفع أونلاين.',den:'Your brand colours with smooth motion, plus a cart and online payment.',
-  f:[['كل اللي في باقة ٣٠٠','Everything in 300',1],['تصميم بهوية محلك','Design in your brand identity',1],['حركة خفيفة وأنيميشن عند التمرير','Light motion and scroll animation',1],['أقسام وفلترة وعرض سريع','Categories, filters and quick view',1],['سلة ودفع بالبطاقة و Apple Pay و tabby','Cart, card, Apple Pay and tabby payment',1],['حجز مواعيد، آراء العملاء، أسئلة شائعة','Bookings, reviews and FAQ',1]]},
- {p:800,ar:'احترافية',en:'Pro',dar:'موقع سينمائي يبهر من أول ثانية، مصمم خصيصاً لمحلك.',den:'A cinematic site that wows from the first second, made only for you.',
-  f:[['كل اللي في باقة ٥٠٠','Everything in 500',1],['تصميم خاص ما يتكرر','One of a kind design',1],['فيديوهات وأنيميشن احترافي','Pro video and animation',1],['حركة مرتبطة بالتمرير وتجربة تفاعلية','Scroll driven, interactive experience',1],['عربي وانقليزي','Arabic and English',1],['صور ومحتوى مولد بالذكاء الاصطناعي','AI made photos and media',1]]}];
+ {p:300,ar:'الأساسية',en:'Basic',far:'تبي تبدأ بسرعة',fen:'Start fast',dar:'موقع بسيط ونظيف يعرض محلك ومنتجاتك، والزبون يطلب على الواتساب.',den:'A clean, simple site that shows your shop and products, with orders on WhatsApp.'},
+ {p:500,ar:'المتقدمة',en:'Advanced',hot:1,far:'ننصح فيها لأغلب المحلات',fen:'Our pick for most shops',dar:'تصميم بألوان محلك مع حركة ناعمة، وسلة ودفع أونلاين وحجز مواعيد.',den:'Your brand colours with smooth motion, plus cart, online payment and bookings.'},
+ {p:800,ar:'الاحترافية',en:'Pro',far:'تبي تبهر زبونك',fen:'Wow your customers',dar:'موقع سينمائي مصمم خصيصاً لمحلك، فيه فيديو وأنيميشن احترافي وعربي وانقليزي.',den:'A cinematic site made only for you, with pro video, animation, Arabic and English.'}];
+var F=[
+ ['يشتغل على الجوال','Works on phones',[1,1,1]],
+ ['منتجاتك بالصور والأسعار','Products with photos and prices',[1,1,1]],
+ ['الطلب على واتساب','Orders on WhatsApp',[1,1,1]],
+ ['تصميم بهوية وألوان محلك','Your brand identity and colours',[0,1,1]],
+ ['حركة وأنيميشن','Motion and animation',['—',['خفيفة','Light'],['احترافية','Pro']]],
+ ['سلة ودفع (بطاقة، Apple Pay، tabby)','Cart and payment (card, Apple Pay, tabby)',[0,1,1]],
+ ['أقسام وفلترة وعرض سريع','Categories, filters, quick view',[0,1,1]],
+ ['حجز مواعيد وآراء العملاء','Bookings and reviews',[0,1,1]],
+ ['تصميم خاص ما يتكرر','One of a kind design',[0,0,1]],
+ ['فيديوهات وصور بالذكاء الاصطناعي','AI made video and photos',[0,0,1]],
+ ['عربي وانقليزي','Arabic and English',[0,0,1]]];
+var sel=500,ver=800;
 function tierUrl(d,p){return p===800?'/d/example-'+d[0]+'-'+d[1]:'/d/t'+p+'/index.html?k='+d[0]}
 var CATS=[['all','الكل','All'],['shop','متاجر','Shops'],['food','مطاعم وكافيهات','Food & drink'],['svc','خدمات','Services']];
-var T={en:{skip:'Skip to sites',ask:'Get your site',eyebrow:'Website library',h1:'See your website before we build it.',sub:'Every site here is live, with its own design and motion. Open it on your phone, pick the one you like, and we build one like it for your business.',s1:'versions to try: 13 sites × 3 packages',s2:'works on phones',s3:'Arabic and English',ctaH:'Like one? We will build yours.',ctaP:'Send us the name of the site you liked on WhatsApp, and we reply today.',ctaB:'Chat on WhatsApp',foot:'© Fakhry Studio · UAE',open:'Open site',pkH:'Packages: what is the difference?',pkP:'Every site in the library comes in 3 versions. Open any one and compare.',gH:'Sites',gP:'Tap the picture for the 800 version, or pick a package below.'},ar:{}};
+var T={en:{skip:'Skip to sites',ask:'Get your site',eyebrow:'Website library',h1:'See your website before we build it.',sub:'Every site here is live, with its own design and motion. Open it on your phone, pick the one you like, and we build one like it for your business.',s1:'versions to try: 13 sites × 3 packages',s2:'works on phones',s3:'Arabic and English',ctaH:'Like one? We will build yours.',ctaP:'Send us the name of the site you liked on WhatsApp, and we reply today.',ctaB:'Chat on WhatsApp',foot:'© Fakhry Studio · UAE',open:'Open site',pkH:'Packages: what is the difference?',pkP:'Every site in the library comes in 3 versions. Open any one and compare.',gH:'Sites',pkP:'Just 3 packages. Tap one to see what it includes, and try a site at that level.',cmpH:'Compare the packages',cmpP:'✓ means it is included.',vsel:'Open the sites at package:'},ar:{}};
 document.querySelectorAll('[data-t]').forEach(function(e){T.ar[e.dataset.t]=e.textContent});T.ar.open='افتح الموقع';
 var lang=(localStorage.getItem('fs-lang')==='en'||/[?&]lang=en/.test(location.search))?'en':'ar',cat='all';
 var grid=document.getElementById('grid'),fil=document.getElementById('filters'),io;
@@ -161,13 +198,23 @@ function render(){
   document.querySelectorAll('[data-t]').forEach(function(e){var v=T[lang][e.dataset.t];if(v)e.textContent=v});
   var m=en?'Hi Fakhry Studio, I want a website like the ones in your library.':'هلا Fakhry Studio، أبي موقع مثل المواقع اللي عندكم.';
   document.getElementById('wa1').href=wa(m);document.getElementById('wa2').href=wa(m);
-  document.getElementById('pk').innerHTML=PK.map(function(k){var ex=D[0];
-    return '<div class="pc'+(k.hot?' hot':'')+'"><div class="pn"><h3>'+(en?'Package ':'باقة ')+(en?k.en:k.ar)+'</h3><span class="pr">'+k.p+' <small>'+(en?'AED':'درهم')+'</small></span></div><p>'+(en?k.den:k.dar)+'</p><ul>'+k.f.map(function(f){return '<li'+(f[2]?'':' class="no"')+'>'+(en?f[1]:f[0])+'</li>'}).join('')+'</ul><a class="wa" target="_blank" rel="noopener" href="'+wa(en?'Hi Fakhry Studio, I want the '+k.p+' AED package.':'هلا Fakhry Studio، أبي باقة '+k.p+' درهم.')+'">'+(en?'Order this package':'اطلب هذي الباقة')+'</a></div>'}).join('');
+  var AED=en?'AED':'درهم',ex=D[0];
+  document.getElementById('pk').innerHTML=PK.map(function(k){
+    return '<button type="button" class="pt'+(k.hot?' hot':'')+'" data-badge="'+(en?'Recommended':'ننصح فيها')+'" data-p="'+k.p+'" aria-pressed="'+(sel===k.p)+'"><span class="pr">'+k.p+'<small>'+AED+'</small></span><b>'+(en?k.en:k.ar)+'</b><span>'+(en?k.fen:k.far)+'</span></button>'}).join('');
+  var K=PK.filter(function(k){return k.p===sel})[0],ki=PK.indexOf(K);
+  var inc=F.filter(function(f){return f[2][ki]&&f[2][ki]!=='—'}).map(function(f){var v=f[2][ki];return '<li>'+(en?f[1]:f[0])+(Array.isArray(v)?' ('+(en?v[1]:v[0])+')':'')+'</li>'}).join('');
+  document.getElementById('pkd').innerHTML='<h3>'+(en?'Package ':'باقة ')+(en?K.en:K.ar)+' · '+K.p+' '+AED+'</h3><p>'+(en?K.den:K.dar)+'</p><ul class="inc">'+inc+'</ul><div class="row"><a class="ghost" href="'+tierUrl(ex,K.p)+'">'+(en?'Try an example':'جرب مثال')+' ↗</a><a class="wa" target="_blank" rel="noopener" href="'+wa(en?'Hi Fakhry Studio, I want the '+K.p+' AED package.':'هلا Fakhry Studio، أبي باقة '+K.p+' درهم.')+'">'+(en?'Order':'اطلبها')+'</a></div>';
+  function cell(v,i){var c=(i===2?'c8 ':'')+(PK[i].p===sel?'sel ':'');if(Array.isArray(v))return '<td class="'+c+'">'+(en?v[1]:v[0])+'</td>';if(v==='—'||!v)return '<td class="'+c+'n">—</td>';return '<td class="'+c+'y">✓</td>'}
+  document.getElementById('cmp').innerHTML='<table class="cmp"><thead><tr><th></th>'+PK.map(function(k,i){return '<th class="'+(i===2?'c8 ':'')+(k.p===sel?'sel':'')+'">'+k.p+'<small>'+AED+'</small></th>'}).join('')+'</tr></thead><tbody>'+
+    F.map(function(f){return '<tr><td>'+(en?f[1]:f[0])+'</td>'+f[2].map(cell).join('')+'</tr>'}).join('')+
+    '<tr><td>'+(en?'Example':'مثال')+'</td>'+PK.map(function(k,i){return '<td class="'+(i===2?'c8':'')+'"><a class="try" href="'+tierUrl(ex,k.p)+'">'+(en?'Try':'جرب')+'</a></td>'}).join('')+'</tr>'+
+    '<tr><td></td>'+PK.map(function(k,i){return '<td class="'+(i===2?'c8':'')+'"><a class="ord" target="_blank" rel="noopener" href="'+wa(en?'Hi Fakhry Studio, I want the '+k.p+' AED package.':'هلا Fakhry Studio، أبي باقة '+k.p+' درهم.')+'">'+(en?'Order':'اطلب')+'</a></td>'}).join('')+'</tr></tbody></table>';
+  document.getElementById('seg').innerHTML=PK.map(function(k){return '<button type="button" data-v="'+k.p+'" aria-pressed="'+(ver===k.p)+'">'+k.p+'</button>'}).join('');
   fil.innerHTML=CATS.map(function(c){var n=c[0]==='all'?D.length:D.filter(function(d){return d[2]===c[0]}).length;
     return '<button class="chip" type="button" data-c="'+c[0]+'" aria-pressed="'+(cat===c[0])+'">'+(en?c[2]:c[1])+'<span>'+n+'</span></button>'}).join('');
   grid.innerHTML=D.filter(function(d){return cat==='all'||d[2]===cat}).map(function(d){
     var name=en?d[4]:d[3],kind=en?d[6]:d[5],c=CATS.filter(function(x){return x[0]===d[2]})[0];
-    return '<div class="card reveal"><a href="/d/example-'+d[0]+'-'+d[1]+'"><div class="shot"><img loading="lazy" width="520" height="1125" src="'+A+d[0]+'.webp" alt="'+name+' · '+kind+'"><span class="tag">'+(en?c[2]:c[1])+'</span></div><div class="meta"><h2>'+name+'</h2><p>'+kind+'</p></div></a><div class="tiers" style="padding:0 12px 12px;margin:0">'+[300,500,800].map(function(p){return '<a class="t'+(p/100)+'" href="'+tierUrl(d,p)+'" aria-label="'+name+' '+p+'">'+p+'</a>'}).join('')+'</div></div>'}).join('');
+    return '<div class="card reveal"><a href="'+tierUrl(d,ver)+'"><div class="shot"><img loading="lazy" width="520" height="1125" src="'+A+d[0]+'.webp" alt="'+name+' · '+kind+'"><span class="tag">'+(en?c[2]:c[1])+'</span><span class="vtag">'+(en?'Package '+ver:'باقة '+ver)+'</span></div><div class="meta"><h2>'+name+'</h2><p>'+kind+'</p></div></a><div class="tiers" style="padding:0 12px 12px;margin:0">'+[300,500,800].map(function(p){return '<a class="t'+(p/100)+'" href="'+tierUrl(d,p)+'" aria-label="'+name+' '+p+'">'+p+' '+(en?'AED':'درهم')+'</a>'}).join('')+'</div></div>'}).join('');
   observe();
 }
 function observe(){
@@ -177,6 +224,8 @@ function observe(){
   io=new IntersectionObserver(function(es){es.forEach(function(e,i){if(e.isIntersecting){setTimeout(function(){e.target.classList.add('in')},Math.min(i*60,360));io.unobserve(e.target)}})},{rootMargin:'0px 0px -5% 0px'});
   els.forEach(function(e){io.observe(e)});
 }
+document.getElementById('pk').addEventListener('click',function(e){var b=e.target.closest('.pt');if(!b)return;sel=+b.dataset.p;render()});
+document.getElementById('seg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;ver=+b.dataset.v;render()});
 fil.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;render()});
 document.getElementById('lang').addEventListener('click',function(){lang=lang==='en'?'ar':'en';try{localStorage.setItem('fs-lang',lang)}catch(e){}render()});
 render();
