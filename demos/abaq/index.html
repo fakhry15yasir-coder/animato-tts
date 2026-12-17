@@ -456,7 +456,7 @@ render();
 const N=48,sets=[[],[],[]];
 const pad=i=>String(i+1).padStart(2,'0');
 let loaded=0;const total=N*3;
-function load(s,i){return new Promise(r=>{const im=new Image();im.decoding='async';im.onload=im.onerror=()=>{loaded++;$('#lbar').style.transform=`scaleX(${loaded/total})`;r()};im.src=`assets/f${s}/${pad(i)}.webp`;sets[s][i]=im})}
+function load(s,i,t=0){return new Promise(r=>{const im=new Image();im.decoding='async';const src=`assets/f${s}/${pad(i)}.webp`;const done=()=>{loaded++;$('#lbar').style.transform=`scaleX(${loaded/total})`;r()};im.onload=done;im.onerror=()=>{if(t<3)setTimeout(()=>load(s,i,t+1).then(r),600*(t+1));else done()};im.src=src+(t?'?r='+t:'');sets[s][i]=im})}
 const cvs=[$('#cv0'),$('#cv1'),$('#cv2')].map(c=>({c,x:c.getContext('2d'),k:''}));
 function draw(ci,s,f){const o=cvs[ci];f=Math.max(0,Math.min(N-1,Math.round(f)));const key=s+'-'+f;if(o.k===key)return;const im=sets[s][f];if(!im||!im.complete||!im.naturalWidth)return;o.k=key;o.x.clearRect(0,0,400,810);o.x.drawImage(im,0,0,400,810)}
 
