@@ -107,6 +107,7 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:24px 16px 40px
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{transform:none;transition:opacity .3s}.card,.shot img{transition:none}}
+.pkjump{display:inline-block;margin-top:16px;color:#d6b27a;font-size:14px;text-decoration:none;border-bottom:1px solid rgba(214,178,122,.4);padding-bottom:2px}#pkgs{scroll-margin-top:80px}
 </style>
 </head>
 <body>
@@ -128,7 +129,15 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:24px 16px 40px
       <li><b>100%</b><span data-t="s2">يشتغل على الجوال</span></li>
       <li><b>AR · EN</b><span data-t="s3">عربي وانقليزي</span></li>
     </ul>
+    <a class="pkjump" href="#pkgs" data-t="jump">الأسعار والباقات ↓</a>
   </section>
+  <h2 class="sec-h" data-t="gH">المواقع</h2>
+  <div class="vsel"><span data-t="vsel">افتح المواقع بنسخة باقة:</span><div class="seg" id="seg"></div></div>
+  <div class="gwrap">
+  <nav class="filters" id="filters" aria-label="تصنيف"></nav>
+  <div class="grid" id="grid"></div>
+  </div>
+  <div id="pkgs"></div>
   <h2 class="sec-h" data-t="pkH">الباقات: شو الفرق؟</h2>
   <p class="sec-p" data-t="pkP">٣ باقات بس. اضغط على أي باقة تشوف شو فيها، وجرب موقع بنفس مستواها.</p>
   <div class="pk" id="pk"></div>
@@ -136,10 +145,6 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:24px 16px 40px
   <h2 class="sec-h" data-t="cmpH">قارن الباقات</h2>
   <p class="sec-p" data-t="cmpP">✓ يعني موجود في الباقة.</p>
   <div id="cmp"></div>
-  <h2 class="sec-h" data-t="gH">المواقع</h2>
-  <div class="vsel"><span data-t="vsel">افتح المواقع بنسخة باقة:</span><div class="seg" id="seg"></div></div>
-  <nav class="filters" id="filters" aria-label="تصنيف"></nav>
-  <div class="grid" id="grid"></div>
   <section class="cta reveal">
     <h2 data-t="ctaH">عجبك واحد؟ نسوي لك مثله.</h2>
     <p data-t="ctaP">أرسل لنا اسم الموقع اللي عجبك على واتساب، ونرد عليك اليوم.</p>
@@ -185,7 +190,7 @@ var F=[
 var sel=500,ver=800;
 function tierUrl(d,p){return p===800?'/d/example-'+d[0]+'-'+d[1]:'/d/t'+p+'/index.html?k='+d[0]}
 var CATS=[['all','الكل','All'],['shop','متاجر','Shops'],['food','مطاعم وكافيهات','Food & drink'],['svc','خدمات','Services']];
-var T={en:{skip:'Skip to sites',ask:'Get your site',eyebrow:'Website library',h1:'See your website before we build it.',sub:'Every site here is live, with its own design and motion. Open it on your phone, pick the one you like, and we build one like it for your business.',s1:'versions to try: 13 sites × 3 packages',s2:'works on phones',s3:'Arabic and English',ctaH:'Like one? We will build yours.',ctaP:'Send us the name of the site you liked on WhatsApp, and we reply today.',ctaB:'Chat on WhatsApp',foot:'© Fakhry Studio · UAE',open:'Open site',pkH:'Packages: what is the difference?',pkP:'Every site in the library comes in 3 versions. Open any one and compare.',gH:'Sites',pkP:'Just 3 packages. Tap one to see what it includes, and try a site at that level.',cmpH:'Compare the packages',cmpP:'✓ means it is included.',vsel:'Open the sites at package:'},ar:{}};
+var T={en:{skip:'Skip to sites',ask:'Get your site',eyebrow:'Website library',h1:'See your website before we build it.',sub:'Every site here is live, with its own design and motion. Open it on your phone, pick the one you like, and we build one like it for your business.',s1:'versions to try: 13 sites × 3 packages',s2:'works on phones',s3:'Arabic and English',ctaH:'Like one? We will build yours.',ctaP:'Send us the name of the site you liked on WhatsApp, and we reply today.',ctaB:'Chat on WhatsApp',foot:'© Fakhry Studio · UAE',open:'Open site',pkH:'Packages: what is the difference?',pkP:'Every site in the library comes in 3 versions. Open any one and compare.',gH:'Sites',pkP:'Just 3 packages. Tap one to see what it includes, and try a site at that level.',cmpH:'Compare the packages',cmpP:'✓ means it is included.',vsel:'Open the sites at package:',jump:'Prices and packages ↓'},ar:{}};
 document.querySelectorAll('[data-t]').forEach(function(e){T.ar[e.dataset.t]=e.textContent});T.ar.open='افتح الموقع';
 var lang=(localStorage.getItem('fs-lang')==='en'||/[?&]lang=en/.test(location.search))?'en':'ar',cat='all';
 var grid=document.getElementById('grid'),fil=document.getElementById('filters'),io;
