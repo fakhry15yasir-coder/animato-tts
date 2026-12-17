@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fakhry Studio | شوف مواقعنا</title>
+<meta name="description" content="١٣ موقع تجريبي شغال من Fakhry Studio: عطور، عبايات، مجوهرات، مطاعم، عيادات وأكثر. افتح أي واحد على جوالك واطلب مثله.">
+<meta property="og:title" content="Fakhry Studio | شوف مواقعنا">
+<meta property="og:description" content="١٣ موقع تجريبي شغال. افتحه على جوالك واطلب مثله.">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@63f6ffd4f5c5f8bc15f489bfaf283a4048bc0a48/demos/gallery/assets/perfumes.webp">
+<meta name="theme-color" content="#0e0d0c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{background:#0e0d0c;margin:0}
+*{box-sizing:border-box}
+:root{--bg:#0e0d0c;--card:#181715;--line:#2a2825;--fg:#f4efe6;--mute:#a39d93;--gold:#d6b27a;--ease:cubic-bezier(.22,1,.36,1)}
+body{color:var(--fg);font-family:"IBM Plex Sans Arabic",Manrope,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+html[lang=en] body{font-family:Manrope,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+.skip{position:absolute;inset-inline-start:-999px}.skip:focus{inset-inline-start:12px;top:12px;background:var(--fg);color:var(--bg);padding:8px 12px;border-radius:8px;z-index:9}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:rgba(14,13,12,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{font-family:Manrope,sans-serif;font-weight:700;font-size:16px;letter-spacing:.2px}
+.brand b{color:var(--gold);font-weight:700}
+.hd-r{display:flex;gap:8px;align-items:center}
+.lang{min-width:44px;height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg);font:600 14px Manrope,sans-serif;cursor:pointer;transition:background .3s var(--ease)}
+.lang:hover{background:#1f1d1a}
+.wa{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;background:#25d366;color:#06170c;font-weight:600;font-size:14px;transition:transform .3s var(--ease)}
+.wa:active{transform:scale(.98)}
+.wa svg{width:18px;height:18px}
+main{max-width:1200px;margin:0 auto;padding:0 16px 96px}
+.hero{padding:48px 0 24px;max-width:680px}
+.eyebrow{color:var(--gold);font-size:14px;font-weight:600;margin:0 0 12px}
+h1{font-size:36px;line-height:1.25;font-weight:700;margin:0 0 12px;text-wrap:balance}
+.sub{color:var(--mute);font-size:16px;margin:0;text-wrap:pretty}
+.stats{display:flex;gap:24px;margin:24px 0 0;padding:0;list-style:none}
+.stats li{font-size:14px;color:var(--mute)}.stats b{display:block;color:var(--fg);font-size:24px;font-family:Manrope,sans-serif}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:24px 0 16px;scrollbar-width:none;position:sticky;top:64px;z-index:4;background:var(--bg)}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:none;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg);font:500 14px inherit;font-family:inherit;cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease)}
+.chip[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.chip span{opacity:.6;margin-inline-start:4px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:16px}h1{font-size:48px}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(4,1fr);gap:24px}.hero{padding:80px 0 32px}}
+.card{display:block;border-radius:16px;background:var(--card);border:1px solid var(--line);overflow:hidden;transition:transform .5s var(--ease),border-color .3s var(--ease)}
+.card:hover{transform:translateY(-4px);border-color:#4a453e}
+.card:active{transform:scale(.98)}
+.shot{position:relative;aspect-ratio:520/900;overflow:hidden;background:#222}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .8s var(--ease)}
+.card:hover .shot img{transform:scale(1.04)}
+.tag{position:absolute;top:8px;inset-inline-start:8px;background:rgba(14,13,12,.75);backdrop-filter:blur(8px);padding:2px 8px;border-radius:999px;font-size:12px}
+.meta{padding:12px}
+.meta h2{font-size:16px;line-height:24px;margin:0;font-weight:600}
+.meta p{font-size:12px;color:var(--mute);margin:0}
+.open{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;font-weight:600;color:var(--gold)}
+.open svg{width:14px;height:14px}
+html[dir=rtl] .open svg{transform:scaleX(-1)}
+.cta{margin:64px auto 0;max-width:680px;text-align:center;padding:40px 24px;border:1px solid var(--line);border-radius:24px;background:var(--card)}
+.cta h2{font-size:30px;line-height:1.3;margin:0 0 8px;text-wrap:balance}
+.cta p{color:var(--mute);margin:0 0 24px}
+.cta .wa{height:48px;padding:0 24px;font-size:16px}
+footer{text-align:center;color:var(--mute);font-size:12px;padding:24px 16px 40px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{transform:none;transition:opacity .3s}.card,.shot img{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#grid" data-t="skip">انتقل للمواقع</a>
+<header>
+  <a class="brand" href="#top">Fakhry <b>Studio</b></a>
+  <div class="hd-r">
+    <button class="lang" id="lang" type="button" aria-label="English">EN</button>
+    <a class="wa" id="wa1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg><span data-t="ask">اطلب موقعك</span></a>
+  </div>
+</header>
+<main id="top">
+  <section class="hero">
+    <p class="eyebrow" data-t="eyebrow">مكتبة المواقع</p>
+    <h1 data-t="h1">شوف موقعك قبل لا نسويه.</h1>
+    <p class="sub" data-t="sub">كل موقع هنا شغال فعلاً، بتصميمه وحركته. افتحه على جوالك، اختار اللي يعجبك، ونسوي لك مثله باسم محلك.</p>
+    <ul class="stats">
+      <li><b>13</b><span data-t="s1">موقع جاهز تجربه</span></li>
+      <li><b>100%</b><span data-t="s2">يشتغل على الجوال</span></li>
+      <li><b>AR · EN</b><span data-t="s3">عربي وانقليزي</span></li>
+    </ul>
+  </section>
+  <nav class="filters" id="filters" aria-label="تصنيف"></nav>
+  <div class="grid" id="grid"></div>
+  <section class="cta reveal">
+    <h2 data-t="ctaH">عجبك واحد؟ نسوي لك مثله.</h2>
+    <p data-t="ctaP">أرسل لنا اسم الموقع اللي عجبك على واتساب، ونرد عليك اليوم.</p>
+    <a class="wa" id="wa2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg><span data-t="ctaB">كلمنا على واتساب</span></a>
+  </section>
+</main>
+<footer data-t="foot">© Fakhry Studio · الإمارات</footer>
+<script>
+(function(){
+var A='https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@63f6ffd4f5c5f8bc15f489bfaf283a4048bc0a48/demos/gallery/assets/';
+var WA='971588563303';
+var D=[
+['perfumes','khtia3','shop','دار العود','Dar Al Oud','عطور وعود','Perfume & oud'],
+['fashion','9h8kyx','shop','نور أتيليه','Noor Atelier','عبايات وأزياء','Abayas & fashion'],
+['luxury','cgpyd8','shop','ميزون عليا','Maison Alya','مجوهرات فاخرة','Fine jewelry'],
+['electronics','s3u52y','shop','فولت','Volt','إلكترونيات','Electronics'],
+['cosmetics','bqe5wp','shop','جلو لاب','Glow Lab','مستحضرات تجميل','Cosmetics'],
+['furniture','vtvk6h','shop','سدو هوم','Sadu Home','أثاث وديكور','Furniture'],
+['general','jzydt9','shop','هدايا','Hadaya','متجر هدايا','Gift shop'],
+['restaurants','deqsyz','food','بيت المجلس','Bait Al Majlis','مطعم إماراتي','Emirati restaurant'],
+['cafe','5rnegk','food','قهوة هاوس','Qahwa House','كافيه','Café'],
+['clinic','9rj7zt','svc','برايت سمايل','Bright Smile','عيادة أسنان','Dental clinic'],
+['gym','bbtwwq','svc','آيرن ديزرت','Iron Desert','نادي رياضي','Gym'],
+['salon','n4zdfh','svc','لوميير','Lumière','صالون تجميل','Beauty salon'],
+['realestate','kae99h','svc','مفتاح النخلة','Palm Key','عقارات','Real estate']];
+var CATS=[['all','الكل','All'],['shop','متاجر','Shops'],['food','مطاعم وكافيهات','Food & drink'],['svc','خدمات','Services']];
+var T={en:{skip:'Skip to sites',ask:'Get your site',eyebrow:'Website library',h1:'See your website before we build it.',sub:'Every site here is live, with its own design and motion. Open it on your phone, pick the one you like, and we build one like it for your business.',s1:'live sites to try',s2:'works on phones',s3:'Arabic and English',ctaH:'Like one? We will build yours.',ctaP:'Send us the name of the site you liked on WhatsApp, and we reply today.',ctaB:'Chat on WhatsApp',foot:'© Fakhry Studio · UAE',open:'Open site'},ar:{}};
+document.querySelectorAll('[data-t]').forEach(function(e){T.ar[e.dataset.t]=e.textContent});T.ar.open='افتح الموقع';
+var lang=(localStorage.getItem('fs-lang')==='en'||/[?&]lang=en/.test(location.search))?'en':'ar',cat='all';
+var grid=document.getElementById('grid'),fil=document.getElementById('filters'),io;
+function wa(msg){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(msg)}
+function render(){
+  var en=lang==='en';
+  document.documentElement.lang=lang;document.documentElement.dir=en?'ltr':'rtl';
+  document.getElementById('lang').textContent=en?'عربي':'EN';
+  document.getElementById('lang').setAttribute('aria-label',en?'العربية':'English');
+  document.querySelectorAll('[data-t]').forEach(function(e){var v=T[lang][e.dataset.t];if(v)e.textContent=v});
+  var m=en?'Hi Fakhry Studio, I want a website like the ones in your library.':'هلا Fakhry Studio، أبي موقع مثل المواقع اللي عندكم.';
+  document.getElementById('wa1').href=wa(m);document.getElementById('wa2').href=wa(m);
+  fil.innerHTML=CATS.map(function(c){var n=c[0]==='all'?D.length:D.filter(function(d){return d[2]===c[0]}).length;
+    return '<button class="chip" type="button" data-c="'+c[0]+'" aria-pressed="'+(cat===c[0])+'">'+(en?c[2]:c[1])+'<span>'+n+'</span></button>'}).join('');
+  grid.innerHTML=D.filter(function(d){return cat==='all'||d[2]===cat}).map(function(d){
+    var name=en?d[4]:d[3],kind=en?d[6]:d[5],c=CATS.filter(function(x){return x[0]===d[2]})[0];
+    return '<a class="card reveal" href="/d/example-'+d[0]+'-'+d[1]+'"><div class="shot"><img loading="lazy" width="520" height="1125" src="'+A+d[0]+'.webp" alt="'+name+' · '+kind+'"><span class="tag">'+(en?c[2]:c[1])+'</span></div><div class="meta"><h2>'+name+'</h2><p>'+kind+'</p><div class="open">'+T[lang].open+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div></a>'}).join('');
+  observe();
+}
+function observe(){
+  var els=document.querySelectorAll('.reveal:not(.in)');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  if(io)io.disconnect();
+  io=new IntersectionObserver(function(es){es.forEach(function(e,i){if(e.isIntersecting){setTimeout(function(){e.target.classList.add('in')},Math.min(i*60,360));io.unobserve(e.target)}})},{rootMargin:'0px 0px -5% 0px'});
+  els.forEach(function(e){io.observe(e)});
+}
+fil.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;render()});
+document.getElementById('lang').addEventListener('click',function(){lang=lang==='en'?'ar':'en';try{localStorage.setItem('fs-lang',lang)}catch(e){}render()});
+render();
+})();
+</script>
+</body>
+</html>
