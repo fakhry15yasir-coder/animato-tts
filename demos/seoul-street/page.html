@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سيول ستريت | أكل شوارع كوري في دبي</title>
+<meta name="description" content="سيول ستريت: بيبيمباب في طاسة الحجر، دمبلنق على البخار، ودجاج كوري مقرمش. شوف طبقك ينبني قدامك واطلب. ديمو مطعم من Fakhry Studio.">
+<meta name="theme-color" content="#0c0b0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0b0b'/%3E%3Ccircle cx='32' cy='34' r='16' fill='none' stroke='%23b9803a' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Montserrat:wght@500&display=swap" rel="stylesheet">
+<style>
+html,body{background:#0c0b0b}
+:root{--stage:#0c0b0b;--cream:#efe3cf;--accent:#b9803a;--muted:#958a80;
+--serif:Gelasio,Georgia,serif;--ar:"IBM Plex Sans Arabic",Tahoma,sans-serif;--caps:Montserrat,Arial,sans-serif;
+--u:min(calc(100vw / 1440),calc(100vh / 810));--ease:cubic-bezier(.65,0,.35,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--stage);color:var(--cream);font-family:var(--ar);-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.lat{font-family:var(--serif);direction:ltr;unicode-bidi:isolate}
+
+/* nav */
+header.nav{position:fixed;top:0;left:0;right:0;z-index:20;height:calc(190*var(--u));pointer-events:none}
+header.nav *{pointer-events:auto}
+.bar{position:absolute;left:calc(38*var(--u));right:calc(38*var(--u));top:0;height:calc(100*var(--u));display:flex;align-items:center;border-bottom:1px solid rgba(239,227,207,.28)}
+.wm{font-family:var(--serif);font-weight:400;font-size:calc(31*var(--u));letter-spacing:.3em;margin-inline-start:calc(30*var(--u));white-space:nowrap;direction:ltr}
+.links{position:absolute;inset-inline-start:calc(509*var(--u));display:flex;gap:calc(66*var(--u))}
+.links a{position:relative;font-size:calc(17*var(--u));font-weight:500;opacity:.82;padding:calc(8*var(--u)) 0;transition:opacity .3s}
+.links a:hover,.links a.on{opacity:1}
+.links a.on:after{content:"";position:absolute;left:0;right:0;bottom:calc(-6*var(--u));height:2px;background:var(--accent)}
+.bag{position:absolute;inset-inline-end:calc(22*var(--u));width:calc(36*var(--u));height:calc(38*var(--u))}
+.bag svg{width:100%;height:100%;fill:none;stroke:var(--cream);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.bag b{position:absolute;top:-6px;inset-inline-end:-8px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--accent);color:#16120f;font:600 11px/18px var(--serif);text-align:center;transform:scale(0);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.bag b.on{transform:scale(1)}
+.bag.pop svg{animation:pop .45s cubic-bezier(.22,1,.36,1)}
+@keyframes pop{40%{transform:scale(1.18)}}
+.tabs{position:absolute;top:calc(128*var(--u));left:0;right:0;display:flex;justify-content:center;align-items:center;gap:calc(48*var(--u))}
+.tabs i{width:1px;height:calc(20*var(--u));background:rgba(239,227,207,.45)}
+.tabs button{font-size:calc(17*var(--u));font-weight:500;color:var(--muted);padding:calc(6*var(--u)) calc(4*var(--u));transition:color .4s}
+.tabs button.on{color:var(--cream)}
+.line{position:absolute;top:calc(40*var(--u));left:0;height:2px;background:var(--accent);width:0;transition:transform .55s var(--ease),width .55s var(--ease)}
+
+/* track + sections */
+main.track{position:fixed;inset:0;will-change:transform;transition:transform .8s var(--ease)}
+.sec{position:absolute;left:0;width:100%;height:100vh;overflow:hidden;background:var(--stage)}
+.sec:nth-of-type(1){top:0}.sec:nth-of-type(2){top:100vh}.sec:nth-of-type(3){top:200vh}
+.sec:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(60% 70% at 15% 15%,rgba(46,44,43,.35),transparent 70%)}
+.sec:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(12,11,11,.72) 0%,rgba(12,11,11,0) 26%)}
+.sec.s2:after{background:linear-gradient(180deg,rgba(12,11,11,.72) 0%,rgba(12,11,11,0) 26%),linear-gradient(270deg,rgba(12,11,11,.9) 0%,rgba(12,11,11,.72) 33%,rgba(12,11,11,0) 56%)}
+/* the dish settles on the right of each clip; mirror it so the Arabic copy sits on the right */
+.media{position:absolute;inset:0;transform:scaleX(-1)}
+.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.media video,.media .end{opacity:0}
+.media.playing video,.media.done video{opacity:1}
+.media.done .end{opacity:1}
+
+.copy{position:absolute;z-index:3;inset-inline-start:calc(93*var(--u));width:calc(560*var(--u));top:calc(232*var(--u))}
+.s3 .copy{top:calc(200*var(--u))}
+.copy>*{opacity:0;transition:opacity .35s ease-out}
+.copy>*:nth-child(2){transition-delay:.05s}.copy>*:nth-child(n+3){transition-delay:.09s}
+.sec.shown .copy>*{opacity:1}
+.title{font-weight:600;font-size:calc(80*var(--u));line-height:1.12;letter-spacing:0}
+.desc{font-size:calc(21*var(--u));color:var(--muted);margin-top:calc(26*var(--u))}
+.size{font-size:calc(19*var(--u));color:var(--muted);margin-top:calc(22*var(--u))}
+.price{font-family:var(--serif);font-weight:500;font-size:calc(52*var(--u));line-height:1;margin-top:calc(40*var(--u));display:flex;align-items:baseline;gap:calc(12*var(--u))}
+.size+.price{margin-top:calc(18*var(--u))}
+.price small{font-family:var(--ar);font-size:calc(22*var(--u));color:var(--muted);font-weight:500}
+.row{display:flex;gap:calc(22*var(--u));margin-top:calc(42*var(--u));align-items:center}
+.s2 .row{margin-top:calc(80*var(--u))}
+.step{width:calc(175*var(--u));height:calc(64*var(--u));border:1px solid rgba(239,227,207,.38);border-radius:calc(12*var(--u));padding:0 calc(26*var(--u));display:flex;justify-content:space-between;align-items:center;direction:ltr}
+.step button{width:calc(28*var(--u));height:calc(28*var(--u));display:grid;place-items:center;border-radius:6px;transition:background .2s}
+.step button:hover{background:rgba(239,227,207,.08)}
+.step svg{width:calc(18*var(--u));height:calc(18*var(--u));fill:none;stroke:var(--cream);stroke-width:1.8;stroke-linecap:round}
+.step output{font-family:var(--serif);font-size:calc(21*var(--u))}
+.add{height:calc(64*var(--u));padding:0 calc(42*var(--u));min-width:calc(233*var(--u));border-radius:calc(12*var(--u));background:var(--cream);color:#16120f;font-weight:600;font-size:calc(22*var(--u));transition:transform .2s,background .3s}
+.add:hover{background:#fff4e2}
+.add:active{transform:scale(.97)}
+.add.ok{background:var(--accent)}
+.opts{display:flex;width:max-content;border:1px solid rgba(239,227,207,.38);border-radius:calc(9*var(--u));overflow:hidden;margin-top:calc(42*var(--u))}
+.opts button{height:calc(54*var(--u));padding:0 calc(29*var(--u));font-size:calc(17*var(--u));border-inline-start:1px solid rgba(239,227,207,.38);transition:background .25s,color .25s}
+.opts button:first-child{border-inline-start:0}
+.opts button[aria-pressed=true]{background:#8a6a3c;color:#f6ecdc}
+.opts+.row{margin-top:calc(36*var(--u))}
+.chev{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(80*var(--u));width:calc(34*var(--u));height:calc(20*var(--u));opacity:.9;padding:0}
+.chev svg{width:100%;height:100%;fill:none;stroke:var(--cream);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.s3 .chev svg{transform:rotate(180deg)}
+.chev:hover{opacity:1}
+.toast{position:fixed;z-index:30;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;background:#1a1715;border:1px solid rgba(239,227,207,.2);padding:12px 18px;border-radius:12px;font-size:15px;transition:transform .5s cubic-bezier(.22,1,.36,1),visibility .5s;white-space:nowrap}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+.toast a{color:var(--accent);font-weight:600;margin-inline-start:10px}
+
+/* phones and narrow portrait */
+@media (max-width:820px),(max-aspect-ratio:3/4){
+:root{--m:min(calc(100vw / 390),1.3px)}
+.bar{left:calc(16*var(--m));right:calc(16*var(--m));height:calc(62*var(--m))}
+.wm{font-size:calc(17*var(--m));margin-inline-start:0}
+.links{display:none}
+.bag{inset-inline-end:0;width:calc(26*var(--m));height:calc(28*var(--m))}
+.tabs{top:calc(76*var(--m));gap:calc(16*var(--m))}
+.tabs button{font-size:calc(13*var(--m));padding:calc(6*var(--m)) calc(4*var(--m))}
+.tabs i{height:calc(14*var(--m))}
+.line{top:calc(28*var(--m))}
+.media{top:auto;height:62%}
+.media img,.media video{object-position:68% 50%}
+.s2 .media img,.s2 .media video{object-position:60% 50%}
+.sec:before{display:none}
+.sec:after,.sec.s2:after{background:linear-gradient(180deg,rgba(12,11,11,.72) 0%,rgba(12,11,11,0) 26%)}
+.media:after{content:"";position:absolute;left:0;right:0;top:-1px;height:32%;background:linear-gradient(180deg,#0c0b0b 0%,rgba(12,11,11,.85) 25%,rgba(12,11,11,.4) 60%,rgba(12,11,11,0) 100%)}
+.copy,.s3 .copy{inset-inline-start:calc(22*var(--m));width:calc(346*var(--m));top:calc(122*var(--m))}
+.title{font-size:calc(40*var(--m))}
+.desc{font-size:calc(15*var(--m));margin-top:calc(10*var(--m))}
+.size{font-size:calc(14*var(--m));margin-top:calc(8*var(--m))}
+.price{font-size:calc(30*var(--m));margin-top:calc(14*var(--m));gap:calc(8*var(--m))}
+.size+.price{margin-top:calc(8*var(--m))}
+.price small{font-size:calc(15*var(--m))}
+.row,.s2 .row{margin-top:calc(16*var(--m));gap:calc(12*var(--m))}
+.step{width:calc(118*var(--m));height:calc(44*var(--m));padding:0 calc(14*var(--m));border-radius:calc(10*var(--m))}
+.step output{font-size:calc(16*var(--m))}
+.step button{width:calc(26*var(--m));height:calc(26*var(--m))}
+.step svg{width:calc(14*var(--m));height:calc(14*var(--m))}
+.add{height:calc(44*var(--m));padding:0 calc(22*var(--m));font-size:calc(16*var(--m));border-radius:calc(10*var(--m));min-width:0}
+.opts{border-radius:calc(8*var(--m));margin-top:calc(14*var(--m))}
+.opts button{height:calc(40*var(--m));padding:0 calc(12*var(--m));font-size:calc(13*var(--m))}
+.opts+.row{margin-top:calc(14*var(--m))}
+.chev{bottom:calc(18*var(--m));width:calc(26*var(--m));height:calc(15*var(--m))}
+}
+@media ((max-width:820px) or (max-aspect-ratio:3/4)) and (min-width:600px){
+.media{height:52%}
+.media:after{height:26%}
+}
+/* the fade sits where the video starts (top of .media). The 62% box is anchored bottom, so its top edge is at 38% */
+@media (prefers-reduced-motion:reduce){
+main.track,.line,.copy>*{transition:none!important}
+.copy>*{opacity:1}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="bar">
+    <a class="wm" href="#" data-go="0">SEOUL STREET</a>
+    <nav class="links" aria-label="القائمة">
+      <a class="on" href="#" data-go="0">المنيو</a>
+      <a href="#" id="kitchen">مطبخنا</a>
+      <a href="#" id="visit">زورونا</a>
+    </nav>
+    <button class="bag" id="bag" aria-label="السلة"><svg viewBox="0 0 36 38" aria-hidden="true"><path d="M4 12h28l-2 23H6z"/><path d="M12 15V9a6 6 0 0 1 12 0v6"/></svg><b id="cnt">0</b></button>
+  </div>
+  <div class="tabs" id="tabs">
+    <button class="on" data-i="0">بيبيمباب</button><i></i>
+    <button data-i="1">دمبلنق</button><i></i>
+    <button data-i="2">دجاج كوري</button>
+    <span class="line" id="line"></span>
+  </div>
+</header>
+
+<main class="track" id="track">
+  <section class="sec s1" data-reveal="2.0" aria-label="طاسة الحجر">
+    <div class="media">
+      <img class="start" alt="" src="https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@3c80bd66e6e3fe625f8a0bfef208c34ce38b1e3f/demos/seoul-street/assets/b-start.webp">
+      <video muted playsinline preload="auto" data-v="https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@3c80bd66e6e3fe625f8a0bfef208c34ce38b1e3f/demos/seoul-street/assets/b"></video>
+      <img class="end" alt="بيبيمباب في طاسة الحجر" src="https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@3c80bd66e6e3fe625f8a0bfef208c34ce38b1e3f/demos/seoul-street/assets/b-end.webp">
+    </div>
+    <div class="copy">
+      <h1 class="title">طاسة<br>الحجر</h1>
+      <p class="desc">رز يطقطق على الحار. لحم بولقوقي. صوص قوتشوجانق.</p>
+      <p class="price"><span class="lat">49</span><small>درهم</small></p>
+      <div class="row">
+        <div class="step"><button aria-label="أقل" data-q="-1"><svg viewBox="0 0 18 18"><path d="M3 9h12"/></svg></button><output>1</output><button aria-label="أكثر" data-q="1"><svg viewBox="0 0 18 18"><path d="M3 9h12M9 3v12"/></svg></button></div>
+        <button class="add" data-name="طاسة الحجر">أضف للطلب</button>
+      </div>
+    </div>
+    <button class="chev" aria-label="الطبق التالي"><svg viewBox="0 0 34 20"><path d="M2 2l15 15L32 2"/></svg></button>
+  </section>
+
+  <section class="sec s2" data-reveal="2.2" aria-label="سلة البخار">
+    <div class="media">
+      <img class="start" alt="" loading="lazy" src="https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@3c80bd66e6e3fe625f8a0bfef208c34ce38b1e3f/demos/seoul-street/assets/d-start.webp">
+      <video muted playsinline preload="auto" data-v="https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@3c80bd66e6e3fe625f8a0bfef208c34ce38b1e3f/demos/seoul-street/assets/d"></video>
+      <img class="end" alt="دمبلنق على البخار" loading="lazy" src="https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@3c80bd66e6e3fe625f8a0bfef208c34ce38b1e3f/demos/seoul-street/assets/d-end.webp">
+    </div>
+    <div class="copy">
+      <h2 class="title">سلة<br>البخار</h2>
+      <p class="desc">دجاج وكرّاث. صويا حار. ١٢ حبة.</p>
+      <p class="price"><span class="lat">39</span><small>درهم</small></p>
+      <div class="row"><button class="add" data-name="سلة البخار">أضف للطلب</button></div>
+    </div>
+    <button class="chev" aria-label="الطبق التالي"><svg viewBox="0 0 34 20"><path d="M2 2l15 15L32 2"/></svg></button>
+  </section>
+
+  <section class="sec s3" data-reveal="1.9" aria-label="سطل القرمشة">
+    <div class="media">
+      <img class="start" alt="" loading="lazy" src="https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@3c80bd66e6e3fe625f8a0bfef208c34ce38b1e3f/demos/seoul-street/assets/c-start.webp">
+      <video muted playsinline preload="auto" data-v="https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@3c80bd66e6e3fe625f8a0bfef208c34ce38b1e3f/demos/seoul-street/assets/c"></video>
+      <img class="end" alt="دجاج كوري مقلي" loading="lazy" src="https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@3c80bd66e6e3fe625f8a0bfef208c34ce38b1e3f/demos/seoul-street/assets/c-end.webp">
+    </div>
+    <div class="copy">
+      <h2 class="title">سطل<br>القرمشة</h2>
+      <p class="desc">مقلي مرتين. صوص لزج. سمسم.</p>
+      <p class="size">٨ قطع</p>
+      <p class="price"><span class="lat">59</span><small>درهم</small></p>
+      <div class="opts" role="group" aria-label="الصوص">
+        <button aria-pressed="true">صويا وثوم</button><button aria-pressed="false">يانقنيوم حار</button><button aria-pressed="false">عسل وزبدة</button>
+      </div>
+      <div class="row"><button class="add" data-name="سطل القرمشة">أضف للطلب</button></div>
+    </div>
+    <button class="chev" aria-label="رجوع للبداية"><svg viewBox="0 0 34 20"><path d="M2 2l15 15L32 2"/></svg></button>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+var SM=matchMedia('(max-width:820px),(max-aspect-ratio:3/4)').matches;
+[].forEach.call(document.querySelectorAll('video[data-v]'),function(v){v.src=v.dataset.v+(SM?'-sd.mp4':'-hd.mp4')});
+var WA='971588563303';
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var track=document.getElementById('track'),secs=[].slice.call(document.querySelectorAll('.sec'));
+var tabs=[].slice.call(document.querySelectorAll('#tabs button')),line=document.getElementById('line'),tabsBox=document.getElementById('tabs');
+var idx=0,busy=false,lastStep=0,queued=0,qTimer=null;
+
+function placeLine(){var t=tabs[idx],a=t.getBoundingClientRect(),b=tabsBox.getBoundingClientRect();line.style.width=a.width+'px';line.style.transform='translateX('+(a.left-b.left)+'px)'}
+function setTabs(){tabs.forEach(function(t,i){t.classList.toggle('on',i===idx)});placeLine()}
+addEventListener('resize',placeLine);if(document.fonts)document.fonts.ready.then(placeLine);setTimeout(placeLine,50);
+
+function finish(s){var m=s.querySelector('.media');m.classList.remove('playing');m.classList.add('done');s.classList.add('shown')}
+function build(i){
+  var s=secs[i];if(!s||s.dataset.built)return;s.dataset.built='1';
+  if(RM){finish(s);return}
+  var v=s.querySelector('video'),m=s.querySelector('.media'),r=parseFloat(s.dataset.reveal),started=false;
+  var fs=setTimeout(function(){if(!started)finish(s)},9000);
+  v.addEventListener('playing',function(){started=true;m.classList.add('playing')},{once:true});
+  v.addEventListener('ended',function(){clearTimeout(fs);finish(s)},{once:true});
+  v.addEventListener('error',function(){clearTimeout(fs);finish(s)},{once:true});
+  (function loop(){if(s.classList.contains('shown'))return;if(v.currentTime>=r)s.classList.add('shown');requestAnimationFrame(loop)})();
+  try{v.currentTime=0}catch(e){}
+  v.playbackRate=1;
+  var p=v.play();if(p&&p.catch)p.catch(function(){clearTimeout(fs);finish(s)});
+}
+function goTo(i){
+  i=Math.max(0,Math.min(2,i));if(i===idx||busy)return;
+  idx=i;window.__menu.idx=i;setTabs();busy=true;lastStep=Date.now();
+  track.style.transform='translateY('+(-i*100)+'vh)';
+  setTimeout(function(){busy=false;build(i)},RM?0:800);
+}
+function step(dir){
+  var n=idx+dir;if(n<0||n>2)return;
+  var wait=1100-(Date.now()-lastStep);
+  if(wait>0||busy){queued=dir;clearTimeout(qTimer);qTimer=setTimeout(function(){var d=queued;queued=0;if(d)step(d)},Math.max(wait,50));return}
+  goTo(n);
+}
+
+/* wheel: impulse and sustained detection, no waiting for silence */
+var hist=[],lastT=0,armed=true,prev=0;
+addEventListener('wheel',function(e){
+  e.preventDefault();
+  var k=e.deltaMode===1?33:e.deltaMode===2?innerHeight:1;
+  var dy=e.deltaY*k,dx=e.deltaX*k,d=Math.abs(dy)>=Math.abs(dx)?dy:dx,a=Math.abs(d),now=performance.now();
+  if(!a)return;
+  var first=false;
+  if(now-lastT>180){hist=[];armed=true;first=true}
+  else if(a<prev*.97)armed=true;
+  lastT=now;
+  var p4=hist.slice(-4),avg4=p4.length?p4.reduce(function(x,y){return x+y},0)/p4.length:0;
+  var avgAll=hist.length?hist.reduce(function(x,y){return x+y},0)/hist.length:0;
+  var dir=d>0?1:-1;
+  if(armed&&(first||a>1.35*avg4+2)){step(dir);armed=false}
+  else if(hist.length>=2&&a>=.98*avgAll&&a>=8&&Date.now()-lastStep>=1100){step(dir)}
+  hist.push(a);if(hist.length>8)hist.shift();prev=a;
+},{passive:false});
+
+/* touch */
+var ty=0,tx=0,tdone=false;
+addEventListener('touchstart',function(e){ty=e.touches[0].clientY;tx=e.touches[0].clientX;tdone=false},{passive:true});
+addEventListener('touchmove',function(e){
+  if(e.target.closest&&e.target.closest('.opts'))return;
+  e.preventDefault();if(tdone)return;
+  var dy=ty-e.touches[0].clientY,dx=tx-e.touches[0].clientX;
+  if(Math.abs(dy)>40&&Math.abs(dy)>Math.abs(dx)){tdone=true;step(dy>0?1:-1)}
+},{passive:false});
+
+/* keys */
+addEventListener('keydown',function(e){
+  if(['ArrowDown','PageDown',' '].indexOf(e.key)>-1){e.preventDefault();step(1)}
+  else if(['ArrowUp','PageUp'].indexOf(e.key)>-1){e.preventDefault();step(-1)}
+});
+tabs.forEach(function(t){t.addEventListener('click',function(){goTo(+t.dataset.i)})});
+document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();goTo(+a.dataset.go)})});
+secs.forEach(function(s,i){s.querySelector('.chev').addEventListener('click',function(){i<2?goTo(i+1):goTo(0)})});
+
+/* stepper */
+document.querySelectorAll('.step').forEach(function(st){var o=st.querySelector('output');
+  st.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){o.textContent=Math.max(1,Math.min(9,+o.textContent+(+b.dataset.q)))})})});
+/* sauce segments */
+document.querySelectorAll('.opts').forEach(function(g){var bs=g.querySelectorAll('button');
+  bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)})})})});
+
+/* order */
+var cart=[],count=0,cnt=document.getElementById('cnt'),bag=document.getElementById('bag'),toast=document.getElementById('toast'),tt;
+function waLink(){var lines=cart.map(function(c){return '• '+c});return 'https://wa.me/'+WA+'?text='+encodeURIComponent('هلا سيول ستريت، أبي أطلب:\n'+lines.join('\n'))}
+function say(html){toast.innerHTML=html;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},3200)}
+document.querySelectorAll('.add').forEach(function(b){b.addEventListener('click',function(){
+  var s=b.closest('.sec'),q=s.querySelector('output'),n=q?+q.textContent:1,name=b.dataset.name,op=s.querySelector('.opts [aria-pressed=true]');
+  cart.push(n+' × '+name+(op?' ('+op.textContent+')':''));count+=n;
+  cnt.textContent=count;cnt.classList.add('on');bag.classList.remove('pop');void bag.offsetWidth;bag.classList.add('pop');
+  b.classList.add('ok');b.textContent='انضاف ✓';setTimeout(function(){b.classList.remove('ok');b.textContent='أضف للطلب'},1400);
+  say('انضاف '+name+' للطلب <a href="'+waLink()+'" target="_blank" rel="noopener">اطلب واتساب</a>');
+})});
+bag.addEventListener('click',function(){
+  if(!cart.length){say('السلة فاضية. اختار طبقك وأضفه.');return}
+  open(waLink(),'_blank','noopener');
+});
+document.getElementById('kitchen').addEventListener('click',function(e){e.preventDefault();say('مطبخ مفتوح، كل طبق ينطبخ لحظة طلبك.')});
+document.getElementById('visit').addEventListener('click',function(e){e.preventDefault();say('جميرا ١، دبي · كل يوم من ١٢ الظهر لين ١٢ الليل')});
+
+window.__menu={goTo:goTo,step:step,build:build,idx:idx};
+
+/* section 1 builds on load */
+var v1=secs[0].querySelector('video'),go1=false;
+function start1(){if(go1)return;go1=true;build(0)}
+v1.addEventListener('canplaythrough',start1,{once:true});
+setTimeout(start1,4000);
+if(v1.readyState>=4)start1();
+})();
+</script>
+</body>
+</html>
