@@ -350,8 +350,8 @@ function checkout(){
    '<label class="f">الإمارة<select><option>دبي</option><option>أبوظبي</option><option>الشارقة</option><option>عجمان</option><option>رأس الخيمة</option><option>الفجيرة</option><option>أم القيوين</option></select></label><label class="f">العنوان<input id="adr" placeholder="المنطقة، الشارع، رقم الفيلا"><span class="err" id="eA"></span></label>';
   var pay=isProp?'':'<h4>طريقة الدفع</h4><div class="pm" id="pm">'+
    '<label><input type="radio" name="p" value="card" checked><span>بطاقة بنكية<br><em>فيزا، ماستركارد</em></span><b class="lg">VISA</b></label>'+
-   '<label><input type="radio" name="p" value="apple"><span>Apple Pay<br><em>دفع ببصمة الوجه</em></span><b class="lg">Apple Pay</b></label>'+
-   '<label><input type="radio" name="p" value="tabby"><span>قسّطها على ٤ دفعات<br><em>'+num(Math.ceil(tot/4))+' درهم كل شهر، بدون فوائد</em></span><b class="lg tb">tabby</b></label>'+
+   '<label><input type="radio" name="p" value="apple"><span>Apple Pay<br><em>إذا توفر</em></span><b class="lg">Apple Pay</b></label>'+
+   '<label><input type="radio" name="p" value="tabby"><span>قسّطها على ٤ دفعات<br><em>'+num(Math.ceil(tot/4))+' درهم كل شهر، tabby إذا توفر</em></span><b class="lg tb">tabby</b></label>'+
    '<label><input type="radio" name="p" value="cod"><span>'+(isSvc?'ادفع في الفرع':'الدفع عند الاستلام')+'</span></label></div>'+
    '<div class="card-f" id="cf"><label class="f">رقم البطاقة<input value="4242 4242 4242 4242" readonly dir="ltr"></label><div class="two"><label class="f">الانتهاء<input value="12/30" readonly dir="ltr"></label><label class="f">CVV<input value="123" readonly dir="ltr"></label></div></div>';
   modal('<div class="dh"><b>'+(isProp?'حجز معاينة':isSvc?'تأكيد الحجز':'إتمام الطلب')+'</b><button class="ib" id="mX" type="button" aria-label="إغلاق">✕</button></div>'+
