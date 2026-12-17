@@ -48,6 +48,7 @@ a{color:inherit;text-decoration:none}
 .card .yr{position:absolute;right:16px;top:62px;font-size:11px;font-weight:700}
 .card .role{margin-top:12px;padding-top:5px;border-top:1px solid #222;font-size:9.5px;font-weight:700;letter-spacing:.2px}
 .card .ph{width:92px;height:112px;margin:12px auto;border-radius:6px;background:#dfe4e1 no-repeat;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.card .ph.mono{background:#4a0d18;display:grid;place-items:center;position:relative;color:#f0d6c6;font-family:Anton,sans-serif;font-size:58px;line-height:1}.card .ph.mono b{font-weight:400;transform:translate(-10px,-8px)}.card .ph.mono i{font-style:normal;position:absolute;color:#ef5d44;transform:translate(14px,12px)}
 .card .row{display:flex;justify-content:space-between;align-items:flex-end;font-size:9px;font-weight:700;padding:6px 0 3px;border-bottom:1.5px dotted #333}
 .card .row b{font-weight:600}
 .badge .hit{position:absolute;left:160px;top:470px;width:262px;height:440px;pointer-events:auto;cursor:grab}
@@ -69,7 +70,7 @@ a{color:inherit;text-decoration:none}
 .t4 svg{width:1.1em;height:1.1em;margin-inline-start:.45em}
 .logo{position:absolute;left:50%;top:calc(14*var(--n));transform:translateX(-50%);font-family:"Inter Tight";font-weight:600;font-size:calc(19*var(--n));letter-spacing:.14em;opacity:0;transition:opacity .4s;pointer-events:none;direction:ltr}
 .is-case .logo{opacity:1;pointer-events:auto}
-.hint{position:absolute;left:50%;bottom:calc(22*var(--n));transform:translateX(-50%);display:flex;align-items:center;gap:12px;font-size:calc(13*var(--n));font-weight:700;opacity:.85;white-space:nowrap;color:#3a0a14}
+.hint{position:absolute;left:50%;bottom:calc(22*var(--n));transform:translateX(-50%);display:flex;align-items:center;gap:12px;font-size:calc(13*var(--n));font-weight:700;opacity:.85;white-space:nowrap;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 .hint i{position:relative;width:1.5px;height:22px;background:color-mix(in srgb,currentColor 35%,transparent);overflow:hidden}
 .hint i::after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:currentColor;animation:drip 1.6s cubic-bezier(.6,0,.4,1) infinite}
 @keyframes drip{to{top:100%}}
@@ -244,10 +245,10 @@ a{color:inherit;text-decoration:none}
 <div class="pk" id="pk" role="dialog" aria-label="الباقات"><div class="sh"><button class="cl" id="pkX" aria-label="إغلاق">✕</button><h3>الباقات: شو الفرق؟</h3><div class="cols" id="pkC"></div></div></div>
 <script>
 (function(){
-var AB='https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@8df8b065b87c6f05faa2bc0260dfb3314bac6ef4/demos/';
+var AB='https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@254dc568e6914a31ec1a464ec7918b8e95054f0e/demos/';
 var IMG={plate:AB+'studio/assets/plate.webp',cut:AB+'studio/assets/cut.webp',casep:AB+'studio/assets/case.webp',thumb:'https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@7613dffe9ac7f84e958063bd775c76cf999720a6/demos/gallery/assets/',rec:AB+'studio/rec/'};
 var BADGE='https://images.higgs.ai/?default=1&output=webp&url='+encodeURIComponent('https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261111_001143_65c037e6-0768-4b12-9f17-17be132ce16b.png')+'&w=1200&q=85';
-var CFG={"cut": false, "manX": 720, "badgeX": 986, "lap": {"x": 560, "y": 360, "w": 320, "h": 207}, "ph": ["471px 313px", "-203px -21px"]}; /* laptop rect in hero plate, man centre, cutout present */
+var CFG={"cut": true, "manX": 720, "badgeX": 986, "lap": {"x": 590, "y": 311, "w": 261, "h": 176}, "ph": null}; /* laptop rect in hero plate, man centre, cutout present */
 var SCR={x:372,y:146,w:696,h:450}, LAPT=112, LAPB=727;
 var WA='971588563303';
 function wa(m){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(m)}
@@ -275,7 +276,7 @@ var wm=$('wm'),script=$('script'),badge=$('badge');
 plate.src=CFG.plate||IMG.plate; casep.src=IMG.casep;
 if(CFG.cut){cut.src=IMG.cut}else{cut.style.display='none'}
 $('bimg').src=BADGE;
-if(CFG.cut){$('bph').style.backgroundImage='url('+IMG.cut+')';$('bph').style.backgroundSize=CFG.ph[0];$('bph').style.backgroundPosition=CFG.ph[1]}
+if(CFG.ph){$('bph').style.backgroundImage='url('+IMG.cut+')';$('bph').style.backgroundSize=CFG.ph[0];$('bph').style.backgroundPosition=CFG.ph[1]}else{$('bph').classList.add('mono');$('bph').innerHTML='<b>F</b><i>S</i>'}
 $('bWa').href=wa('هلا Fakhry Studio، أبي موقع لمحلي.');$('libWa').href=wa('هلا Fakhry Studio، شفت مكتبة الديموهات وأبي موقع لمحلي.');
 [SCR].forEach(function(r){[screen,shit].forEach(function(e){e.style.left=r.x+'px';e.style.top=r.y+'px';e.style.width=r.w+'px';e.style.height=r.h+'px'})});
 /* videos */
