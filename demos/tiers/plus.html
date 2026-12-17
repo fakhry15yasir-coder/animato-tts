@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>موقع تجريبي | باقة 500</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="gf" rel="stylesheet" href="">
+<style>
+html,body{margin:0;background:var(--bg)}
+*{box-sizing:border-box}
+:root{--ease:cubic-bezier(.22,1,.36,1);--r:16px}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--fg);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font-family:inherit;color:inherit}
+.d{font-family:var(--font),"IBM Plex Sans Arabic",serif}
+.skip{position:absolute;inset-inline-start:-999px}.skip:focus{inset-inline-start:12px;top:12px;z-index:99;background:var(--acc);color:var(--on);padding:8px 12px;border-radius:8px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.tier{position:relative;z-index:61;background:#000;color:#cfcfcf;font-size:12px;text-align:center;padding:7px 12px}
+.tier a{color:#fff;font-weight:600;margin:0 4px;text-decoration:underline;text-underline-offset:3px}
+.tier b{color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* header */
+header{position:sticky;top:0;z-index:60;transition:background .4s var(--ease),box-shadow .4s var(--ease)}
+header.s{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 color-mix(in srgb,var(--fg) 10%,transparent)}
+header:not(.s){color:#fff}header:not(.s) .logo{text-shadow:0 1px 12px rgba(0,0,0,.35)}header:not(.s) .ib{background:rgba(255,255,255,.16);backdrop-filter:blur(8px)}
+header .wrap{display:flex;align-items:center;gap:16px;height:68px}
+.logo{font-size:24px;font-weight:700;line-height:1}
+.logo small{display:block;font:500 10px/1 system-ui,sans-serif;letter-spacing:.25em;opacity:.6;margin-top:4px;text-transform:uppercase}
+nav.m{display:none;gap:24px;margin-inline-start:24px;font-size:15px}
+nav.m a{opacity:.75;transition:opacity .3s}nav.m a:hover{opacity:1}
+@media(min-width:900px){nav.m{display:flex}}
+.hd-r{margin-inline-start:auto;display:flex;gap:8px}
+.ib{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--fg) 8%,transparent);border:0;cursor:pointer;transition:transform .3s var(--ease),background .3s}
+.ib:hover{background:color-mix(in srgb,var(--fg) 14%,transparent)}.ib:active{transform:scale(.94)}
+.ib svg{width:20px;height:20px}
+.badge{position:absolute;top:-2px;left:-2px;min-width:20px;height:20px;border-radius:10px;background:var(--acc);color:var(--on);font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px;transform:scale(0);transition:transform .4s var(--ease)}
+.badge.on{transform:scale(1)}.badge.bump{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.45)}}
+/* hero */
+.hero{position:relative;height:min(88svh,820px);min-height:520px;margin-top:-68px;overflow:hidden;color:#fff;display:flex;align-items:flex-end}
+.hero .bgi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 2.4s var(--ease)}
+.hero.in .bgi{transform:scale(1.02)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,.15) 55%,rgba(0,0,0,.35))}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:64px}
+.eyb{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px)}
+.eyb i{width:7px;height:7px;border-radius:50%;background:var(--acc);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.hero h1{font-size:clamp(38px,7vw,76px);line-height:1.15;margin:16px 0 12px;max-width:760px;font-weight:700;text-wrap:balance}
+.hero p{max-width:560px;font-size:17px;opacity:.88;margin:0 0 28px;text-wrap:pretty}
+.w{display:inline-block;opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.hero.in .w{opacity:1;transform:none}
+.fade{opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease) .5s,transform .9s var(--ease) .5s}
+.hero.in .fade{opacity:1;transform:none}
+.cta{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;background:var(--acc);color:var(--on);font-weight:600;font-size:16px;border:0;cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.cta:hover{transform:translateY(-2px);box-shadow:0 12px 28px -10px var(--acc)}.cta:active{transform:scale(.97)}
+.cta.ghost{background:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(8px)}
+.cta svg{width:18px;height:18px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+/* marquee */
+.mq{overflow:hidden;border-block:1px solid color-mix(in srgb,var(--fg) 12%,transparent);padding:14px 0;background:var(--card)}
+.mq div{display:flex;gap:48px;width:max-content;animation:mq 30s linear infinite;font-size:15px;font-weight:600}
+.mq span{display:inline-flex;align-items:center;gap:12px;white-space:nowrap}.mq span::before{content:"✦";color:var(--acc)}
+@keyframes mq{to{transform:translateX(50%)}}
+/* sections */
+section{padding:88px 0}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.kick{color:var(--acc);font-size:14px;font-weight:700;margin:0 0 8px}
+h2{font-size:clamp(30px,4.6vw,48px);line-height:1.2;margin:0;font-weight:700;text-wrap:balance}
+.lead{opacity:.72;max-width:520px;margin:12px 0 0;text-wrap:pretty}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+/* tabs */
+.tabs{position:relative;display:flex;gap:4px;padding:5px;border-radius:999px;background:var(--card);overflow-x:auto;scrollbar-width:none;max-width:100%}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{position:relative;z-index:1;flex:none;height:40px;padding:0 18px;border-radius:999px;border:0;background:none;cursor:pointer;font-size:14px;font-weight:600;opacity:.7;transition:opacity .3s,color .4s}
+.tabs button[aria-selected=true]{opacity:1;color:var(--on)}
+.tabs .ind{position:absolute;top:5px;bottom:5px;border-radius:999px;background:var(--acc);transition:transform .5s var(--ease),width .5s var(--ease)}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr);gap:20px}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{position:relative;border-radius:var(--r);background:var(--card);overflow:hidden;display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s var(--ease),opacity .4s}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 40px -24px rgba(0,0,0,.45)}
+.card.out{opacity:0;transform:scale(.96)}
+.ph{position:relative;aspect-ratio:1;overflow:hidden;background:var(--ib);cursor:pointer}
+.ph img{width:100%;height:100%;object-fit:var(--fit);transition:transform .9s var(--ease)}
+.card:hover .ph img{transform:scale(1.07)}
+.ph .q{position:absolute;bottom:10px;inset-inline-start:10px;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;opacity:0;transform:translateY(8px);transition:.4s var(--ease)}
+.card:hover .q{opacity:1;transform:none}
+.cb{padding:14px;display:flex;flex-direction:column;gap:2px;flex:1}
+.cb h3{font-size:15px;line-height:1.45;margin:0;font-weight:600}
+.cb small{opacity:.6;font-size:13px}
+.cb .pr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px;font-weight:700}
+.add{height:38px;min-width:38px;padding:0 12px;border-radius:999px;border:0;background:var(--acc);color:var(--on);font-weight:600;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:transform .3s var(--ease),background .3s}
+.add:active{transform:scale(.92)}.add svg{width:16px;height:16px}
+.add.ok{background:#1f9d55;color:#fff}
+/* split */
+.split{display:grid;gap:40px;align-items:center}
+@media(min-width:900px){.split{grid-template-columns:1.05fr .95fr;gap:64px}}
+.split .im{border-radius:24px;overflow:hidden;aspect-ratio:4/5}
+.split .im img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 1.6s var(--ease)}
+.split .im.in img{transform:scale(1)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.stats b{display:block;font-size:34px;line-height:1.1;color:var(--acc)}
+.stats span{font-size:13px;opacity:.7}
+/* team / gallery */
+.team{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:900px){.team{grid-template-columns:repeat(4,1fr);gap:20px}}
+.tm{border-radius:var(--r);overflow:hidden;background:var(--card)}
+.tm img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .8s var(--ease)}.tm:hover img{transform:scale(1.06)}
+.tm div{padding:12px 14px}.tm b{display:block}.tm span{font-size:13px;opacity:.65}
+/* reviews */
+.rvw{position:relative;overflow:hidden}
+.track{display:flex;transition:transform .8s var(--ease)}
+.slide{flex:0 0 100%;padding:4px}
+@media(min-width:900px){.slide{flex-basis:50%}}
+.qt{height:100%;border-radius:20px;background:var(--card);padding:28px}
+.qt p{font-size:19px;line-height:1.6;margin:12px 0 16px}
+.qt .st{color:var(--acc);letter-spacing:3px}
+.qt b{font-size:14px;opacity:.7;font-weight:600}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:20px}
+.dots button{width:8px;height:8px;border-radius:4px;border:0;background:color-mix(in srgb,var(--fg) 25%,transparent);cursor:pointer;padding:0;transition:width .4s var(--ease),background .4s}
+.dots button[aria-current=true]{width:26px;background:var(--acc)}
+/* faq */
+.faq{max-width:760px}
+.faq details{border-bottom:1px solid color-mix(in srgb,var(--fg) 14%,transparent)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 0;font-weight:600;font-size:17px;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-style:normal;transition:transform .4s var(--ease)}
+.faq details[open] summary i{transform:rotate(45deg)}
+.faq .a{overflow:hidden;opacity:.75;padding:0 0 20px;margin:0}
+/* contact */
+.ct{border-radius:28px;background:var(--acc);color:var(--on);padding:48px 28px;text-align:center}
+.ct h2{max-width:640px;margin:0 auto 12px}
+.ct p{opacity:.85;margin:0 0 24px}
+.ct .cta{background:var(--on);color:var(--acc)}
+.inf{display:grid;gap:12px;margin-top:32px;text-align:start}
+@media(min-width:760px){.inf{grid-template-columns:repeat(3,1fr)}}
+.inf div{border-radius:16px;background:color-mix(in srgb,var(--on) 12%,transparent);padding:16px}
+.inf b{display:block;font-size:13px;opacity:.75}
+footer{padding:32px 20px 96px;text-align:center;font-size:13px;opacity:.6}
+.fwa{position:fixed;bottom:20px;inset-inline-end:20px;z-index:50;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.5);transform:scale(0);transition:transform .5s var(--ease)}
+.fwa.on{transform:scale(1)}.fwa svg{width:28px;height:28px}
+/* drawer & modal */
+.ov{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .4s var(--ease)}
+.ov.on{opacity:1;pointer-events:auto}
+.dr{position:fixed;top:0;bottom:0;inset-inline-end:0;z-index:81;width:min(440px,100%);background:var(--bg);display:flex;flex-direction:column;transform:translateX(-105%);transition:transform .55s var(--ease)}
+html[dir=rtl] .dr{transform:translateX(-105%)}
+.dr.on{transform:none!important}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid color-mix(in srgb,var(--fg) 12%,transparent)}
+.dh b{font-size:18px}
+.db{flex:1;overflow-y:auto;padding:16px 20px}
+.df{padding:16px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid color-mix(in srgb,var(--fg) 12%,transparent)}
+.li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--fg) 8%,transparent);animation:sl .5s var(--ease)}
+@keyframes sl{from{opacity:0;transform:translateY(10px)}}
+.li img{width:64px;height:64px;border-radius:12px;object-fit:var(--fit);background:var(--ib);flex:none}
+.li .t{flex:1;min-width:0}.li .t b{display:block;font-size:14px;font-weight:600}.li .t span{font-size:13px;opacity:.7}
+.qty{display:flex;align-items:center;gap:4px;margin-top:6px}
+.qty button{width:30px;height:30px;border-radius:50%;border:1px solid color-mix(in srgb,var(--fg) 20%,transparent);background:none;cursor:pointer}
+.qty span{min-width:22px;text-align:center;font-weight:600}
+.empty{text-align:center;padding:48px 0;opacity:.7}
+.empty svg{width:48px;height:48px;margin:0 auto 12px;opacity:.5}
+.tot{display:flex;justify-content:space-between;margin:4px 0;font-size:14px}.tot.g{font-size:18px;font-weight:700;margin-top:10px}
+.full{width:100%;justify-content:center}
+/* checkout */
+.md{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;pointer-events:none}
+.mb{width:min(560px,100%);max-height:calc(100svh - 32px);overflow-y:auto;border-radius:24px;background:var(--bg);opacity:0;transform:translateY(30px) scale(.97);transition:.5s var(--ease)}
+.md.on{pointer-events:auto}.md.on .mb{opacity:1;transform:none}
+.demo{margin:0 20px;border-radius:12px;padding:10px 14px;font-size:13px;background:color-mix(in srgb,#f5b800 18%,transparent);border:1px solid color-mix(in srgb,#f5b800 50%,transparent)}
+.fs{padding:16px 20px;display:grid;gap:12px}
+.fs h4{margin:8px 0 0;font-size:15px}
+label.f{display:grid;gap:6px;font-size:13px;font-weight:600}
+.f input,.f select{height:46px;border-radius:12px;border:1px solid color-mix(in srgb,var(--fg) 20%,transparent);background:var(--card);color:var(--fg);padding:0 14px;font:inherit;font-size:15px}
+.f input:focus,.f select:focus{outline:2px solid var(--acc);border-color:transparent}
+.f input.bad{border-color:#e5484d}
+.err{color:#e5484d;font-size:12px;min-height:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pm{display:grid;gap:8px}
+.pm label{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--fg) 14%,transparent);cursor:pointer;transition:border-color .3s,background .3s}
+.pm label:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.pm input{accent-color:var(--acc);width:18px;height:18px}
+.pm span{flex:1;font-weight:600;font-size:14px}.pm em{font-style:normal;font-size:12px;opacity:.65}
+.pm .lg{font:700 12px system-ui;padding:4px 8px;border-radius:6px;background:#000;color:#fff}
+.pm .lg.tb{background:#3bffc1;color:#000}
+.card-f{display:grid;gap:12px;overflow:hidden;transition:max-height .5s var(--ease),opacity .4s;max-height:300px}
+.card-f.h{max-height:0;opacity:0}
+.slots{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.slots button{flex:none;min-width:64px;padding:8px 10px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--fg) 14%,transparent);background:none;cursor:pointer;font-size:13px;line-height:1.3;transition:.3s}
+.slots button[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:var(--on)}
+.paying{display:grid;place-items:center;gap:16px;padding:64px 20px;text-align:center}
+.spin{width:52px;height:52px;border-radius:50%;border:3px solid color-mix(in srgb,var(--fg) 15%,transparent);border-top-color:var(--acc);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(1turn)}}
+.okc{width:84px;height:84px}
+.okc circle{stroke:var(--acc);stroke-dasharray:240;stroke-dashoffset:240;animation:dr 1s var(--ease) forwards}
+.okc path{stroke:var(--acc);stroke-dasharray:60;stroke-dashoffset:60;animation:dr .6s var(--ease) .7s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.toast{position:fixed;top:84px;left:50%;z-index:95;transform:translate(-50%,-160px);background:var(--fg);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;transition:transform .5s var(--ease);white-space:nowrap}
+.toast.on{transform:translate(-50%,0)}
+.qv{display:grid;gap:0}
+@media(min-width:640px){.qv{grid-template-columns:1fr 1fr}}
+.qv img{width:100%;aspect-ratio:1;object-fit:var(--fit);background:var(--ib)}
+.qv .t{padding:24px;display:flex;flex-direction:column;gap:8px}
+.qv h3{font-size:22px;margin:0;line-height:1.35}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.w,.fade,.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#items">انتقل للمحتوى</a>
+<div class="tier" id="tier"></div>
+<header id="hd"><div class="wrap">
+  <a class="logo d" id="logo" href="#top"></a>
+  <nav class="m" aria-label="القائمة"><a href="#items" id="n1"></a><a href="#about">من نحن</a><a href="#reviews">آراء العملاء</a><a href="#contact">تواصل</a></nav>
+  <div class="hd-r"><button class="ib" id="cartBtn" type="button" aria-label="السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="badge" id="badge">0</span></button></div>
+</div></header>
+<main id="top">
+<div class="hero" id="hero"><img class="bgi" id="hbg" alt=""><div class="wrap">
+  <span class="eyb fade" id="eyb"><i></i><span></span></span>
+  <h1 class="d" id="h1"></h1><p class="fade" id="sub"></p>
+  <div class="row fade"><a class="cta" href="#items" id="c1"></a><a class="cta ghost" id="c2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>واتساب</a></div>
+</div></div>
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+<section id="items"><div class="wrap">
+  <div class="sh rv"><div><p class="kick" id="k1"></p><h2 class="d" id="h2"></h2></div><div class="tabs" role="tablist" id="tabs"><span class="ind" id="ind"></span></div></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+<section id="about" style="padding-top:0"><div class="wrap split">
+  <div class="im rv" id="aim"><img id="aimg" alt="" loading="lazy"></div>
+  <div class="rv"><p class="kick">من نحن</p><h2 class="d" id="ah"></h2><p class="lead" id="ap"></p>
+  <div class="stats" id="stats"></div></div>
+</div></section>
+<section id="team" style="padding-top:0" hidden><div class="wrap"><div class="sh rv"><div><p class="kick" id="tk"></p><h2 class="d" id="th"></h2></div></div><div class="team" id="tg"></div></div></section>
+<section id="reviews" style="padding-top:0"><div class="wrap"><div class="sh rv"><div><p class="kick">آراء العملاء</p><h2 class="d">عملاءنا يقولون</h2></div></div>
+  <div class="rvw rv"><div class="track" id="track"></div></div><div class="dots" id="dots"></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sh rv"><div><p class="kick">أسئلة شائعة</p><h2 class="d">عندك سؤال؟</h2></div></div><div class="faq rv" id="faq"></div></div></section>
+<section id="contact" style="padding-top:0"><div class="wrap"><div class="ct rv">
+  <h2 class="d" id="cth"></h2><p id="ctp"></p><a class="cta" id="c3" target="_blank" rel="noopener">كلمنا على واتساب</a>
+  <div class="inf"><div><b>العنوان</b>دبي، الإمارات</div><div><b>الدوام</b>يومياً ١٠ص إلى ١٠م</div><div><b>الهاتف</b><span dir="ltr">+971 58 856 3303</span></div></div>
+</div></div></section>
+</main>
+<footer id="foot"></footer>
+<a class="fwa" id="fwa" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg></a>
+<div class="ov" id="ov"></div>
+<aside class="dr" id="dr" aria-label="السلة" aria-hidden="true"><div class="dh"><b id="drT">سلتك</b><button class="ib" id="drX" type="button" aria-label="إغلاق">✕</button></div><div class="db" id="drB"></div><div class="df" id="drF"></div></aside>
+<div class="md" id="md" aria-hidden="true"><div class="mb" id="mb" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+var ALL=[{"key":"perfumes","slug":"khtia3","dir":"dar-al-oud","type":"shop","name":"دار العود","en":"Dar Al Oud","kind":"عطور وعود","tag":"عود معتّق وعطور ممزوجة باليد في دبي","sub":"عطور شرقية، دهن عود، بخور ومباخر. نوصل لكل الإمارات خلال يوم.","hero":"p6.webp","hero2":"p8.webp","about_img":"p7.webp","bg":"#140d09","fg":"#f3e9da","acc":"#c9a15b","card":"#1f1610","font":"Amiri","fit":"contain","imgbg":"#f6f1ea","cats":["عطور","دهن عود","بخور","هدايا"],"items":[["bottle0.webp","عطر عود الفيل ١٠٠ مل",420,"عطور","عود كمبودي مع لمسة جلد"],["bottle1.webp","عطر ورد طائفي ١٠٠ مل",380,"عطور","ورد طائف مع مسك أبيض"],["bottle2.webp","عطر عنبر ومسك ١٠٠ مل",350,"عطور","عنبر دافي يدوم طول اليوم"],["n01.webp","عطر ياقوت ٧٥ مل",295,"عطور","فواكه حمرا وعود ناعم"],["n03.webp","عطر زمرد ٧٥ مل",310,"عطور","هيل وزعفران وأخشاب"],["n06.webp","دهن عود كمبودي ١٢ مل",650,"دهن عود","معتّق ٨ سنين"],["n07.webp","دهن عود هندي ١٢ مل",480,"دهن عود","قوي وثابت"],["n09.webp","عود معتّق ٥٠ غرام",540,"بخور","قطع كبيرة للمجلس"],["n11.webp","معمول بخور ٢٥٠ غرام",95,"بخور","للبيت كل يوم"],["n12.webp","مبخرة كهربائية",185,"بخور","أسود وذهبي"],["n16.webp","بوكس هدية فاخر",720,"هدايا","عطر ودهن عود في علبة مخمل"],["n08.webp","طقم سفر ٣ عطور",199,"هدايا","٣ × ١٠ مل"]],"reviews":[["مريم، دبي","دهن العود الكمبودي ثابت على الثوب يومين. ووصلني ثاني يوم."],["سلطان، العين","البوكس فخم وهدية تبيض الوجه. التغليف جاهز."],["نورة، الشارقة","عطر الورد الطائفي صار عطري اليومي."]],"on":"#111111","usp":["توصيل لكل الإمارات","دفع آمن بالبطاقة و Apple Pay","قسّطها مع tabby","استبدال خلال ١٤ يوم","منتجات أصلية"],"stats":[[2400,"عميل سعيد"],[48,"ساعة توصيل"],[14,"يوم للاستبدال"]],"faq":[["كم يوصل الطلب؟","داخل دبي نفس اليوم إذا طلبت قبل ٢ الظهر، وباقي الإمارات خلال يوم إلى يومين."],["كيف أدفع؟","بالبطاقة، Apple Pay، تقسيط tabby على ٤ دفعات، أو كاش عند الاستلام."],["أقدر أرجع أو أبدل؟","إيه، خلال ١٤ يوم من الاستلام إذا المنتج بحالته الأصلية."],["التوصيل بكم؟","مجاني للطلبات فوق ٢٠٠ درهم، وتحتها ١٥ درهم."]],"cta":"عندك سؤال عن منتج؟ كلمنا.","about":"دار العود بدأ من حب للتفاصيل. نختار منتجاتنا بأنفسنا، نغلفها بعناية، ونوصلها لباب بيتك في كل الإمارات."},{"key":"fashion","slug":"9h8kyx","dir":"noor-atelier","type":"shop","name":"نور أتيليه","en":"Noor Atelier","kind":"عبايات وأزياء","tag":"عبايات وأزياء راقية مصممة في دبي","sub":"قصّات هادئة، أقمشة فاخرة، ومقاسات تناسب الكل. تبديل مجاني خلال ١٤ يوم.","hero":"e1.webp","hero2":"look1.webp","about_img":"look3.webp","bg":"#f3ede4","fg":"#1d1a16","acc":"#8a6a45","card":"#ffffff","font":"Amiri","fit":"cover","imgbg":"#efe7da","cats":["عبايات","جلابيات","بدل","إكسسوارات"],"items":[["p1a.webp","عباية كريمي بأكمام مطوية",690,"عبايات","كريب ياباني"],["p5a.webp","عباية سوداء بتطريز سدو",820,"عبايات","تطريز يدوي على الكم"],["p1-rose.webp","عباية وردي غامق",690,"عبايات","نفس القصة بلون جديد"],["p9a.webp","جلابية ساتان زيتي",540,"جلابيات","ساتان ثقيل"],["p9-burgundy.webp","جلابية ساتان عنابي",540,"جلابيات","للعزايم"],["p3a.webp","بليزر كتان بيج",610,"بدل","كتان إيطالي"],["p4a.webp","بنطلون واسع بيج",390,"بدل","يمشي مع البليزر"],["p11a.webp","معطف جملي طويل",1150,"بدل","صوف وكشمير"],["p6a.webp","شيلة شيفون سوداء",160,"إكسسوارات","خفيفة وما تنزلق"],["p2a.webp","شنطة جلد عسلي",980,"إكسسوارات","جلد طبيعي"],["p10a.webp","سوار ذهبي",340,"إكسسوارات","مطلي ذهب ١٨"]],"reviews":[["ريم، أبوظبي","القماش أحلى من الصور، والمقاس مضبوط."],["شيخة، دبي","بدلت المقاس بدون أي تعب."],["دانة، رأس الخيمة","العباية السوداء بالتطريز كل من شافها سأل عنها."]],"on":"#ffffff","usp":["توصيل لكل الإمارات","دفع آمن بالبطاقة و Apple Pay","قسّطها مع tabby","استبدال خلال ١٤ يوم","منتجات أصلية"],"stats":[[2400,"عميل سعيد"],[48,"ساعة توصيل"],[14,"يوم للاستبدال"]],"faq":[["كم يوصل الطلب؟","داخل دبي نفس اليوم إذا طلبت قبل ٢ الظهر، وباقي الإمارات خلال يوم إلى يومين."],["كيف أدفع؟","بالبطاقة، Apple Pay، تقسيط tabby على ٤ دفعات، أو كاش عند الاستلام."],["أقدر أرجع أو أبدل؟","إيه، خلال ١٤ يوم من الاستلام إذا المنتج بحالته الأصلية."],["التوصيل بكم؟","مجاني للطلبات فوق ٢٠٠ درهم، وتحتها ١٥ درهم."]],"cta":"عندك سؤال عن منتج؟ كلمنا.","about":"نور أتيليه بدأ من حب للتفاصيل. نختار منتجاتنا بأنفسنا، نغلفها بعناية، ونوصلها لباب بيتك في كل الإمارات."},{"key":"luxury","slug":"cgpyd8","dir":"maison-alya","type":"shop","name":"ميزون عليا","en":"Maison Alya","kind":"مجوهرات فاخرة","tag":"جلود ومجوهرات مصنوعة باليد في دبي","sub":"ذهب عيار ١٨، ألماس طبيعي بشهادة، وشنط جلد إيطالي. كل قطعة مرقمة.","hero":"atelier.webp","hero2":"w-pendant.webp","about_img":"w-ring.webp","bg":"#16110d","fg":"#f6efe4","acc":"#c8a56a","card":"#211a14","font":"Amiri","fit":"cover","imgbg":"#2a221b","cats":["مجوهرات","شنط","إكسسوارات"],"items":[["pendant.webp","طقم ألماس قطرة",6800,"مجوهرات","ألماس ١.٢ قيراط"],["ring.webp","خاتم زمرد",4200,"مجوهرات","زمرد كولومبي"],["studs.webp","حلق ألماس",3150,"مجوهرات","ذهب أبيض ١٨"],["cuff.webp","سوار ذهب منقوش",5400,"مجوهرات","نقش يدوي"],["chain.webp","سلسال ذهب",1950,"مجوهرات","ذهب أصفر ١٨"],["tophandle.webp","شنطة يد بيضاء",3900,"شنط","جلد عجل إيطالي"],["tote.webp","شنطة توت عسلي",2450,"شنط","تتسع للابتوب"],["wallet.webp","محفظة جلد",690,"إكسسوارات","بالحروف الأولى"],["carre.webp","وشاح حرير",520,"إكسسوارات","حرير ١٠٠٪"]],"reviews":[["العنود، دبي","الخاتم وصل بعلبة خشب وشهادة. شغل راقي."],["فاطمة، أبوظبي","كتبوا حروفي على المحفظة وطلعت هدية حلوة لزوجي."],["لطيفة، الشارقة","السلسال ناعم ويناسب كل يوم."]],"on":"#111111","usp":["توصيل لكل الإمارات","دفع آمن بالبطاقة و Apple Pay","قسّطها مع tabby","استبدال خلال ١٤ يوم","منتجات أصلية"],"stats":[[2400,"عميل سعيد"],[48,"ساعة توصيل"],[14,"يوم للاستبدال"]],"faq":[["كم يوصل الطلب؟","داخل دبي نفس اليوم إذا طلبت قبل ٢ الظهر، وباقي الإمارات خلال يوم إلى يومين."],["كيف أدفع؟","بالبطاقة، Apple Pay، تقسيط tabby على ٤ دفعات، أو كاش عند الاستلام."],["أقدر أرجع أو أبدل؟","إيه، خلال ١٤ يوم من الاستلام إذا المنتج بحالته الأصلية."],["التوصيل بكم؟","مجاني للطلبات فوق ٢٠٠ درهم، وتحتها ١٥ درهم."]],"cta":"عندك سؤال عن منتج؟ كلمنا.","about":"ميزون عليا بدأ من حب للتفاصيل. نختار منتجاتنا بأنفسنا، نغلفها بعناية، ونوصلها لباب بيتك في كل الإمارات."},{"key":"electronics","slug":"s3u52y","dir":"volt","type":"shop","name":"فولت","en":"Volt","kind":"إلكترونيات","tag":"جوالات ولابتوبات وسماعات بضمان سنتين","sub":"أصلي ١٠٠٪، تقسيط بدون فوائد، وتوصيل في نفس اليوم داخل دبي.","hero":"hero.webp","hero2":"b0.webp","about_img":"b2.webp","bg":"#0b0c10","fg":"#f3f4f8","acc":"#c6f432","card":"#15171d","font":"Readex Pro","fit":"contain","imgbg":"#eef0f3","cats":["جوالات","لابتوبات","صوتيات","ساعات وألعاب"],"items":[["phone.webp","جوال Volt S25 ٢٥٦ جيجا",3299,"جوالات","كاميرا ٢٠٠ ميجا"],["tablet.webp","تابلت ١١ إنش مع قلم",2199,"جوالات","للرسم والدراسة"],["laptop.webp","لابتوب Pro ١٤ إنش",5999,"لابتوبات","١٦ رام، ١ تيرا"],["headphones.webp","سماعة رأس لاسلكية",899,"صوتيات","عزل ضوضاء"],["earbuds.webp","سماعات أذن Pro",649,"صوتيات","بطارية ٣٠ ساعة"],["speaker.webp","سماعة بلوتوث",449,"صوتيات","ضد الماء"],["watch.webp","ساعة ذكية",1099,"ساعات وألعاب","تقيس النبض والنوم"],["controller.webp","يد تحكم لاسلكية",299,"ساعات وألعاب","للبلايستيشن والكمبيوتر"],["camera.webp","كاميرا ميرورلس",4350,"ساعات وألعاب","تصوير ٤K"]],"reviews":[["خالد، دبي","طلبت الجوال الظهر ووصل المغرب."],["أحمد، عجمان","قسطته على ٤ دفعات بدون فوائد."],["سارة، أبوظبي","السماعة عزلها قوي وأسعارهم أرخص من المول."]],"on":"#111111","usp":["توصيل لكل الإمارات","دفع آمن بالبطاقة و Apple Pay","قسّطها مع tabby","استبدال خلال ١٤ يوم","منتجات أصلية"],"stats":[[2400,"عميل سعيد"],[48,"ساعة توصيل"],[14,"يوم للاستبدال"]],"faq":[["كم يوصل الطلب؟","داخل دبي نفس اليوم إذا طلبت قبل ٢ الظهر، وباقي الإمارات خلال يوم إلى يومين."],["كيف أدفع؟","بالبطاقة، Apple Pay، تقسيط tabby على ٤ دفعات، أو كاش عند الاستلام."],["أقدر أرجع أو أبدل؟","إيه، خلال ١٤ يوم من الاستلام إذا المنتج بحالته الأصلية."],["التوصيل بكم؟","مجاني للطلبات فوق ٢٠٠ درهم، وتحتها ١٥ درهم."]],"cta":"عندك سؤال عن منتج؟ كلمنا.","about":"فولت بدأ من حب للتفاصيل. نختار منتجاتنا بأنفسنا، نغلفها بعناية، ونوصلها لباب بيتك في كل الإمارات."},{"key":"cosmetics","slug":"bqe5wp","dir":"glow-lab","type":"shop","name":"جلو لاب","en":"Glow Lab","kind":"مستحضرات تجميل","tag":"روتين عناية بالبشرة، صباح ومساء","sub":"تركيبات لطيفة تناسب جو الإمارات، مختبرة جلدياً وخالية من العطور.","hero":"am-full.webp","hero2":"face.webp","about_img":"pm-full.webp","bg":"#fbf3ee","fg":"#2a1d24","acc":"#7a3e5d","card":"#ffffff","font":"Readex Pro","fit":"contain","imgbg":"#f6e7e0","cats":["روتين الصباح","روتين المساء"],"items":[["cleanser.webp","غسول لطيف",89,"روتين الصباح","لكل أنواع البشرة"],["toner.webp","تونر ماء الورد",79,"روتين الصباح","يرطب ويهدي"],["serum.webp","سيروم فيتامين C",159,"روتين الصباح","نضارة من أول أسبوع"],["jelly.webp","جل مرطب خفيف",129,"روتين الصباح","ما يلمّع البشرة"],["spf.webp","واقي شمس SPF 50",119,"روتين الصباح","بدون أثر أبيض"],["retinol.webp","سيروم ريتينول ٠.٣٪",189,"روتين المساء","للخطوط الرفيعة"],["night.webp","كريم ليلي",169,"روتين المساء","ترميم وترطيب"],["clay.webp","ماسك طين أخضر",99,"روتين المساء","مرتين بالأسبوع"],["balm.webp","بلسم شفايف",45,"روتين المساء","بزبدة الشيا"]],"reviews":[["هند، دبي","الواقي ما يخلي أثر أبيض حتى مع الشيلة."],["ميثاء، الفجيرة","بعد أسبوعين على السيروم بشرتي صارت أنضر."],["أمل، الشارقة","الغسول لطيف على بشرتي الحساسة."]],"on":"#ffffff","usp":["توصيل لكل الإمارات","دفع آمن بالبطاقة و Apple Pay","قسّطها مع tabby","استبدال خلال ١٤ يوم","منتجات أصلية"],"stats":[[2400,"عميل سعيد"],[48,"ساعة توصيل"],[14,"يوم للاستبدال"]],"faq":[["كم يوصل الطلب؟","داخل دبي نفس اليوم إذا طلبت قبل ٢ الظهر، وباقي الإمارات خلال يوم إلى يومين."],["كيف أدفع؟","بالبطاقة، Apple Pay، تقسيط tabby على ٤ دفعات، أو كاش عند الاستلام."],["أقدر أرجع أو أبدل؟","إيه، خلال ١٤ يوم من الاستلام إذا المنتج بحالته الأصلية."],["التوصيل بكم؟","مجاني للطلبات فوق ٢٠٠ درهم، وتحتها ١٥ درهم."]],"cta":"عندك سؤال عن منتج؟ كلمنا.","about":"جلو لاب بدأ من حب للتفاصيل. نختار منتجاتنا بأنفسنا، نغلفها بعناية، ونوصلها لباب بيتك في كل الإمارات."},{"key":"furniture","slug":"vtvk6h","dir":"sadu-home","type":"shop","name":"سدو هوم","en":"Sadu Home","kind":"أثاث وديكور","tag":"أثاث عصري بروح المجلس","sub":"قطع مصنوعة لبيوت الإمارات، توصيل وتركيب مجاني، وضمان ٥ سنين.","hero":"hero.webp","hero2":"room-bed.webp","about_img":"room-bed.webp","bg":"#f4efe7","fg":"#2b1d16","acc":"#a8322a","card":"#ffffff","font":"Noto Kufi Arabic","fit":"contain","imgbg":"#ece4d8","cats":["جلوس","نوم","طعام","ديكور"],"items":[["sofa.webp","كنبة ٣ مقاعد بوكليه",4890,"جلوس","قماش سهل التنظيف"],["armchair.webp","كرسي مخمل طوبي",1650,"جلوس","خشب زان"],["majlis.webp","جلسة مجلس سدو",7400,"جلوس","٨ أشخاص"],["coffee.webp","طاولة قهوة ترافرتين",1290,"جلوس","حجر طبيعي"],["bed.webp","سرير كنج خشب",6200,"نوم","مع رأس منجد"],["dining.webp","طاولة طعام ٦ أشخاص",4350,"طعام","خشب بلوط"],["sideboard.webp","بوفيه جوز",3100,"طعام","أدراج هادئة"],["lamp.webp","أباجورة أرضية",690,"ديكور","نحاس مطفي"],["rug.webp","سجادة سدو ٢×٣",1450,"ديكور","صوف منسوج"]],"reviews":[["عبدالله، أبوظبي","ركبوا الجلسة في ساعة ونظفوا وراهم."],["موزة، دبي","الكنبة مريحة والقماش ما يمسك بقع."],["راشد، العين","السرير ثقيل وقوي، والسعر معقول."]],"on":"#ffffff","usp":["توصيل لكل الإمارات","دفع آمن بالبطاقة و Apple Pay","قسّطها مع tabby","استبدال خلال ١٤ يوم","منتجات أصلية"],"stats":[[2400,"عميل سعيد"],[48,"ساعة توصيل"],[14,"يوم للاستبدال"]],"faq":[["كم يوصل الطلب؟","داخل دبي نفس اليوم إذا طلبت قبل ٢ الظهر، وباقي الإمارات خلال يوم إلى يومين."],["كيف أدفع؟","بالبطاقة، Apple Pay، تقسيط tabby على ٤ دفعات، أو كاش عند الاستلام."],["أقدر أرجع أو أبدل؟","إيه، خلال ١٤ يوم من الاستلام إذا المنتج بحالته الأصلية."],["التوصيل بكم؟","مجاني للطلبات فوق ٢٠٠ درهم، وتحتها ١٥ درهم."]],"cta":"عندك سؤال عن منتج؟ كلمنا.","about":"سدو هوم بدأ من حب للتفاصيل. نختار منتجاتنا بأنفسنا، نغلفها بعناية، ونوصلها لباب بيتك في كل الإمارات."},{"key":"general","slug":"jzydt9","dir":"hadaya","type":"shop","name":"هدايا","en":"Hadaya","kind":"متجر هدايا","tag":"صناديق هدايا تنفتح بابتسامة","sub":"بوكسات جاهزة لكل مناسبة، مع بطاقة بخط اليد وتوصيل في نفس اليوم.","hero":"wrap.webp","hero2":"f-eid.webp","about_img":"wrap.webp","bg":"#f6f1e8","fg":"#1f2a24","acc":"#0f6b4f","card":"#ffffff","font":"Amiri","fit":"contain","imgbg":"#efe8db","cats":["بوكسات","ورد","إضافات"],"items":[["f-eid.webp","بوكس العيد",299,"بوكسات","تمر وشوكولاتة وبخور"],["f-bday.webp","بوكس عيد ميلاد",249,"بوكسات","شمعة وشوكولاتة ودبدوب"],["f-wedding.webp","بوكس زواج",450,"بوكسات","عطر ودلة وتمر"],["f-baby.webp","بوكس مولود",279,"بوكسات","دبدوب وورد وكرت"],["f-corp.webp","بوكس شركات",320,"بوكسات","بشعار شركتك"],["roses.webp","بوكيه ورد",220,"ورد","ورد هولندي"],["dates.webp","تمر فاخر محشي",189,"إضافات","علبة خشب"],["choco.webp","شوكولاتة بلجيكية",159,"إضافات","١٦ حبة"],["dallah.webp","طقم دلة وفناجين",390,"إضافات","ذهبي"],["teddy.webp","دبدوب",120,"إضافات","٤٠ سم"]],"reviews":[["حصة، دبي","طلبت الظهر ووصل البوكس لأمي العصر."],["مروان، أبوظبي","بوكسات الشركات بشعارنا طلعت فخمة."],["نوف، الشارقة","البطاقة بخط اليد خلت الهدية أحلى."]],"on":"#ffffff","usp":["توصيل لكل الإمارات","دفع آمن بالبطاقة و Apple Pay","قسّطها مع tabby","استبدال خلال ١٤ يوم","منتجات أصلية"],"stats":[[2400,"عميل سعيد"],[48,"ساعة توصيل"],[14,"يوم للاستبدال"]],"faq":[["كم يوصل الطلب؟","داخل دبي نفس اليوم إذا طلبت قبل ٢ الظهر، وباقي الإمارات خلال يوم إلى يومين."],["كيف أدفع؟","بالبطاقة، Apple Pay، تقسيط tabby على ٤ دفعات، أو كاش عند الاستلام."],["أقدر أرجع أو أبدل؟","إيه، خلال ١٤ يوم من الاستلام إذا المنتج بحالته الأصلية."],["التوصيل بكم؟","مجاني للطلبات فوق ٢٠٠ درهم، وتحتها ١٥ درهم."]],"cta":"عندك سؤال عن منتج؟ كلمنا.","about":"هدايا بدأ من حب للتفاصيل. نختار منتجاتنا بأنفسنا، نغلفها بعناية، ونوصلها لباب بيتك في كل الإمارات."},{"key":"restaurants","slug":"deqsyz","dir":"majlis-menu","type":"food","name":"بيت المجلس","en":"Bait Al Majlis","kind":"مطعم عربي","tag":"مندي ومنسف ومشاوي على الأصول","sub":"أكل عربي يتطبخ كل يوم. اطلب للبيت أو احجز طاولتك.","hero":"mandi-end.webp","hero2":"mashawi-end.webp","about_img":"mansaf-end.webp","bg":"#16100b","fg":"#f5ead8","acc":"#d89a3c","card":"#211812","font":"Reem Kufi","fit":"cover","imgbg":"#2a1f16","cats":["الرئيسية","المشاوي","المقبلات","الحلويات"],"items":[["mandi-end.webp","مندي لحم",79,"الرئيسية","نص كيلو لحم مع رز"],["mansaf-end.webp","منسف أردني",95,"الرئيسية","جميد بلدي"],["majboos-end.webp","مجبوس دجاج",65,"الرئيسية","بهارات إماراتية"],["maqluba-end.webp","مقلوبة",62,"الرئيسية","باذنجان ودجاج"],["harees-end.webp","هريس",42,"الرئيسية","مع سمن بلدي"],["mashawi-end.webp","مشاوي مشكلة",119,"المشاوي","كباب وشيش وريش"],["shawarma-end.webp","صحن شاورما",35,"المشاوي","مع ثومية"],["hummus-end.webp","حمص بيروتي",32,"المقبلات","بزيت الزيتون"],["fatteh-end.webp","فتة حمص",34,"المقبلات","بالسمن والصنوبر"],["falafel-end.webp","فلافل",25,"المقبلات","٨ حبات"],["fattoush-end.webp","فتوش",28,"المقبلات","دبس رمان"],["kunafa-end.webp","كنافة نابلسية",38,"الحلويات","جبن عكاوي"],["luqaimat-end.webp","لقيمات",22,"الحلويات","بدبس التمر"],["umm_ali-end.webp","أم علي",29,"الحلويات","بالمكسرات"]],"reviews":[["سيف، دبي","المندي يذكرني بأكل الوالدة. اللحم يذوب."],["جاسم، الشارقة","المشاوي وصلت حارة والكمية تكفي ٣."],["ليلى، دبي","الكنافة أحسن من الحلويات المعروفة."]],"on":"#111111","usp":["توصيل حار خلال ٤٥ دقيقة","اطلب أونلاين وادفع بالبطاقة","استلام من السيارة","نطبخ كل يوم","حجز طاولات"],"stats":[[18000,"طلب وصل حار"],[45,"دقيقة توصيل"],[12,"سنة خبرة"]],"faq":[["كم ياخذ التوصيل؟","من ٣٠ إلى ٤٥ دقيقة حسب منطقتك."],["أقدر أحجز طاولة؟","إيه، كلمنا على الواتساب ونثبت لك الحجز."],["عندكم طلبات للعزايم؟","إيه، صواني ومندي للمناسبات. اطلب قبلها بيوم."],["كيف أدفع؟","بالبطاقة، Apple Pay، أو كاش عند الاستلام."]],"cta":"عندك عزيمة؟ نجهزها لك.","about":"بيت المجلس مطبخ عائلي بنفس الطعم اللي تعودت عليه. نطبخ كل يوم من الصبح بمكونات طازجة، ونوصلها لك حارة."},{"key":"cafe","slug":"5rnegk","dir":"qahwa-house","type":"food","name":"قهوة هاوس","en":"Qahwa House","kind":"كافيه","tag":"قهوة مختصة ومخبوزات طازجة في دبي","sub":"حبوب محمصة عندنا كل أسبوع. اطلب واستلم من السيارة، أو نوصلك.","hero":"int.webp","hero2":"latte.webp","about_img":"v60.webp","bg":"#f6efe3","fg":"#2a1a10","acc":"#b5531f","card":"#ffffff","font":"Readex Pro","fit":"contain","imgbg":"#efe4d2","cats":["قهوة","باردة","حلا"],"items":[["karak.webp","كرك زعفران",14,"قهوة","حليب طازج"],["latte.webp","سبانش لاتيه",22,"باردة","حليب مكثف"],["v60.webp","V60 إثيوبي",28,"قهوة","فواكه وزهور"],["coldbrew.webp","كولد برو برتقال",23,"باردة","منقوع ١٨ ساعة"],["matcha.webp","ماتشا لاتيه",25,"باردة","ماتشا ياباني"],["croissant.webp","كرواسون لوز",16,"حلا","مخبوز اليوم"],["kunafa.webp","تشيز كيك كنافة",32,"حلا","بالفستق"],["saffron.webp","كيكة زعفران",29,"حلا","بكريمة الهيل"]],"reviews":[["شما، دبي","السبانش عندهم ما له مثيل."],["يوسف، دبي","الاستلام من السيارة سريع، أطلب من الجوال وألقاه جاهز."],["آمنة، الشارقة","تشيز كيك الكنافة لازم تجربونه."]],"on":"#ffffff","usp":["توصيل حار خلال ٤٥ دقيقة","اطلب أونلاين وادفع بالبطاقة","استلام من السيارة","نطبخ كل يوم","حجز طاولات"],"stats":[[18000,"طلب وصل حار"],[45,"دقيقة توصيل"],[12,"سنة خبرة"]],"faq":[["كم ياخذ التوصيل؟","من ٣٠ إلى ٤٥ دقيقة حسب منطقتك."],["أقدر أحجز طاولة؟","إيه، كلمنا على الواتساب ونثبت لك الحجز."],["عندكم طلبات للعزايم؟","إيه، صواني ومندي للمناسبات. اطلب قبلها بيوم."],["كيف أدفع؟","بالبطاقة، Apple Pay، أو كاش عند الاستلام."]],"cta":"عندك عزيمة؟ نجهزها لك.","about":"قهوة هاوس مطبخ عائلي بنفس الطعم اللي تعودت عليه. نطبخ كل يوم من الصبح بمكونات طازجة، ونوصلها لك حارة."},{"key":"clinic","slug":"9rj7zt","dir":"bright-smile","type":"service","name":"برايت سمايل","en":"Bright Smile","kind":"عيادة أسنان","tag":"ابتسامة صحية، بدون خوف","sub":"عيادة أسنان في جميرا. أطباء معتمدين، أجهزة حديثة، ونقبل أغلب التأمينات.","hero":"clinic.webp","hero2":"family.webp","about_img":"scan.webp","bg":"#f4f8f7","fg":"#10201d","acc":"#1f7a6d","card":"#ffffff","font":"Readex Pro","fit":"cover","imgbg":"#e3efec","cats":["تجميل","علاج","أطفال"],"items":[["film-poster.webp","تنظيف وتلميع",299,"علاج","٤٥ دقيقة"],["scan.webp","فحص شامل وأشعة ثلاثية",199,"علاج","مع خطة علاج"],["clinic.webp","زراعة سن","من 4,500","علاج","ضمان ١٠ سنين"],["smile.webp","تبييض بالليزر",1200,"تجميل","جلسة وحدة"],["aligner.webp","تقويم شفاف","من 9,900","تجميل","تقسيط شهري"],["family.webp","كشف أطفال",250,"أطفال","عيادة مخصصة للأطفال"]],"team":[["doc1.webp","د. سلمى الحمادي","تقويم الأسنان"],["doc2.webp","د. عمر النقبي","زراعة وجراحة"],["doc3.webp","د. بريا مينون","أسنان الأطفال"],["doc4.webp","د. مارك ويلسون","تجميل الأسنان"]],"reviews":[["مها، دبي","كنت أخاف من طبيب الأسنان، وهنا ما حسيت بشي."],["علي، دبي","التقويم الشفاف غير شكل ابتسامتي في ٨ شهور."],["جواهر، الشارقة","عيالي يحبون يزورون العيادة."]],"on":"#ffffff","usp":["احجز أونلاين في دقيقة","ادفع بالبطاقة أو في الفرع","تذكير بالموعد على الواتساب","فريق معتمد","مواعيد مسائية"],"stats":[[6500,"عميل يثق فينا"],[12,"سنة خبرة"],[4,"فروع ومختصين"]],"faq":[["كيف أحجز؟","اختار الخدمة، اختار اليوم والوقت، وأكد الحجز. يوصلك تأكيد على الواتساب."],["أقدر ألغي أو أغير الموعد؟","إيه، مجاناً قبل الموعد بـ ٢٤ ساعة."],["أدفع الحين ولا بعدين؟","لك الخيار: أونلاين بالبطاقة أو في الفرع."],["تقبلون التأمين؟","نقبل أغلب شركات التأمين، اسألنا عن شركتك."]],"cta":"تبا تسأل قبل لا تحجز؟","about":"برايت سمايل مكان مريح وفريق محترف. نهتم بكل تفصيل من أول ما تحجز إلى ما تطلع راضي."},{"key":"gym","slug":"bbtwwq","dir":"iron-desert","type":"service","name":"آيرن دزرت","en":"Iron Desert","kind":"نادي رياضي","tag":"تمرن صح، وشوف الفرق في ١٢ أسبوع","sub":"نادي مفتوح ٢٤ ساعة في دبي والشارقة، مع مدربين معتمدين وقسم خاص للسيدات.","hero":"floor.webp","hero2":"hero-poster.webp","about_img":"aerial.webp","bg":"#120d08","fg":"#f5ede2","acc":"#ff7a1a","card":"#1d1510","font":"Cairo","fit":"cover","imgbg":"#2a1d10","cats":["اشتراكات","تدريب خاص"],"items":[["floor.webp","اشتراك شهري",399,"اشتراكات","كل الفروع ٢٤ ساعة"],["hero-poster.webp","اشتراك ٣ شهور",1050,"اشتراكات","مع جلسة تقييم"],["aerial.webp","اشتراك سنوي",3600,"اشتراكات","شهرين هدية"],["c-tarek.webp","مدرب خاص ١٠ جلسات",1800,"تدريب خاص","برنامج وأكل"],["c-maryam.webp","تدريب سيدات ٨ جلسات",1400,"تدريب خاص","مدربة خاصة"],["c-lina.webp","كلاسات جماعية",299,"تدريب خاص","شهري، بلا حدود"]],"team":[["c-khalid.webp","خالد","قوة وبناء عضل"],["c-lina.webp","لينا","لياقة وكارديو"],["c-maryam.webp","مريم","تدريب السيدات"],["c-tarek.webp","طارق","رفع أثقال"]],"reviews":[["حمد، الشارقة","نزلت ٩ كيلو في ٣ شهور مع المدرب."],["ريم، دبي","قسم السيدات نظيف وخاص."],["سعيد، دبي","مفتوح ٢٤ ساعة، يناسب دوامي."]],"on":"#111111","usp":["احجز أونلاين في دقيقة","ادفع بالبطاقة أو في الفرع","تذكير بالموعد على الواتساب","فريق معتمد","مواعيد مسائية"],"stats":[[6500,"عميل يثق فينا"],[12,"سنة خبرة"],[4,"فروع ومختصين"]],"faq":[["كيف أحجز؟","اختار الخدمة، اختار اليوم والوقت، وأكد الحجز. يوصلك تأكيد على الواتساب."],["أقدر ألغي أو أغير الموعد؟","إيه، مجاناً قبل الموعد بـ ٢٤ ساعة."],["أدفع الحين ولا بعدين؟","لك الخيار: أونلاين بالبطاقة أو في الفرع."],["تقبلون التأمين؟","نقبل أغلب شركات التأمين، اسألنا عن شركتك."]],"cta":"تبا تسأل قبل لا تحجز؟","about":"آيرن دزرت مكان مريح وفريق محترف. نهتم بكل تفصيل من أول ما تحجز إلى ما تطلع راضي."},{"key":"salon","slug":"n4zdfh","dir":"lumiere","type":"service","name":"لوميير","en":"Lumière","kind":"صالون تجميل","tag":"صالون سيدات في جميرا، دبي","sub":"شعر، أظافر، مكياج، حنا، وباقات عرايس. احجزي موعدك في دقيقة.","hero":"grid.webp","hero2":"T:lumiere-3.webp","about_img":"T:lumiere-8.webp","bg":"#fbf4f2","fg":"#2a1a1f","acc":"#a0466a","card":"#ffffff","font":"Readex Pro","fit":"cover","imgbg":"#f3e4e2","cats":["شعر","أظافر","مكياج وحنا","عرايس"],"items":[["T:lumiere-0.webp","قص وتصفيف",180,"شعر","مع غسيل"],["T:lumiere-5.webp","استشوار وتمويج",160,"شعر","يثبت ٣ أيام"],["T:lumiere-1.webp","مانيكير جل",120,"أظافر","٤٥ دقيقة"],["T:lumiere-6.webp","باديكير سبا",140,"أظافر","مع ماسك"],["T:lumiere-3.webp","مكياج سهرة",350,"مكياج وحنا","مع رموش"],["T:lumiere-2.webp","نقش حنا",150,"مكياج وحنا","اليدين"],["T:lumiere-9.webp","رموش وحواجب",220,"مكياج وحنا","ليفت وصبغة"],["T:lumiere-7.webp","فيشيال",290,"مكياج وحنا","٦٠ دقيقة"],["T:lumiere-8.webp","باقة العروس",2500,"عرايس","شعر ومكياج وحنا"]],"reviews":[["العنود، دبي","مكياج العرس طلع مثل ما تخيلته بالضبط."],["شيماء، دبي","الحجز من الجوال سهل وما انتظرت."],["خلود، الشارقة","الحنا ناعم ويثبت أسبوعين."]],"on":"#ffffff","usp":["احجز أونلاين في دقيقة","ادفع بالبطاقة أو في الفرع","تذكير بالموعد على الواتساب","فريق معتمد","مواعيد مسائية"],"stats":[[6500,"عميل يثق فينا"],[12,"سنة خبرة"],[4,"فروع ومختصين"]],"faq":[["كيف أحجز؟","اختار الخدمة، اختار اليوم والوقت، وأكد الحجز. يوصلك تأكيد على الواتساب."],["أقدر ألغي أو أغير الموعد؟","إيه، مجاناً قبل الموعد بـ ٢٤ ساعة."],["أدفع الحين ولا بعدين؟","لك الخيار: أونلاين بالبطاقة أو في الفرع."],["تقبلون التأمين؟","نقبل أغلب شركات التأمين، اسألنا عن شركتك."]],"cta":"تبا تسأل قبل لا تحجز؟","about":"لوميير مكان مريح وفريق محترف. نهتم بكل تفصيل من أول ما تحجز إلى ما تطلع راضي."},{"key":"realestate","slug":"kae99h","dir":"palm-key","type":"property","name":"مفتاح النخلة","en":"Palm Key","kind":"عقارات","tag":"بيوت في دبي وأبوظبي، بيع وإيجار","sub":"مكتب عقاري مرخص من ريرا. نرتب لك المعاينة في نفس اليوم.","hero":"tower.webp","hero2":"villa.webp","about_img":"penthouse.webp","bg":"#f3f5f4","fg":"#0f1d24","acc":"#0f6e86","card":"#ffffff","font":"Noto Kufi Arabic","fit":"cover","imgbg":"#e2e9ea","cats":["فلل","شقق","تاون هاوس"],"items":[["villa.webp","فيلا ٥ غرف، نخلة جميرا","14,500,000","فلل","٦٢٠٠ قدم · مسبح خاص"],["beachvilla.webp","فيلا على البحر، جزيرة السعديات","18,900,000","فلل","٧١٠٠ قدم · شاطئ خاص"],["penthouse.webp","بنتهاوس، دبي مارينا","9,200,000","شقق","٤ غرف · إطلالة بحر"],["midrise.webp","شقة غرفتين، دبي هيلز","1,850,000","شقق","١٣٠٠ قدم · بلكونة"],["tower-m.webp","شقة غرفة، داون تاون","1,250,000","شقق","٨٠٠ قدم · إطلالة برج"],["townhouse.webp","تاون هاوس ٣ غرف، المرابع","3,400,000","تاون هاوس","٢٤٠٠ قدم · حديقة"]],"gallery":["kitchen.webp","bedroom.webp","bath.webp"],"reviews":[["ماجد، أبوظبي","لقوا لي فيلا خلال أسبوعين، وخلصوا الأوراق كلها."],["أنور، دبي","صادقين في الأسعار وما ضغطوا علي."],["هيا، دبي","المعاينة نفس اليوم، والوكيل يعرف المنطقة زين."]],"on":"#ffffff","usp":["مرخص من ريرا","معاينة نفس اليوم","تمويل عقاري","بيع وإيجار","دبي وأبوظبي"],"stats":[[850,"بيت تم بيعه"],[15,"سنة في السوق"],[24,"ساعة للرد"]],"faq":[["المعاينة بفلوس؟","لا، المعاينة مجانية ونرتبها في نفس اليوم."],["تساعدون في التمويل؟","إيه، نشتغل مع أغلب البنوك ونجهز لك الأوراق."],["عندكم إيجار؟","إيه، بيع وإيجار سنوي في دبي وأبوظبي."],["كم عمولتكم؟","٢٪ على البيع حسب نظام ريرا، و٥٪ على الإيجار."]],"cta":"تدور بيت؟ خلنا ندور معك.","about":"مفتاح النخلة مكتب عقاري مرخص يعرف دبي وأبوظبي شارع شارع. نساعدك تلقى البيت الصح بالسعر الصح."}],AB='https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@056a1992587a86941b714689d4e6cddd95fa6fb1/demos/',TB='https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@056a1992587a86941b714689d4e6cddd95fa6fb1/demos/tiers/assets/',WA='971588563303';
+var k=(location.search.match(/[?&]k=([a-z]+)/)||[])[1]||'perfumes';
+var d=ALL.filter(function(x){return x.key===k})[0]||ALL[0];
+var $=function(i){return document.getElementById(i)};
+function img(f){return f.indexOf('T:')===0?TB+f.slice(2):AB+d.dir+'/assets/'+f}
+function num(n){return typeof n==='number'?n.toLocaleString('en-US'):n}
+function wa(m){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(m)}
+var R=document.documentElement.style;
+[['--bg',d.bg],['--fg',d.fg],['--acc',d.acc],['--on',d.on],['--card',d.card],['--fit',d.fit],['--ib',d.imgbg],['--font','"'+d.font+'"']].forEach(function(p){R.setProperty(p[0],p[1])});
+$('gf').href='https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family='+d.font.replace(/ /g,'+')+':wght@400;700&display=swap';
+document.title=d.name+' | '+d.tag;
+var base='/d/example-'+d.key+'-'+d.slug;
+$('tier').innerHTML='هذي نسخة <b>باقة 500</b> (متقدمة) · شوف <a href="/d/t300/index.html?k='+d.key+'">باقة 300</a> · <a href="'+base+'">باقة 800</a> · <a href="/d/demos">كل المواقع</a>';
+var T=d.type,isProp=T==='property',isSvc=T==='service';
+var L={shop:['متجرنا','تسوق منتجاتنا','تسوق الحين','أضف'],food:['المنيو','اطلب أونلاين','شوف المنيو','أضف'],service:['خدماتنا','احجز موعدك','احجز الحين','احجز'],property:['عقارات مختارة','بيوت متاحة الحين','شوف العقارات','معاينة']}[T];
+$('logo').innerHTML=d.name+'<small>'+d.en+'</small>';$('n1').textContent=L[0];
+$('eyb').lastChild.textContent=d.kind+' · الإمارات';
+$('h1').innerHTML=d.tag.split(' ').map(function(w,i){return '<span class="w" style="transition-delay:'+(i*70)+'ms">'+w+'</span>'}).join(' ');
+$('sub').textContent=d.sub;$('c1').textContent=L[2];
+$('hbg').src=img(d.hero);
+$('mq').innerHTML=(function(){var u=d.usp.map(function(x){return '<span>'+x+'</span>'}).join('');return u+u+u+u})();
+$('k1').textContent=L[0];$('h2').textContent=L[1];
+// tabs
+var cats=['الكل'].concat(d.cats),cur='الكل';
+$('tabs').insertAdjacentHTML('beforeend',cats.map(function(c,i){return '<button type="button" role="tab" aria-selected="'+(i===0)+'" data-c="'+c+'">'+c+'</button>'}).join(''));
+function ind(){var b=$('tabs').querySelector('[aria-selected=true]'),t=$('tabs');if(!b)return;var r=b.getBoundingClientRect(),p=t.getBoundingClientRect();$('ind').style.width=r.width+'px';$('ind').style.transform='translateX('+(r.left-p.left+t.scrollLeft-5)+'px)';$('ind').style.left='5px'}
+$('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=b.dataset.c;$('tabs').querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected',x===b)});ind();
+  var cs=$('grid').children;for(var i=0;i<cs.length;i++)cs[i].classList.add('out');setTimeout(grid,260)});
+addEventListener('resize',ind);
+var plus='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+function grid(){
+  $('grid').innerHTML=d.items.map(function(it,i){if(cur!=='الكل'&&it[3]!==cur)return '';
+    return '<article class="card out" style="transition-delay:'+(i%8)*50+'ms"><div class="ph" data-q="'+i+'"><img loading="lazy" src="'+img(it[0])+'" alt="'+it[1]+'"><span class="q">عرض سريع</span></div><div class="cb"><h3>'+it[1]+'</h3><small>'+it[4]+'</small><div class="pr"><span>'+num(it[2])+' <small>درهم</small></span><button class="add" type="button" data-a="'+i+'" aria-label="'+L[3]+' '+it[1]+'">'+plus+L[3]+'</button></div></div></article>'}).join('');
+  requestAnimationFrame(function(){requestAnimationFrame(function(){var cs=$('grid').children;for(var i=0;i<cs.length;i++)cs[i].classList.remove('out')})});
+}
+grid();
+// about
+$('aimg').src=img(d.about_img);
+$('ah').textContent={shop:'نختار كل قطعة بعناية',food:'نطبخ كل يوم من الصفر',service:'فريق تثق فيه',property:'نعرف السوق زين'}[T];
+$('ap').textContent=d.about;
+$('stats').innerHTML=d.stats.map(function(s){return '<div><b data-n="'+s[0]+'">0</b><span>'+s[1]+'</span></div>'}).join('');
+// team
+if(d.team||d.gallery){$('team').hidden=false;
+  if(d.team){$('tk').textContent=isSvc&&d.key==='gym'?'المدربين':'الفريق';$('th').textContent=d.key==='gym'?'مدربين معتمدين معك خطوة بخطوة':'أطباء معتمدين بخبرة سنين';
+    $('tg').innerHTML=d.team.map(function(t){return '<div class="tm rv"><img loading="lazy" src="'+img(t[0])+'" alt="'+t[1]+'"><div><b>'+t[1]+'</b><span>'+t[2]+'</span></div></div>'}).join('')}
+  else{$('tk').textContent='من الداخل';$('th').textContent='تشطيبات تستاهل';
+    $('tg').innerHTML=d.gallery.map(function(g){return '<div class="tm rv"><img loading="lazy" src="'+img(g)+'" alt=""></div>'}).join('');$('tg').style.gridTemplateColumns='repeat(auto-fit,minmax(220px,1fr))'}}
+// reviews
+$('track').innerHTML=d.reviews.map(function(r){return '<div class="slide"><div class="qt"><div class="st">★★★★★</div><p>“'+r[1]+'”</p><b>'+r[0]+'</b></div></div>'}).join('');
+var ri=0,rn=d.reviews.length,per=function(){return innerWidth>=900?2:1};
+function rshow(i){var m=rn-per()+1;ri=(i+m)%m;$('track').style.transform='translateX('+(ri*100/per())+'%)';$('dots').querySelectorAll('button').forEach(function(b,j){b.setAttribute('aria-current',j===ri)})}
+function rdots(){var m=rn-per()+1;$('dots').innerHTML=Array.apply(null,Array(m)).map(function(_,j){return '<button type="button" aria-label="رأي '+(j+1)+'"></button>'}).join('');rshow(ri)}
+rdots();addEventListener('resize',rdots);
+$('dots').addEventListener('click',function(e){var b=e.target.closest('button');if(b)rshow([].indexOf.call($('dots').children,b))});
+setInterval(function(){rshow(ri+1)},5000);
+// faq
+$('faq').innerHTML=d.faq.map(function(f){return '<details><summary>'+f[0]+'<i>+</i></summary><p class="a">'+f[1]+'</p></details>'}).join('');
+$('cth').textContent=d.cta;$('ctp').textContent='نرد عليك خلال دقايق، كل يوم من ١٠ الصبح.';
+var gm='السلام عليكم، عندي استفسار عن '+d.name;$('c2').href=$('c3').href=$('fwa').href=wa(gm);
+$('foot').textContent='© '+new Date().getFullYear()+' '+d.name+' · سياسة الخصوصية · الشروط والأحكام · الاسترجاع';
+// reveal + counters
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+  if(e.target.querySelector&&e.target.querySelector('[data-n]'))count(e.target)})},{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv,.im').forEach(function(e){io.observe(e)});
+function count(root){root.querySelectorAll('[data-n]').forEach(function(b){var t=+b.dataset.n,s=performance.now();(function f(n){var p=Math.min(1,(n-s)/1400);b.textContent=Math.round(t*(1-Math.pow(1-p,3))).toLocaleString('en-US')+(b.dataset.n>=1000?'+':'');if(p<1)requestAnimationFrame(f)})(s)})}
+addEventListener('scroll',function(){var y=scrollY;$('hd').classList.toggle('s',y>40);$('fwa').classList.toggle('on',y>400)},{passive:true});
+$('hbg').addEventListener('load',function(){$('hero').classList.add('in')});setTimeout(function(){$('hero').classList.add('in')},700);
+setTimeout(ind,300);if(document.fonts)document.fonts.ready.then(ind);
+// cart
+var cart={};
+function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){$('toast').classList.remove('on')},2200)}
+function count2(){var n=0;for(var i in cart)n+=cart[i];return n}
+function sum(){var s=0;for(var i in cart){var p=d.items[i][2];if(typeof p==='number')s+=p*cart[i];else s+=parseInt(String(p).replace(/[^0-9]/g,''))*cart[i]}return s}
+function badge(){var n=count2(),b=$('badge');b.textContent=n;b.classList.toggle('on',n>0);b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
+function open(){$('ov').classList.add('on');$('dr').classList.add('on');$('dr').setAttribute('aria-hidden','false');renderCart()}
+function close(){$('ov').classList.remove('on');$('dr').classList.remove('on');$('dr').setAttribute('aria-hidden','true');$('md').classList.remove('on');$('md').setAttribute('aria-hidden','true')}
+$('cartBtn').onclick=open;$('drX').onclick=close;$('ov').onclick=close;addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+$('drT').textContent=isSvc?'حجوزاتك':isProp?'المعاينات':'سلتك';
+function renderCart(){
+  var ids=Object.keys(cart);
+  if(!ids.length){$('drB').innerHTML='<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>'+(isSvc?'ما حجزت شي للحين':'سلتك فاضية')+'<br><a class="cta" style="margin-top:16px" href="#items" id="eGo">'+L[2]+'</a></div>';$('drF').innerHTML='';var g=$('eGo');if(g)g.onclick=close;return}
+  $('drB').innerHTML=ids.map(function(i){var it=d.items[i];return '<div class="li"><img src="'+img(it[0])+'" alt=""><div class="t"><b>'+it[1]+'</b><span>'+num(it[2])+' درهم</span>'+(isProp?'':'<div class="qty"><button type="button" data-m="'+i+'" aria-label="نقص">−</button><span>'+cart[i]+'</span><button type="button" data-p="'+i+'" aria-label="زيد">+</button></div>')+'</div></div>'}).join('');
+  var s=sum(),del=d.type==='shop'||d.type==='food'?(s>=200?0:15):0;
+  $('drF').innerHTML=isProp?'<button class="cta full" id="go" type="button">احجز المعاينة</button>':'<div class="tot"><span>المجموع</span><span>'+num(s)+' درهم</span></div>'+(isSvc?'':'<div class="tot"><span>التوصيل</span><span>'+(del?del+' درهم':'مجاني')+'</span></div>')+'<div class="tot g"><span>الإجمالي</span><span>'+num(s+del)+' درهم</span></div><button class="cta full" id="go" type="button" style="margin-top:12px">'+(isSvc?'أكمل الحجز':'إتمام الطلب')+'</button>';
+  $('go').onclick=checkout;
+}
+$('drB').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=b.dataset.p||b.dataset.m;if(i==null)return;cart[i]+=b.dataset.p?1:-1;if(cart[i]<=0)delete cart[i];badge();renderCart()});
+function add(i,btn){if(isProp){cart={};cart[i]=1}else cart[i]=(cart[i]||0)+1;badge();toast((isProp?'انضاف للمعاينة: ':'انضاف: ')+d.items[i][1]);
+  if(btn){var h=btn.innerHTML;btn.classList.add('ok');btn.innerHTML='✓';setTimeout(function(){btn.classList.remove('ok');btn.innerHTML=h},1100)}
+  if(isProp)open()}
+$('grid').addEventListener('click',function(e){var a=e.target.closest('[data-a]');if(a)return add(+a.dataset.a,a);var q=e.target.closest('[data-q]');if(q)quick(+q.dataset.q)});
+function modal(h){$('mb').innerHTML=h;$('md').classList.add('on');$('md').setAttribute('aria-hidden','false');$('ov').classList.add('on');$('mb').scrollTop=0;var x=$('mX');if(x)x.onclick=close}
+function quick(i){var it=d.items[i];modal('<div class="qv"><img src="'+img(it[0])+'" alt="'+it[1]+'"><div class="t"><p class="kick" style="margin:0">'+it[3]+'</p><h3 class="d">'+it[1]+'</h3><p style="opacity:.7;margin:0">'+it[4]+'</p><b style="font-size:22px">'+num(it[2])+' درهم</b><button class="cta full" type="button" id="qa" style="margin-top:auto">'+L[3]+'</button><button class="cta ghost full" type="button" id="mX" style="background:var(--card);color:var(--fg)">إغلاق</button></div></div>');
+  $('qa').onclick=function(){add(i);close()}}
+// checkout
+function days(){var o=[],n=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];for(var i=1;i<=7;i++){var t=new Date(Date.now()+i*864e5);o.push(n[t.getDay()]+'<br>'+t.getDate()+'/'+(t.getMonth()+1))}return o}
+function checkout(){
+  $('dr').classList.remove('on');
+  var s=sum(),del=d.type==='shop'||d.type==='food'?(s>=200?0:15):0,tot=s+del;
+  var when=isSvc||isProp?'<h4>اختار اليوم</h4><div class="slots" id="sd">'+days().map(function(x,i){return '<button type="button" aria-pressed="'+(i===0)+'">'+x+'</button>'}).join('')+'</div><h4>اختار الوقت</h4><div class="slots" id="st">'+['10:00 ص','12:00 م','2:00 م','4:30 م','6:00 م','8:00 م'].map(function(x,i){return '<button type="button" aria-pressed="'+(i===1)+'">'+x+'</button>'}).join('')+'</div>':
+   '<label class="f">الإمارة<select><option>دبي</option><option>أبوظبي</option><option>الشارقة</option><option>عجمان</option><option>رأس الخيمة</option><option>الفجيرة</option><option>أم القيوين</option></select></label><label class="f">العنوان<input id="adr" placeholder="المنطقة، الشارع، رقم الفيلا"><span class="err" id="eA"></span></label>';
+  var pay=isProp?'':'<h4>طريقة الدفع</h4><div class="pm" id="pm">'+
+   '<label><input type="radio" name="p" value="card" checked><span>بطاقة بنكية<br><em>فيزا، ماستركارد</em></span><b class="lg">VISA</b></label>'+
+   '<label><input type="radio" name="p" value="apple"><span>Apple Pay<br><em>دفع ببصمة الوجه</em></span><b class="lg">Apple Pay</b></label>'+
+   '<label><input type="radio" name="p" value="tabby"><span>قسّطها على ٤ دفعات<br><em>'+num(Math.ceil(tot/4))+' درهم كل شهر، بدون فوائد</em></span><b class="lg tb">tabby</b></label>'+
+   '<label><input type="radio" name="p" value="cod"><span>'+(isSvc?'ادفع في الفرع':'الدفع عند الاستلام')+'</span></label></div>'+
+   '<div class="card-f" id="cf"><label class="f">رقم البطاقة<input value="4242 4242 4242 4242" readonly dir="ltr"></label><div class="two"><label class="f">الانتهاء<input value="12/30" readonly dir="ltr"></label><label class="f">CVV<input value="123" readonly dir="ltr"></label></div></div>';
+  modal('<div class="dh"><b>'+(isProp?'حجز معاينة':isSvc?'تأكيد الحجز':'إتمام الطلب')+'</b><button class="ib" id="mX" type="button" aria-label="إغلاق">✕</button></div>'+
+   '<p class="demo" style="margin-top:16px">وضع تجريبي: هذي صفحة دفع للعرض فقط، ما يتم خصم أي مبلغ. في موقعك الحقيقي تنربط ببوابة دفع باسم محلك.</p>'+
+   '<form class="fs" id="cfm" novalidate><label class="f">الاسم<input id="nm" autocomplete="name" placeholder="اسمك"><span class="err" id="eN"></span></label><label class="f">رقم الجوال<input id="ph" inputmode="tel" dir="ltr" placeholder="05X XXX XXXX"><span class="err" id="eP"></span></label>'+when+pay+
+   (isProp?'':'<div><div class="tot"><span>المجموع</span><span>'+num(s)+' درهم</span></div>'+(del?'<div class="tot"><span>التوصيل</span><span>'+del+' درهم</span></div>':'')+'<div class="tot g"><span>الإجمالي (شامل الضريبة)</span><span>'+num(tot)+' درهم</span></div></div>')+
+   '<button class="cta full" type="submit" id="payB">'+(isProp?'أكد المعاينة':'ادفع '+num(tot)+' درهم')+'</button></form>');
+  document.querySelectorAll('.slots').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)})})});
+  var pm=$('pm');if(pm)pm.addEventListener('change',function(e){var v=e.target.value;$('cf').classList.toggle('h',v!=='card');
+    $('payB').textContent=v==='cod'?'أكد الطلب':v==='tabby'?'كمل مع tabby':v==='apple'?'ادفع بـ Apple Pay':'ادفع '+num(tot)+' درهم';
+    $('payB').style.background=v==='apple'?'#000':'';$('payB').style.color=v==='apple'?'#fff':''});
+  $('cfm').addEventListener('input',function(e){if(e.target.classList.contains('bad')){e.target.classList.remove('bad');var n=e.target.nextElementSibling;if(n)n.textContent=''}});
+  $('cfm').onsubmit=function(e){e.preventDefault();var ok=true;
+    function chk(id,eid,test,msg){var el=$(id);if(!el)return;var bad=!test(el.value.trim());el.classList.toggle('bad',bad);$(eid).textContent=bad?msg:'';if(bad&&ok){el.focus();ok=false}}
+    chk('nm','eN',function(v){return v.length>1},'اكتب اسمك');
+    chk('ph','eP',function(v){return /^(\+?971|0)?5\d{8}$/.test(v.replace(/\s/g,''))},'اكتب رقم جوال إماراتي صحيح، مثل 0501234567');
+    chk('adr','eA',function(v){return v.length>3},'اكتب عنوان التوصيل');
+    if(!ok)return;var name=$('nm').value.trim();
+    $('mb').innerHTML='<div class="paying"><div class="spin"></div><b>'+(isProp?'نأكد الموعد…':'جاري الدفع بشكل آمن…')+'</b></div>';
+    setTimeout(function(){var no='#'+(Math.floor(Math.random()*9000)+1000),items=Object.keys(cart).map(function(i){return d.items[i][1]+(cart[i]>1?' ×'+cart[i]:'')}).join('، ');
+      $('mb').innerHTML='<div class="paying"><svg class="okc" viewBox="0 0 84 84" fill="none" stroke-width="4" stroke-linecap="round"><circle cx="42" cy="42" r="38"/><path d="M26 43l11 11 21-23"/></svg><h3 class="d" style="font-size:26px;margin:0">'+(isProp?'تم حجز المعاينة':isSvc?'تم تأكيد حجزك':'تم استلام طلبك')+'</h3><p style="opacity:.75;margin:0">شكراً '+name+'. رقم '+(isSvc||isProp?'الحجز':'الطلب')+' '+no+'.<br>وصلتك رسالة تأكيد على الجوال.</p><a class="cta" target="_blank" rel="noopener" href="'+wa('طلب '+no+' من '+d.name+': '+items)+'">تابع على واتساب</a><button class="cta ghost" type="button" id="mX" style="background:var(--card);color:var(--fg)">رجوع للموقع</button></div>';
+      $('mX').onclick=function(){cart={};badge();close()}},1700)};
+}
+})();
+</script>
+</body>
+</html>

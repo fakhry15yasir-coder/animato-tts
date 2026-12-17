@@ -44,7 +44,7 @@ h1{font-size:36px;line-height:1.25;font-weight:700;margin:0 0 12px;text-wrap:bal
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:16px}h1{font-size:48px}}
 @media(min-width:1000px){.grid{grid-template-columns:repeat(4,1fr);gap:24px}.hero{padding:80px 0 32px}}
-.card{display:block;border-radius:16px;background:var(--card);border:1px solid var(--line);overflow:hidden;transition:transform .5s var(--ease),border-color .3s var(--ease)}
+.card{display:flex;flex-direction:column;border-radius:16px;background:var(--card);border:1px solid var(--line);overflow:hidden;transition:transform .5s var(--ease),border-color .3s var(--ease)}
 .card:hover{transform:translateY(-4px);border-color:#4a453e}
 .card:active{transform:scale(.98)}
 .shot{position:relative;aspect-ratio:520/900;overflow:hidden;background:#222}
@@ -62,6 +62,25 @@ html[dir=rtl] .open svg{transform:scaleX(-1)}
 .cta p{color:var(--mute);margin:0 0 24px}
 .cta .wa{height:48px;padding:0 24px;font-size:16px}
 footer{text-align:center;color:var(--mute);font-size:12px;padding:24px 16px 40px}
+.tiers{display:flex;gap:4px;margin-top:8px}
+.tiers a{flex:1;text-align:center;font:600 12px/1 Manrope,sans-serif;padding:8px 0;border-radius:8px;border:1px solid var(--line);transition:background .3s var(--ease),color .3s var(--ease)}
+.tiers a:hover{background:var(--fg);color:var(--bg)}
+.tiers a.t8{background:var(--gold);color:#1a130a;border-color:var(--gold)}
+.pk{display:grid;gap:12px;margin:8px 0 8px}
+@media(min-width:800px){.pk{grid-template-columns:repeat(3,1fr);gap:16px}}
+.pc{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:20px;display:flex;flex-direction:column;gap:8px}
+.pc.hot{border-color:var(--gold)}
+.pc .pn{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pc h3{margin:0;font-size:18px}
+.pc .pr{font:700 28px/1 Manrope,sans-serif;color:var(--gold)}
+.pc .pr small{font-size:13px;color:var(--mute);font-weight:500}
+.pc p{margin:0;color:var(--mute);font-size:14px}
+.pc ul{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:6px;font-size:14px}
+.pc li{display:flex;gap:8px}.pc li::before{content:"✓";color:var(--gold);font-weight:700}
+.pc li.no{color:var(--mute)}.pc li.no::before{content:"–";color:var(--mute)}
+.pc .wa{margin-top:auto;justify-content:center}
+.sec-h{font-size:24px;line-height:1.3;margin:40px 0 4px}
+.sec-p{color:var(--mute);margin:0 0 16px;font-size:14px}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{transform:none;transition:opacity .3s}.card,.shot img{transition:none}}
@@ -82,11 +101,16 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:24px 16px 40px
     <h1 data-t="h1">شوف موقعك قبل لا نسويه.</h1>
     <p class="sub" data-t="sub">كل موقع هنا شغال فعلاً، بتصميمه وحركته. افتحه على جوالك، اختار اللي يعجبك، ونسوي لك مثله باسم محلك.</p>
     <ul class="stats">
-      <li><b>13</b><span data-t="s1">موقع جاهز تجربه</span></li>
+      <li><b>39</b><span data-t="s1">نسخة تجربها: ١٣ موقع × ٣ باقات</span></li>
       <li><b>100%</b><span data-t="s2">يشتغل على الجوال</span></li>
       <li><b>AR · EN</b><span data-t="s3">عربي وانقليزي</span></li>
     </ul>
   </section>
+  <h2 class="sec-h" data-t="pkH">الباقات: شو الفرق؟</h2>
+  <p class="sec-p" data-t="pkP">كل موقع في المكتبة له ٣ نسخ. افتح أي واحد وقارن بنفسك.</p>
+  <div class="pk" id="pk"></div>
+  <h2 class="sec-h" data-t="gH">المواقع</h2>
+  <p class="sec-p" data-t="gP">اضغط على الصورة تشوف نسخة ٨٠٠، أو اختار الباقة من تحت.</p>
   <nav class="filters" id="filters" aria-label="تصنيف"></nav>
   <div class="grid" id="grid"></div>
   <section class="cta reveal">
@@ -114,8 +138,17 @@ var D=[
 ['gym','bbtwwq','svc','آيرن ديزرت','Iron Desert','نادي رياضي','Gym'],
 ['salon','n4zdfh','svc','لوميير','Lumière','صالون تجميل','Beauty salon'],
 ['realestate','kae99h','svc','مفتاح النخلة','Palm Key','عقارات','Real estate']];
+
+var PK=[
+ {p:300,ar:'أساسية',en:'Basic',dar:'موقع بسيط ونظيف يعرض محلك وتستقبل الطلبات على الواتساب.',den:'A clean, simple site that shows your shop and takes orders on WhatsApp.',
+  f:[['صفحة وحدة فيها كل شي','One page with everything',1],['منتجاتك بالصور والأسعار','Your products with photos and prices',1],['الطلب على واتساب','Orders on WhatsApp',1],['يشتغل على الجوال','Works on phones',1],['حركة وأنيميشن','Motion and animation',0],['سلة ودفع أونلاين','Cart and online payment',0]]},
+ {p:500,ar:'متقدمة',en:'Advanced',hot:1,dar:'تصميم بألوان محلك مع حركة ناعمة، وسلة ودفع أونلاين.',den:'Your brand colours with smooth motion, plus a cart and online payment.',
+  f:[['كل اللي في باقة ٣٠٠','Everything in 300',1],['تصميم بهوية محلك','Design in your brand identity',1],['حركة خفيفة وأنيميشن عند التمرير','Light motion and scroll animation',1],['أقسام وفلترة وعرض سريع','Categories, filters and quick view',1],['سلة ودفع بالبطاقة و Apple Pay و tabby','Cart, card, Apple Pay and tabby payment',1],['حجز مواعيد، آراء العملاء، أسئلة شائعة','Bookings, reviews and FAQ',1]]},
+ {p:800,ar:'احترافية',en:'Pro',dar:'موقع سينمائي يبهر من أول ثانية، مصمم خصيصاً لمحلك.',den:'A cinematic site that wows from the first second, made only for you.',
+  f:[['كل اللي في باقة ٥٠٠','Everything in 500',1],['تصميم خاص ما يتكرر','One of a kind design',1],['فيديوهات وأنيميشن احترافي','Pro video and animation',1],['حركة مرتبطة بالتمرير وتجربة تفاعلية','Scroll driven, interactive experience',1],['عربي وانقليزي','Arabic and English',1],['صور ومحتوى مولد بالذكاء الاصطناعي','AI made photos and media',1]]}];
+function tierUrl(d,p){return p===800?'/d/example-'+d[0]+'-'+d[1]:'/d/t'+p+'/index.html?k='+d[0]}
 var CATS=[['all','الكل','All'],['shop','متاجر','Shops'],['food','مطاعم وكافيهات','Food & drink'],['svc','خدمات','Services']];
-var T={en:{skip:'Skip to sites',ask:'Get your site',eyebrow:'Website library',h1:'See your website before we build it.',sub:'Every site here is live, with its own design and motion. Open it on your phone, pick the one you like, and we build one like it for your business.',s1:'live sites to try',s2:'works on phones',s3:'Arabic and English',ctaH:'Like one? We will build yours.',ctaP:'Send us the name of the site you liked on WhatsApp, and we reply today.',ctaB:'Chat on WhatsApp',foot:'© Fakhry Studio · UAE',open:'Open site'},ar:{}};
+var T={en:{skip:'Skip to sites',ask:'Get your site',eyebrow:'Website library',h1:'See your website before we build it.',sub:'Every site here is live, with its own design and motion. Open it on your phone, pick the one you like, and we build one like it for your business.',s1:'versions to try: 13 sites × 3 packages',s2:'works on phones',s3:'Arabic and English',ctaH:'Like one? We will build yours.',ctaP:'Send us the name of the site you liked on WhatsApp, and we reply today.',ctaB:'Chat on WhatsApp',foot:'© Fakhry Studio · UAE',open:'Open site',pkH:'Packages: what is the difference?',pkP:'Every site in the library comes in 3 versions. Open any one and compare.',gH:'Sites',gP:'Tap the picture for the 800 version, or pick a package below.'},ar:{}};
 document.querySelectorAll('[data-t]').forEach(function(e){T.ar[e.dataset.t]=e.textContent});T.ar.open='افتح الموقع';
 var lang=(localStorage.getItem('fs-lang')==='en'||/[?&]lang=en/.test(location.search))?'en':'ar',cat='all';
 var grid=document.getElementById('grid'),fil=document.getElementById('filters'),io;
@@ -128,11 +161,13 @@ function render(){
   document.querySelectorAll('[data-t]').forEach(function(e){var v=T[lang][e.dataset.t];if(v)e.textContent=v});
   var m=en?'Hi Fakhry Studio, I want a website like the ones in your library.':'هلا Fakhry Studio، أبي موقع مثل المواقع اللي عندكم.';
   document.getElementById('wa1').href=wa(m);document.getElementById('wa2').href=wa(m);
+  document.getElementById('pk').innerHTML=PK.map(function(k){var ex=D[0];
+    return '<div class="pc'+(k.hot?' hot':'')+'"><div class="pn"><h3>'+(en?'Package ':'باقة ')+(en?k.en:k.ar)+'</h3><span class="pr">'+k.p+' <small>'+(en?'AED':'درهم')+'</small></span></div><p>'+(en?k.den:k.dar)+'</p><ul>'+k.f.map(function(f){return '<li'+(f[2]?'':' class="no"')+'>'+(en?f[1]:f[0])+'</li>'}).join('')+'</ul><a class="wa" target="_blank" rel="noopener" href="'+wa(en?'Hi Fakhry Studio, I want the '+k.p+' AED package.':'هلا Fakhry Studio، أبي باقة '+k.p+' درهم.')+'">'+(en?'Order this package':'اطلب هذي الباقة')+'</a></div>'}).join('');
   fil.innerHTML=CATS.map(function(c){var n=c[0]==='all'?D.length:D.filter(function(d){return d[2]===c[0]}).length;
     return '<button class="chip" type="button" data-c="'+c[0]+'" aria-pressed="'+(cat===c[0])+'">'+(en?c[2]:c[1])+'<span>'+n+'</span></button>'}).join('');
   grid.innerHTML=D.filter(function(d){return cat==='all'||d[2]===cat}).map(function(d){
     var name=en?d[4]:d[3],kind=en?d[6]:d[5],c=CATS.filter(function(x){return x[0]===d[2]})[0];
-    return '<a class="card reveal" href="/d/example-'+d[0]+'-'+d[1]+'"><div class="shot"><img loading="lazy" width="520" height="1125" src="'+A+d[0]+'.webp" alt="'+name+' · '+kind+'"><span class="tag">'+(en?c[2]:c[1])+'</span></div><div class="meta"><h2>'+name+'</h2><p>'+kind+'</p><div class="open">'+T[lang].open+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div></a>'}).join('');
+    return '<div class="card reveal"><a href="/d/example-'+d[0]+'-'+d[1]+'"><div class="shot"><img loading="lazy" width="520" height="1125" src="'+A+d[0]+'.webp" alt="'+name+' · '+kind+'"><span class="tag">'+(en?c[2]:c[1])+'</span></div><div class="meta"><h2>'+name+'</h2><p>'+kind+'</p></div></a><div class="tiers" style="padding:0 12px 12px;margin:0">'+[300,500,800].map(function(p){return '<a class="t'+(p/100)+'" href="'+tierUrl(d,p)+'" aria-label="'+name+' '+p+'">'+p+'</a>'}).join('')+'</div></div>'}).join('');
   observe();
 }
 function observe(){
