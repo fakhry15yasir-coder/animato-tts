@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&display=block" rel="stylesheet">
+<style>
+html,body{margin:0;width:360px;height:640px;overflow:hidden;background:#050403}
+#bg{position:fixed;inset:0;background:radial-gradient(120% 70% at 50% 42%,#2a2010 0%,#120d06 38%,#050403 75%)}
+canvas{position:fixed;inset:0;width:360px!important;height:640px!important}
+#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(90% 60% at 50% 50%,transparent 55%,rgba(0,0,0,.65) 100%)}
+#grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.cap{position:fixed;left:60px;right:60px;top:56px;text-align:center;font-family:'Noto Kufi Arabic';font-weight:800;color:#fff;
+ font-size:24px;line-height:1.45;paint-order:stroke fill;-webkit-text-stroke:5px #000;text-shadow:0 2px 10px rgba(0,0,0,.45);display:none}
+.cap small{display:block;font-size:13px;font-weight:700;-webkit-text-stroke:3px #000;margin-top:6px;direction:ltr;letter-spacing:.2px}
+.cap.gold{color:#f1d28a}
+#end{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;opacity:0;
+ background:radial-gradient(90% 55% at 50% 46%,rgba(30,22,10,.86),rgba(5,4,3,.96));font-family:'Noto Kufi Arabic';color:#fff;text-align:center;padding-bottom:70px}
+#end .q{font-size:27px;font-weight:800;line-height:1.5}
+#end .pr{font-size:17px;font-weight:700;color:#f1d28a}
+#end .wa{display:flex;align-items:center;gap:8px;background:#25d366;color:#04230f;font-weight:800;font-size:18px;padding:9px 18px;border-radius:99px;direction:ltr;margin-top:6px}
+#end .wa svg{width:20px;height:20px}
+#end .br{font-family:'Noto Kufi Arabic';font-size:11px;letter-spacing:5px;color:#c9b27a;margin-top:18px;direction:ltr}
+#end .ln{font-size:12px;color:#d9cfb8;direction:ltr}
+</style></head><body>
+<div id="bg"></div>
+<div id="vig"></div><div id="grain"></div>
+<div class="cap" data-a="0" data-b="1.45">هذا مو إعلان عطر.</div>
+<div class="cap gold" data-a="1.45" data-b="3.4">هذا موقع.</div>
+<div class="cap" data-a="3.4" data-b="5.7">سويناه لمحلات العطور</div>
+<div class="cap" data-a="5.7" data-b="8.7">القارورة تتحرك<br>مع السكرول</div>
+<div class="cap" data-a="8.7" data-b="11.6">سلة.. والطلب<br>يوصلك واتساب</div>
+<div class="cap" data-a="11.6" data-b="14.3">لا تصدقني؟ جرّبه<small>fakhrystudio.vercel.app/d/nafah</small></div>
+<div id="end">
+ <div class="q">تبي موقع مثله<br>لمحلك؟</div>
+ <div class="pr">من ٣٠٠ درهم</div>
+ <div class="wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>058 856 3303</div>
+ <div class="ln">fakhrystudio.vercel.app/d/nafah</div>
+ <div class="br">FAKHRY STUDIO</div>
+</div>
+<script type="importmap">{"imports":{"three":"/film/node_modules/three/build/three.module.js","three/addons/":"/film/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const FR='/ad/scrn/f_', NF=390, FPS=30;
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+R.setPixelRatio(3);R.setSize(360,640);R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.0;
+document.body.insertBefore(R.domElement,document.getElementById('vig'));
+const S=new THREE.Scene();
+const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(30,360/640,.01,100);
+// phone
+function rr(w,h,r){const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s}
+const P=new THREE.Group();S.add(P);
+const BW=.80,BH=1.70,D=.075;
+const body=new THREE.Mesh(new THREE.ExtrudeGeometry(rr(BW-.03,BH-.03,.11),{depth:D,bevelEnabled:true,bevelThickness:.012,bevelSize:.015,bevelSegments:6,curveSegments:24}),
+ new THREE.MeshPhysicalMaterial({color:0x2b2620,metalness:1,roughness:.28,clearcoat:.6,clearcoatRoughness:.2}));
+body.position.z=-D/2-.012;P.add(body);
+const bez=new THREE.Mesh(new THREE.ShapeGeometry(rr(BW-.02,BH-.02,.105),24),new THREE.MeshStandardMaterial({color:0x020202,roughness:.15,metalness:.2}));
+bez.position.z=D/2+.0125;P.add(bez);
+const SW=.742,SH=SW*1688/780;
+const sg=new THREE.ShapeGeometry(rr(SW,SH,.085),24);
+{const uv=sg.attributes.uv,pos=sg.attributes.position;for(let i=0;i<uv.count;i++){uv.setXY(i,pos.getX(i)/SW+.5,pos.getY(i)/SH+.5)}}
+const tex=new THREE.Texture();tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
+const scr=new THREE.Mesh(sg,new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));scr.position.z=D/2+.0135;P.add(scr);
+// glass sheen
+const gl=new THREE.Mesh(new THREE.ShapeGeometry(rr(BW-.02,BH-.02,.105),24),new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:.05,transparent:true,opacity:.08,clearcoat:1}));
+gl.position.z=D/2+.015;P.add(gl);
+// island
+const isl=new THREE.Mesh(new THREE.ShapeGeometry(rr(.2,.058,.029),16),new THREE.MeshBasicMaterial({color:0x000000}));isl.position.set(0,SH/2-.07,D/2+.016);P.add(isl);
+// lights
+const key=new THREE.SpotLight(0xffd79a,40,0,.5,.7);key.position.set(-2.5,2.5,3);S.add(key);
+const rim=new THREE.PointLight(0xffb64a,18);rim.position.set(1.6,1.2,-1.2);S.add(rim);
+const rim2=new THREE.PointLight(0xffe2b0,8);rim2.position.set(-1.5,-1.4,-1);S.add(rim2);
+// glow behind
+const gc=document.createElement('canvas');gc.width=gc.height=256;{const c=gc.getContext('2d'),g=c.createRadialGradient(128,128,0,128,128,128);g.addColorStop(0,'rgba(255,190,90,.55)');g.addColorStop(.4,'rgba(200,130,40,.18)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,256,256)}
+const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(gc),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));glow.scale.set(4.2,4.2,1);glow.position.z=-1.2;S.add(glow);
+// dust particles (seeded)
+let sd=7;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+const N=260,pp=new Float32Array(N*3),base=[];for(let i=0;i<N;i++){base.push([rnd()*6-3,rnd()*7-3.5,rnd()*4-2.6,rnd()*.6+.2,rnd()*6.28])}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+const dc=document.createElement('canvas');dc.width=dc.height=64;{const c=dc.getContext('2d'),g=c.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,225,160,1)');g.addColorStop(1,'rgba(255,200,120,0)');c.fillStyle=g;c.fillRect(0,0,64,64)}
+const dust=new THREE.Points(pg,new THREE.PointsMaterial({size:.035,map:new THREE.CanvasTexture(dc),transparent:true,opacity:.75,blending:THREE.AdditiveBlending,depthWrite:false}));S.add(dust);
+// timeline
+const eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, eoq=t=>1-Math.pow(1-t,4);
+// t, dist, camY, lookY, rotY, rotX, rotZ
+const K=[[0,1.2,.42,.42,.28,-.16,.05],[1.45,3.95,.34,.34,-.5,.1,.03],[4.6,3.65,.36,.36,.38,.04,-.02],[8.4,3.45,.34,.34,-.28,.07,.01],[11.6,3.35,.35,.35,.16,.02,0],[14.0,3.25,.35,.35,0,0,0],[18,4.3,.3,.3,.5,.12,0]];
+function at(t){let i=1;while(i<K.length-1&&t>K[i][0])i++;const a=K[i-1],b=K[i];const u=Math.min(1,Math.max(0,(t-a[0])/(b[0]-a[0])));const e=(i==1?eoq:eio)(u);return a.map((v,j)=>v+(b[j]-v)*e)}
+const img=new Image();
+async function frame(n){n=Math.max(0,Math.min(NF-1,n));img.src=FR+String(n).padStart(4,'0')+'.jpg';await img.decode();tex.image=img;tex.needsUpdate=true}
+const caps=[...document.querySelectorAll('.cap')],endEl=document.getElementById('end'),grain=document.getElementById('grain');
+window.renderAt=async function(t){
+ await frame(Math.round(Math.max(0,t-0.4)*FPS));
+ const [d,cy,ly,ry,rx,rz]=at(t).slice(1);
+ const float=Math.sin(t*1.3)*.015;
+ P.rotation.set(rx+Math.sin(t*.9)*.01,ry,rz);P.position.y=float;
+ cam.position.set(Math.sin(t*.35)*.04,cy,d);cam.lookAt(0,ly,0);
+ for(let i=0;i<N;i++){const b=base[i];pp[i*3]=b[0]+Math.sin(t*b[3]+b[4])*.12;pp[i*3+1]=b[1]+t*.04*b[3];pp[i*3+2]=b[2]}pg.attributes.position.needsUpdate=true;
+ glow.material.opacity=.85+Math.sin(t*1.1)*.1;
+ caps.forEach(c=>{c.style.display=(t>=+c.dataset.a&&t<+c.dataset.b)?'block':'none'});
+ endEl.style.opacity=Math.min(1,Math.max(0,(t-14.3)/.5));
+ grain.style.transform=`translate(${(Math.floor(t*24)*37)%60-30}px,${(Math.floor(t*24)*53)%60-30}px)`;
+ R.render(S,cam);
+};
+await document.fonts.ready;await window.renderAt(0);window.READY=true;
+</script></body></html>
