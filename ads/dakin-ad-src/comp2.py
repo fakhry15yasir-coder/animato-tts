@@ -85,6 +85,8 @@ def over(out, im, y0, a):
     h = im.shape[0]; al = im[..., 3:4].astype(np.float32) / 255 * a
     out[y0:y0 + h] = out[y0:y0 + h] * (1 - al) + im[..., :3].astype(np.float32) / 255 * al
 TOT = 324
+SEGSRC = {4:'s4',5:'s5',6:'s6',7:'s7',8:'s8',9:'s9'}
+SEGN = {d: len(os.listdir(DK + d)) for d in SEGSRC.values()}
 F0, F1 = int(sys.argv[1]), int(sys.argv[2])
 os.makedirs('c2', exist_ok=True)
 rng = np.random.default_rng(F0)
@@ -93,8 +95,14 @@ for j in range(F0, F1 + 1):
     if t < DROP:
         s = bad
     else:
-        k = min(175, int(round((t - DROP) * 24)) + 1)
-        s = cv2.imread(DK + f'site2/f{k:04d}.jpg').astype(np.float32) / 255
+        kb, _ = seg(t)
+        if kb >= 4:
+            sd = SEGSRC[kb]; nmax = SEGN[sd]
+            k = min(nmax, int((t - BEATS[kb - 1]) * 24) + 1)
+            s = cv2.imread(DK + f'{sd}/f{k:04d}.jpg').astype(np.float32) / 255
+        else:
+            k = min(175, int(round((t - DROP) * 24)) + 1)
+            s = cv2.imread(DK + f'site2/f{k:04d}.jpg').astype(np.float32) / 255
     kk, uk = seg(t)
     if PLAN[kk] != 'front':
         out = angles.render(PLAN[kk][0], s, t, uk, PLAN[kk][1])
