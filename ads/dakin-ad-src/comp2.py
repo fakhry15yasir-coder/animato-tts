@@ -63,7 +63,10 @@ TW = cv2.imread(DK + 't_without.png', cv2.IMREAD_UNCHANGED)
 TH = cv2.imread(DK + 't_with.png', cv2.IMREAD_UNCHANGED)
 TE = cv2.imread(DK + 't_end.png', cv2.IMREAD_UNCHANGED)
 DROP = 6.80
-BEATS = [6.80, 7.34, 7.87, 8.41, 8.93, 9.48, 10.01, 10.54, 11.44]
+SLOW = float(os.environ.get('SLOW', '1'))
+OUT = os.environ.get('OUTDIR', 'c2')
+BEATS = [DROP + (b - DROP) / SLOW for b in [6.80, 7.34, 7.87, 8.41, 8.93, 9.48, 10.01, 10.54, 11.44]]
+END = BEATS[-1] + 2.06 / SLOW
 # shots: (cx, cy, zoom, rot, zoom drift) in 1080-plate coords
 FRONT = (560, 920, 1.08)
 # per beat-segment: 'front' or angle plate + slow pan (px over the shot)
@@ -74,7 +77,7 @@ def seg(t):
     for i, b_ in enumerate(BEATS):
         if t >= b_: k = i + 1
     t0 = 0 if k == 0 else BEATS[k - 1]
-    t1 = BEATS[k] if k < len(BEATS) else 13.5
+    t1 = BEATS[k] if k < len(BEATS) else END
     return k, (t - t0) / (t1 - t0)
 sys.path.insert(0, '../ang')
 import angles
@@ -84,11 +87,11 @@ def over(out, im, y0, a):
     if a <= 0: return
     h = im.shape[0]; al = im[..., 3:4].astype(np.float32) / 255 * a
     out[y0:y0 + h] = out[y0:y0 + h] * (1 - al) + im[..., :3].astype(np.float32) / 255 * al
-TOT = 324
+TOT = int(round(END * 24))
 SEGSRC = {4:'s4',5:'s5',6:'s6',7:'s7',8:'s8',9:'s9'}
 SEGN = {d: len(os.listdir(DK + d)) for d in SEGSRC.values()}
 F0, F1 = int(sys.argv[1]), int(sys.argv[2])
-os.makedirs('c2', exist_ok=True)
+os.makedirs(OUT, exist_ok=True)
 rng = np.random.default_rng(F0)
 for j in range(F0, F1 + 1):
     t = (j - 1) / 24
@@ -98,17 +101,17 @@ for j in range(F0, F1 + 1):
         kb, _ = seg(t)
         if kb >= 4:
             sd = SEGSRC[kb]; nmax = SEGN[sd]
-            k = min(nmax, int((t - BEATS[kb - 1]) * 24) + 1)
+            k = min(nmax, int((t - BEATS[kb - 1]) * 24 * SLOW) + 1)
             s = cv2.imread(DK + f'{sd}/f{k:04d}.jpg').astype(np.float32) / 255
         else:
-            k = min(175, int(round((t - DROP) * 24)) + 1)
+            k = min(175, int(round((t - DROP) * 24 * SLOW)) + 1)
             s = cv2.imread(DK + f'site2/f{k:04d}.jpg').astype(np.float32) / 255
     kk, uk = seg(t)
     if PLAN[kk] != 'front':
         out = angles.render(PLAN[kk][0], s, t, uk, PLAN[kk][1])
         n = cv2.GaussianBlur(rng.normal(0, 0.014, (1920, 1080)).astype(np.float32), (0, 0), 0.8)
         out = np.clip(out + n[..., None], 0, 1)
-        cv2.imwrite(f'c2/{j:04d}.jpg', (out * 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 93])
+        cv2.imwrite(f'{OUT}/{j:04d}.jpg', (out * 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 93])
         continue
     sh, sw = s.shape[:2]
     mx = np.broadcast_to(uuS[None] * (sw - 1), (HS, WS)).astype(np.float32)
@@ -151,4 +154,4 @@ for j in range(F0, F1 + 1):
     over(out, TE, 1180, np.clip((t - BEATS[-1]) / 0.12, 0, 1))
     n = cv2.GaussianBlur(rng.normal(0, 0.014, (1920, 1080)).astype(np.float32), (0, 0), 0.8)
     out = np.clip(out + n[..., None], 0, 1)
-    cv2.imwrite(f'c2/{j:04d}.jpg', (out * 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 93])
+    cv2.imwrite(f'{OUT}/{j:04d}.jpg', (out * 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 93])

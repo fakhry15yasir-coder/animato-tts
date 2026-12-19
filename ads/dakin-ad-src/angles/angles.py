@@ -28,7 +28,19 @@ def prep(name):
     base = np.clip(base, 0, 1)
     alpha = np.clip(cv2.GaussianBlur(key, (0, 0), 0.8), 0, 1)
     alpha = np.maximum(alpha, cv2.erode(M.astype(np.float32), np.ones((3, 3))))[..., None]
-    return dict(base=base, alpha=alpha, uu=uu, vv=vv)
+    # --- relight to match the front shot: dark room, screen is the only light ---
+    lumb = base.mean(2, keepdims=True)
+    sat = base - lumb
+    hi = np.clip((lumb - 0.35) / 0.4, 0, 1)            # LEDs / bright highlights keep their colour
+    alb = np.clip(lumb + sat * 0.55, 0, 1)             # albedo proxy, less teal
+    tone = lambda x: np.clip(x, 0, 1) ** 1.9 * 1.25
+    g = tone(lumb) * (1 + 0) ; g = g + (sat * (0.35 + 0.65 * hi)) * (tone(lumb) / np.maximum(lumb, 1e-3))
+    g = np.clip(g, 0, 1)
+    Y, X = np.mgrid[0:1920, 0:1080].astype(np.float32)
+    vig = 1 - 0.45 * (((X - 540) / 700) ** 2 + ((Y - 900) / 1150) ** 2)
+    g = g * np.clip(vig, 0.35, 1)[..., None]
+    ec = np.clip(1 - 0.10 * (2 * uu[None] - 1) ** 2 - 0.06 * (2 * np.clip(vv, 0, 1) - 1) ** 2, 0, 1)[..., None]
+    return dict(base=g.astype(np.float32), alb=alb.astype(np.float32), alpha=alpha, uu=uu, vv=vv, ec=ec.astype(np.float32))
 PL = {n: prep(n) for n in ['left2', 'right2', 'top2', 'low2']}
 def render(name, s, t, u, pan):
     d = PL[name]
@@ -36,10 +48,14 @@ def render(name, s, t, u, pan):
     mx = np.broadcast_to(d['uu'][None] * (sw - 1), (1920, 1080)).astype(np.float32)
     scr = cv2.remap(s, mx, d['vv'] * (sh - 1), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     scr = cv2.GaussianBlur(scr, (0, 0), 0.6) * 0.95 + 0.015
-    out = d['base'] * (1 - d['alpha']) + scr * d['alpha']
+    scr = scr * d['ec']
     sm = cv2.resize(scr * d['alpha'], (270, 480), interpolation=cv2.INTER_AREA)
-    bl1 = cv2.resize(cv2.GaussianBlur(sm, (0, 0), 3), (1080, 1920)) * 0.14
-    bl2 = cv2.resize(cv2.GaussianBlur(sm, (0, 0), 15), (1080, 1920)) * 0.12
+    sp1 = cv2.resize(cv2.GaussianBlur(sm, (0, 0), 18), (1080, 1920))
+    sp2 = cv2.resize(cv2.GaussianBlur(sm, (0, 0), 60), (1080, 1920))
+    lit = d['base'] + d['alb'] * (sp1 * 0.55 + sp2 * 0.9)   # screen light falling on the room
+    out = lit * (1 - d['alpha']) + scr * d['alpha']
+    bl1 = cv2.resize(cv2.GaussianBlur(sm, (0, 0), 3), (1080, 1920)) * 0.16
+    bl2 = cv2.resize(cv2.GaussianBlur(sm, (0, 0), 15), (1080, 1920)) * 0.14
     out = 1 - (1 - out) * (1 - bl1) * (1 - bl2)
     # gentle camera drift (no zoom change), handheld
     ue = u * u * (3 - 2 * u)
