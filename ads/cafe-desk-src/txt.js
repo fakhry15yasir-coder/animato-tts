@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:320}});
+await p.setContent(`<html><head><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700;800&display=swap" rel="stylesheet"><style>html,body{margin:0;background:transparent}div{width:1080px;height:320px;display:flex;align-items:center;justify-content:center;text-align:center;direction:rtl;font:800 66px/1.35 Alexandria;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.45)}</style></head><body><div>علّق "موقع"<br>وأرسل لك التفاصيل</div></body></html>`);
+await p.waitForTimeout(2500);await p.screenshot({path:'out3/text.png',omitBackground:true});await b.close()})();
