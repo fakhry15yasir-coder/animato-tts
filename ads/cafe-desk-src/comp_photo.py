@@ -14,12 +14,22 @@ pt = np.polyfit(cols, top, 2); pb = np.polyfit(cols, bot, 2)
 U_R = float(sys.argv[3]) if len(sys.argv) > 3 else 0.80
 X = np.arange(1080, dtype=np.float32)
 T = np.polyval(pt, X); B = np.polyval(pb, X)
-uu = (X - XL) / (XR - XL) * U_R
+hh = np.maximum(B - T, 1)
+XE = 1010
+cs_ = np.concatenate([[0], np.cumsum(1 / hh[XL:XE])]); A_ = cs_[-1]
+uu = np.ones(1080, np.float32)
+uu[:XL] = 0; uu[XL:XE] = cs_[:-1] / A_
+uu = np.clip(uu, 0, 1)
 # despilled plate: neutral/warm instead of green
 gd = np.minimum(g, np.maximum(r, b) * 1.05)
 lum = (0.3 * r + 0.59 * g + 0.11 * b)
 base = np.stack([b, gd, r], -1)
 base = base + (lum - (0.3 * r + 0.59 * gd + 0.11 * b))[..., None] * np.array([0.85, 0.92, 1.0], np.float32) * 0.9
+YY = np.arange(1920, dtype=np.float32)[:, None]
+dark = ((YY > B[None] + 9) & (YY < B[None] + 140)).astype(np.float32)
+dark[:, :XL + 1] = np.maximum(dark[:, :XL + 1], (YY > B[None] + 2)[:, :XL + 1].astype(np.float32))
+dark = cv2.GaussianBlur(dark, (0, 0), 3)
+base = base * (1 - 0.88 * dark[..., None])
 alpha = np.clip(cv2.GaussianBlur(key, (0, 0), 0.7), 0, 1)[..., None]
 yy = np.arange(1920, dtype=np.float32)[:, None]
 vv = (yy - T[None]) / (B - T)[None]
@@ -30,7 +40,7 @@ os.makedirs('c', exist_ok=True)
 rng = np.random.default_rng(F0)
 for j in range(F0, F1 + 1):
     si = min(500, max(1, round((j - 1) * 500 / N) + 1))
-    s = cv2.imread(f'../real/scrn/f{si:04d}.jpg').astype(np.float32) / 255
+    s = cv2.imread(f'../real/scr5/f{si:04d}.jpg').astype(np.float32) / 255
     sh, sw = s.shape[:2]
     mx = np.broadcast_to(uu[None] * (sw - 1), (1920, 1080)).astype(np.float32)
     my = (vv * (sh - 1)).astype(np.float32)
