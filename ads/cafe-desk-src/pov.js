@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:320}});
+await p.setContent(`<html><head><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,800&display=swap" rel="stylesheet"><style>html,body{margin:0;background:transparent}div{width:1080px;height:320px;display:flex;align-items:center;justify-content:center;text-align:center;font:italic 800 60px/1.3 Montserrat;color:#fff;letter-spacing:-0.5px;text-shadow:0 2px 10px rgba(0,0,0,.45)}</style></head><body><div>POV: Client needed a<br>3D interactive website</div></body></html>`);
+await p.waitForTimeout(2500);await p.screenshot({path:'pov.png',omitBackground:true});await b.close()})();

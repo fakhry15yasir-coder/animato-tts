@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#1e1f22;font-family:Inter,sans-serif;overflow:hidden}
+.top{height:34px;background:#2b2d30;display:flex;align-items:center;padding:0 12px;gap:8px;color:#9aa0a6;font-size:12px}
+.dot{width:11px;height:11px;border-radius:50%}
+.tabs{height:32px;background:#1e1f22;display:flex;border-bottom:1px solid #2b2d30}
+.tab{padding:8px 16px;font-size:12px;color:#8a8f98;border-right:1px solid #2b2d30}.tab.on{color:#e6e6e6;background:#26282c;border-top:2px solid #e2a35d}
+.main{display:flex;height:calc(100% - 66px)}
+.side{width:150px;background:#232427;color:#9aa0a6;font-size:12px;padding:10px 12px;line-height:24px;border-right:1px solid #2b2d30}
+.side b{color:#e6e6e6;font-weight:500}
+.code{width:470px;padding:10px 0;font:13px/21px 'JetBrains Mono',monospace;color:#d4d4d4;white-space:pre;overflow:hidden;position:relative}
+.ln{display:inline-block;width:38px;text-align:right;color:#4b5058;margin-right:14px}
+.t{color:#e2a35d}.a{color:#9cdcfe}.s{color:#ce9178}.c{color:#6a9955}.k{color:#c586c0}
+.cur{display:inline-block;width:2px;height:16px;background:#fff;vertical-align:-3px;animation:none}
+.prev{flex:1;background:#2b2d30;padding:12px;display:flex;flex-direction:column}
+.bar{height:26px;background:#1e1f22;border-radius:8px 8px 0 0;display:flex;align-items:center;padding:0 10px;color:#8a8f98;font-size:11px;gap:6px}
+.view{flex:1;background:#faf6f0;border-radius:0 0 8px 8px;overflow:hidden;position:relative}
+.view img{position:absolute;left:0;top:0;width:100%}
+.band{position:absolute;left:0;width:100%;background:#faf6f0;transition:none}
+.wire{position:absolute;border:2px dashed #e2a35d;border-radius:6px;opacity:0}
+</style></head><body>
+<div class="top"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span style="margin-left:14px">qahwa-house — index.html</span></div>
+<div class="tabs"><div class="tab on">index.html</div><div class="tab">style.css</div><div class="tab">scene.js</div></div>
+<div class="main">
+<div class="side"><b>QAHWA-HOUSE</b><br>▸ assets<br>▸ models<br>&nbsp;&nbsp;cup.glb<br>index.html<br>style.css<br>scene.js</div>
+<div class="code" id="code"></div>
+<div class="prev"><div class="bar">● localhost:3000</div><div class="view" id="view"><img id="hero" src="stack.jpg"><div class="band" id="cover" style="top:0;height:100%"></div></div></div>
+</div>
+<script>
+const L=[
+['c','&lt;!-- Qahwa House · home --&gt;'],
+['','&lt;<span class=t>header</span> <span class=a>class</span>=<span class=s>"nav"</span>&gt;'],
+['','  &lt;<span class=t>a</span> <span class=a>class</span>=<span class=s>"logo"</span>&gt;<bdi>قهوة هاوس</bdi>&lt;/<span class=t>a</span>&gt;'],
+['','  &lt;<span class=t>nav</span>&gt;<bdi>الرئيسية · المنيو · المكافآت</bdi>&lt;/<span class=t>nav</span>&gt;'],
+['','&lt;/<span class=t>header</span>&gt;'],
+['',''],
+['','&lt;<span class=t>section</span> <span class=a>class</span>=<span class=s>"hero"</span>&gt;'],
+['','  &lt;<span class=t>h1</span>&gt;<bdi>كرك زعفران</bdi>&lt;/<span class=t>h1</span>&gt;'],
+['','  &lt;<span class=t>p</span> <span class=a>class</span>=<span class=s>"price"</span>&gt;15 <bdi>د.إ</bdi>&lt;/<span class=t>p</span>&gt;'],
+['','  &lt;<span class=t>canvas</span> <span class=a>id</span>=<span class=s>"cup3d"</span>&gt;&lt;/<span class=t>canvas</span>&gt;'],
+['','  &lt;<span class=t>button</span>&gt;<bdi>أضف لطلبي</bdi>&lt;/<span class=t>button</span>&gt;'],
+['','&lt;/<span class=t>section</span>&gt;'],
+['',''],
+['','&lt;<span class=t>script</span> <span class=a>type</span>=<span class=s>"module"</span>&gt;'],
+['','  <span class=k>import</span> { scene } <span class=k>from</span> <span class=s>"./scene.js"</span>'],
+['','  scene.<span class=a>load</span>(<span class=s>"models/cup.glb"</span>)'],
+['','  scene.<span class=a>spin</span>({ speed: <span class=s>0.4</span> })'],
+['','&lt;/<span class=t>script</span>&gt;'],
+];
+// plain text length per line for typing
+const tmp=document.createElement('div');
+const plain=L.map(l=>{tmp.innerHTML=l[1];return tmp.textContent});
+window.render=function(t){ // t in [0,1]
+  const total=plain.reduce((a,b)=>a+b.length+4,0); let n=Math.floor(t*1.08*total); let h='';
+  for(let i=0;i<L.length;i++){
+    const len=plain[i].length+4; let shown=Math.max(0,Math.min(plain[i].length,n)); n-=len;
+    let html=L[i][1]; if(shown<plain[i].length){ // truncate by text chars
+      tmp.innerHTML=html; let cnt=0; const walk=(node)=>{for(const ch of [...node.childNodes]){ if(ch.nodeType==3){ if(cnt+ch.length>shown){ch.textContent=ch.textContent.slice(0,Math.max(0,shown-cnt)); cnt=shown;} else cnt+=ch.length; } else { if(cnt>=shown){ch.remove();} else walk(ch);} }}; walk(tmp); html=tmp.innerHTML;}
+    const cls=L[i][0]=='c'?' class=c':'';
+    h+=`<span class=ln>${i+1}</span><span${cls}>${html}</span>`+(shown<plain[i].length&&shown>=0&&n<0&&n+len>=0?'<span class=cur></span>':'')+'\n';
+    if(n<0)break;
+  }
+  document.getElementById('code').innerHTML=h;
+  // preview reveal: cover shrinks from top as code progresses
+  const r=Math.min(1,Math.max(0,(t-0.12)/0.8));
+  const c=document.getElementById('cover'); c.style.top=(r*100)+'%'; c.style.height=((1-r)*100)+'%';
+}
+render(0);
+</script></body></html>

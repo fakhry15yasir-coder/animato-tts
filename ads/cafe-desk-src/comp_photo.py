@@ -35,12 +35,18 @@ yy = np.arange(1920, dtype=np.float32)[:, None]
 vv = (yy - T[None]) / (B - T)[None]
 txt = cv2.imread('../bl3d/out3/text.png', cv2.IMREAD_UNCHANGED)
 N = 497
+NI = 144
+pov = cv2.imread('../intro/pov.png', cv2.IMREAD_UNCHANGED)
 F0, F1 = int(sys.argv[1]), int(sys.argv[2])
 os.makedirs('c', exist_ok=True)
 rng = np.random.default_rng(F0)
 for j in range(F0, F1 + 1):
-    si = min(500, max(1, round((j - 1) * 500 / N) + 1))
-    s = cv2.imread(f'../real/scr5/f{si:04d}.jpg').astype(np.float32) / 255
+    if j <= NI:
+        s = cv2.imread(f'../intro/fr/f{j:04d}.jpg').astype(np.float32) / 255
+    else:
+        jj = j - NI
+        si = min(500, max(1, round((jj - 1) * 500 / N) + 1))
+        s = cv2.imread(f'../real/scr5/f{si:04d}.jpg').astype(np.float32) / 255
     sh, sw = s.shape[:2]
     mx = np.broadcast_to(uu[None] * (sw - 1), (1920, 1080)).astype(np.float32)
     my = (vv * (sh - 1)).astype(np.float32)
@@ -56,7 +62,15 @@ for j in range(F0, F1 + 1):
     bl2 = cv2.GaussianBlur(scr * alpha, (0, 0), 60) * 0.10
     out = 1 - (1 - out) * (1 - bl1) * (1 - bl2)
     t = (j - 1) / 24
-    ta = np.clip(min((t - 3.3) / 0.15, (6.3 - t) / 0.15), 0, 1)
+    tr = t - NI / 24
+    for tt, (a0, a1) in ((txt, (3.3, 6.3)), (pov, (0.25 - NI / 24, -0.15))):
+        pass
+    tp = np.clip(min((t - 0.25) / 0.2, (NI / 24 - 0.15 - t) / 0.2), 0, 1)
+    if tp > 0:
+        y0 = int(B[540] + 40)
+        al = pov[..., 3:4].astype(np.float32) / 255 * tp
+        out[y0:y0 + pov.shape[0]] = out[y0:y0 + pov.shape[0]] * (1 - al) + pov[..., :3].astype(np.float32) / 255 * al
+    ta = np.clip(min((tr - 3.3) / 0.15, (6.3 - tr) / 0.15), 0, 1)
     if ta > 0:
         y0 = int(B[540] + 40)
         al = txt[..., 3:4].astype(np.float32) / 255 * ta
@@ -65,7 +79,7 @@ for j in range(F0, F1 + 1):
     sx = 9 * np.sin(t * 0.83 + 1) + 5 * np.sin(t * 1.9 + 2) + 2 * np.sin(t * 4.1)
     sy = 8 * np.sin(t * 0.71 + 3) + 4 * np.sin(t * 2.3 + 1) + 2 * np.sin(t * 3.7 + 4)
     rot = 0.35 * np.sin(t * 0.6 + 0.5) + 0.12 * np.sin(t * 1.7)
-    scl = 1.045 + 0.02 * (t / 20.7)
+    scl = 1.045 + 0.02 * (t / 26.7)
     A = cv2.getRotationMatrix2D((540, 960), rot, scl); A[0, 2] += sx; A[1, 2] += sy
     out = cv2.warpAffine(out, A, (1080, 1920), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     n = cv2.GaussianBlur(rng.normal(0, 0.014, (1920, 1080)).astype(np.float32), (0, 0), 0.8)
