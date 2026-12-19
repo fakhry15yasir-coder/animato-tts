@@ -157,7 +157,7 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:24px 16px 40px
 var A='https://cdn.jsdelivr.net/gh/fakhry15yasir-coder/animato-tts@a266fd55a7cdcfe75ba4b2bee5c78c232bdf03d5/demos/gallery/assets/';
 var WA='971588563303';
 var D=[
-['salsal','','shop','صلصال','Salsal','فخار يدوي','Handmade pottery','/d/salsal'],
+['salsal','','shop','صلصال','Salsal','فخار يدوي','Handmade pottery','/d/salsal','فيديو','Video'],
 ['dakin','','shop','داكن','Dakin','ألواح شوكولاتة يدوية','Handmade chocolate','/d/dakin'],
 ['perfumes','khtia3','shop','دار العود','Dar Al Oud','عطور وعود','Perfume & oud'],
 ['fashion','9h8kyx','shop','نور أتيليه','Noor Atelier','عبايات وأزياء','Abayas & fashion'],
@@ -221,7 +221,7 @@ function render(){
     return '<button class="chip" type="button" data-c="'+c[0]+'" aria-pressed="'+(cat===c[0])+'">'+(en?c[2]:c[1])+'<span>'+n+'</span></button>'}).join('');
   grid.innerHTML=D.filter(function(d){return cat==='all'||d[2]===cat}).map(function(d){
     var name=en?d[4]:d[3],kind=en?d[6]:d[5],c=CATS.filter(function(x){return x[0]===d[2]})[0];
-    return '<div class="card reveal"><a href="'+tierUrl(d,ver)+'"><div class="shot"><img loading="lazy" width="520" height="1125" src="'+A+d[0]+'.webp" alt="'+name+' · '+kind+'"><span class="tag">'+(en?c[2]:c[1])+'</span><span class="vtag">'+(d[7]?(en?'Package 800 · 3D':'باقة 800 · ثلاثي الأبعاد'):(en?'Package '+ver:'باقة '+ver))+'</span></div><div class="meta"><h2>'+name+'</h2><p>'+kind+'</p></div></a><div class="tiers" style="padding:0 12px 12px;margin:0">'+(d[7]?[800]:[300,500,800]).map(function(p){return '<a class="t'+(p/100)+'" href="'+tierUrl(d,p)+'" aria-label="'+name+' '+p+'">'+p+' '+(en?'AED':'درهم')+'</a>'}).join('')+'</div></div>'}).join('');
+    return '<div class="card reveal"><a href="'+tierUrl(d,ver)+'"><div class="shot"><img loading="lazy" width="520" height="1125" src="'+A+d[0]+'.webp" alt="'+name+' · '+kind+'"><span class="tag">'+(en?c[2]:c[1])+'</span><span class="vtag">'+(d[7]?(en?'Package 800 · '+(d[9]||'3D'):'باقة 800 · '+(d[8]||'ثلاثي الأبعاد')):(en?'Package '+ver:'باقة '+ver))+'</span></div><div class="meta"><h2>'+name+'</h2><p>'+kind+'</p></div></a><div class="tiers" style="padding:0 12px 12px;margin:0">'+(d[7]?[800]:[300,500,800]).map(function(p){return '<a class="t'+(p/100)+'" href="'+tierUrl(d,p)+'" aria-label="'+name+' '+p+'">'+p+' '+(en?'AED':'درهم')+'</a>'}).join('')+'</div></div>'}).join('');
   observe();
 }
 function observe(){
