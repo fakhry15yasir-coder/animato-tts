@@ -35,14 +35,14 @@ yy = np.arange(1920, dtype=np.float32)[:, None]
 vv = (yy - T[None]) / (B - T)[None]
 txt = cv2.imread('../bl3d/out3/text.png', cv2.IMREAD_UNCHANGED)
 N = 497
-NI = 144
+NI = 274
 pov = cv2.imread('../intro/pov.png', cv2.IMREAD_UNCHANGED)
 F0, F1 = int(sys.argv[1]), int(sys.argv[2])
 os.makedirs('c', exist_ok=True)
 rng = np.random.default_rng(F0)
 for j in range(F0, F1 + 1):
     if j <= NI:
-        s = cv2.imread(f'../intro/fr/f{j:04d}.jpg').astype(np.float32) / 255
+        s = cv2.imread(f'../intro/ff/f{j:04d}.jpg').astype(np.float32) / 255
     else:
         jj = j - NI
         si = min(500, max(1, round((jj - 1) * 500 / N) + 1))
@@ -79,7 +79,7 @@ for j in range(F0, F1 + 1):
     sx = 9 * np.sin(t * 0.83 + 1) + 5 * np.sin(t * 1.9 + 2) + 2 * np.sin(t * 4.1)
     sy = 8 * np.sin(t * 0.71 + 3) + 4 * np.sin(t * 2.3 + 1) + 2 * np.sin(t * 3.7 + 4)
     rot = 0.35 * np.sin(t * 0.6 + 0.5) + 0.12 * np.sin(t * 1.7)
-    scl = 1.045 + 0.02 * (t / 26.7)
+    scl = 1.045 + 0.02 * (t / 32.1)
     A = cv2.getRotationMatrix2D((540, 960), rot, scl); A[0, 2] += sx; A[1, 2] += sy
     out = cv2.warpAffine(out, A, (1080, 1920), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     n = cv2.GaussianBlur(rng.normal(0, 0.014, (1920, 1080)).astype(np.float32), (0, 0), 0.8)
