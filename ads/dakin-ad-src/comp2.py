@@ -58,23 +58,23 @@ uuS = np.interp(xsS, np.arange(W), uu).astype(np.float32)
 vvS = cv2.resize(vv.astype(np.float32), (WS, HS), interpolation=cv2.INTER_LINEAR)
 vig = (1 - 0.12 * np.clip(vvS, 0, 1) ** 2)[..., None]
 DK = '../dk/'
-bad = cv2.imread(DK + 'bad.jpg').astype(np.float32) / 255
+bad = cv2.imread(DK + 'simple.jpg').astype(np.float32) / 255
 TW = cv2.imread(DK + 't_without.png', cv2.IMREAD_UNCHANGED)
 TH = cv2.imread(DK + 't_with.png', cv2.IMREAD_UNCHANGED)
 TE = cv2.imread(DK + 't_end.png', cv2.IMREAD_UNCHANGED)
 DROP = 6.80
 BEATS = [6.80, 7.34, 7.87, 8.41, 8.93, 9.48, 10.01, 10.54, 11.44]
 # shots: (cx, cy, zoom, rot, zoom drift) in 1080-plate coords
-SHOTS = [(610, 900, 1.15, 0, 0.05),   # intro wide
-         (560, 930, 1.30, 0, -0.10),    # drop punch
-         (700, 820, 1.85, -2, 0.06),
-         (360, 1280, 1.55, 4, 0.05),
-         (330, 820, 2.0, 1.5, 0.05),
-         (560, 1000, 1.18, -6, 0.04),
-         (830, 1120, 1.65, 3, 0.05),
-         (420, 1330, 1.7, -3, 0.05),
-         (570, 860, 1.6, 2, 0.05),
-         (540, 960, 1.06, 0, 0.05)]     # end wide
+SHOTS = [(560, 920, 1.08, 0, 0.04, 0),     # intro wide
+         (560, 860, 1.40, 0, 0.06, 0),      # drop: medium on screen
+         (600, 760, 2.10, 0, 0.05, 0),     # close top-center products
+         (360, 1180, 1.50, 0, 0.04, 30),    # low over keyboard
+         (420, 900, 1.60, 0, 0.04, 30),     # medium left
+         (560, 940, 1.12, 0, 0.05, 0),      # wide
+         (600, 845, 2.60, 0, 0.08, 0),      # tight on products
+         (800, 1120, 1.55, 0, 0.04, -25),   # right side + mouse tip
+         (560, 880, 1.45, 0, 0.10, 0),      # slow push through the pause
+         (560, 950, 1.06, 0, 0.04, 0)]      # end wide
 def shot_at(t):
     k = 0
     for i, b_ in enumerate(BEATS):
@@ -82,15 +82,17 @@ def shot_at(t):
     t0 = 0 if k == 0 else BEATS[k - 1]
     t1 = BEATS[k] if k < len(BEATS) else 13.5
     u = (t - t0) / (t1 - t0)
-    cx, cy, z, rot, dz = SHOTS[k]
-    if k == len(SHOTS) - 1:  # boom: slam out from tight
+    cx, cy, z, rot, dz, pan = SHOTS[k]
+    ue = u * u * (3 - 2 * u)
+    cx = cx + pan * ue
+    if k == len(SHOTS) - 1:
         e = 1 - (1 - min(u * 3.0, 1)) ** 3
-        z = z * (1 + 0.25 * (1 - e) + 0.04 * u)
-    elif k == 1:  # punch: ease-out from tighter
+        z = z * (1 + 0.25 * (1 - e) + dz * u)
+    elif k == 1:
         e = 1 - (1 - min(u * 1.6, 1)) ** 3
-        z = z * (1 + 0.12 * (1 - e))
+        z = z * (1 + 0.10 * (1 - e) + dz * u)
     else:
-        z = z * (1 + dz * u)
+        z = z * (1 + dz * ue)
     return k, cx, cy, z, rot
 def mouse2(t):
     return 215 + 16 * np.sin(t * 0.9 + 0.4) + 7 * np.sin(t * 2.1), 20 + 8 * np.sin(t * 0.6 + 1.3) + 3 * np.sin(t * 2.5)
@@ -107,8 +109,8 @@ for j in range(F0, F1 + 1):
     if t < DROP:
         s = bad
     else:
-        k = min(220, int(round((t - DROP) * 24)) + 1)
-        s = cv2.imread(DK + f'site/f{k:04d}.jpg').astype(np.float32) / 255
+        k = min(175, int(round((t - DROP) * 24)) + 1)
+        s = cv2.imread(DK + f'site2/f{k:04d}.jpg').astype(np.float32) / 255
     sh, sw = s.shape[:2]
     mx = np.broadcast_to(uuS[None] * (sw - 1), (HS, WS)).astype(np.float32)
     scr = cv2.remap(s, mx, vvS * (sh - 1), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
@@ -129,9 +131,9 @@ for j in range(F0, F1 + 1):
     out = 1 - (1 - out) * (1 - bl1) * (1 - bl2)
     # camera
     k, cx, cy, z, rot = shot_at(t)
-    sx = 7 * np.sin(t * 0.83 + 1) + 4 * np.sin(t * 1.9 + 2) + 2 * np.sin(t * 4.1)
-    sy = 6 * np.sin(t * 0.71 + 3) + 3 * np.sin(t * 2.3 + 1) + 2 * np.sin(t * 3.7 + 4)
-    rr = rot + 0.3 * np.sin(t * 0.6 + 0.5) + 0.1 * np.sin(t * 1.7)
+    sx = 4 * np.sin(t * 0.83 + 1) + 4 * np.sin(t * 1.9 + 2) + 2 * np.sin(t * 4.1)
+    sy = 4 * np.sin(t * 0.71 + 3) + 3 * np.sin(t * 2.3 + 1) + 2 * np.sin(t * 3.7 + 4)
+    rr = rot + 0.15 * np.sin(t * 0.6 + 0.5) + 0.05 * np.sin(t * 1.7)
     A = cv2.getRotationMatrix2D((cx * S, cy * S), rr, z / S)
     A[0, 2] += 540 - cx * S + sx; A[1, 2] += 960 - cy * S + sy
     out = cv2.warpAffine(out, A, (1080, 1920), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
@@ -142,11 +144,11 @@ for j in range(F0, F1 + 1):
         out = out + (1 - out) * 0.55 * fl
     # captions
     over(out, TW, 1270, np.clip(min((t - 0.3) / 0.25, (DROP - 0.02 - t) / 0.08), 0, 1))
-    ah = np.clip(min((t - DROP) / 0.06, (BEATS[2] - t) / 0.1), 0, 1)
+    ah = np.clip(min((t - DROP) / 0.06, (BEATS[1] - t) / 0.08), 0, 1)
     if ah > 0:
         prof = np.exp(-((np.arange(1920) - 1730) / 170.0) ** 2).astype(np.float32)[:, None, None]
         out = out * (1 - 0.5 * ah * prof)
-    over(out, TH, 1560, np.clip(min((t - DROP) / 0.06, (BEATS[2] - t) / 0.1), 0, 1))
+    over(out, TH, 1560, np.clip(min((t - DROP) / 0.06, (BEATS[1] - t) / 0.08), 0, 1))
     over(out, TE, 1180, np.clip((t - BEATS[-1]) / 0.12, 0, 1))
     n = cv2.GaussianBlur(rng.normal(0, 0.014, (1920, 1080)).astype(np.float32), (0, 0), 0.8)
     out = np.clip(out + n[..., None], 0, 1)
