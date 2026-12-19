@@ -65,35 +65,19 @@ TE = cv2.imread(DK + 't_end.png', cv2.IMREAD_UNCHANGED)
 DROP = 6.80
 BEATS = [6.80, 7.34, 7.87, 8.41, 8.93, 9.48, 10.01, 10.54, 11.44]
 # shots: (cx, cy, zoom, rot, zoom drift) in 1080-plate coords
-SHOTS = [(560, 920, 1.08, 0, 0.04, 0),     # intro wide
-         (560, 860, 1.40, 0, 0.06, 0),      # drop: medium on screen
-         (600, 760, 2.10, 0, 0.05, 0),     # close top-center products
-         (360, 1180, 1.50, 0, 0.04, 30),    # low over keyboard
-         (420, 900, 1.60, 0, 0.04, 30),     # medium left
-         (560, 940, 1.12, 0, 0.05, 0),      # wide
-         (600, 845, 2.60, 0, 0.08, 0),      # tight on products
-         (800, 1120, 1.55, 0, 0.04, -25),   # right side + mouse tip
-         (560, 880, 1.45, 0, 0.10, 0),      # slow push through the pause
-         (560, 950, 1.06, 0, 0.04, 0)]      # end wide
-def shot_at(t):
+FRONT = (560, 920, 1.08)
+# per beat-segment: 'front' or angle plate + slow pan (px over the shot)
+PLAN = ['front', 'front', ('left', (-30, 0)), ('top', (0, 25)), ('right', (30, 0)), ('low', (-25, 0)),
+        'front', ('right', (-30, 0)), ('left', (30, 0)), 'front']
+def seg(t):
     k = 0
     for i, b_ in enumerate(BEATS):
         if t >= b_: k = i + 1
     t0 = 0 if k == 0 else BEATS[k - 1]
     t1 = BEATS[k] if k < len(BEATS) else 13.5
-    u = (t - t0) / (t1 - t0)
-    cx, cy, z, rot, dz, pan = SHOTS[k]
-    ue = u * u * (3 - 2 * u)
-    cx = cx + pan * ue
-    if k == len(SHOTS) - 1:
-        e = 1 - (1 - min(u * 3.0, 1)) ** 3
-        z = z * (1 + 0.25 * (1 - e) + dz * u)
-    elif k == 1:
-        e = 1 - (1 - min(u * 1.6, 1)) ** 3
-        z = z * (1 + 0.10 * (1 - e) + dz * u)
-    else:
-        z = z * (1 + dz * ue)
-    return k, cx, cy, z, rot
+    return k, (t - t0) / (t1 - t0)
+sys.path.insert(0, '../ang')
+import angles
 def mouse2(t):
     return 215 + 16 * np.sin(t * 0.9 + 0.4) + 7 * np.sin(t * 2.1), 20 + 8 * np.sin(t * 0.6 + 1.3) + 3 * np.sin(t * 2.5)
 def over(out, im, y0, a):
@@ -111,6 +95,13 @@ for j in range(F0, F1 + 1):
     else:
         k = min(175, int(round((t - DROP) * 24)) + 1)
         s = cv2.imread(DK + f'site2/f{k:04d}.jpg').astype(np.float32) / 255
+    kk, uk = seg(t)
+    if PLAN[kk] != 'front':
+        out = angles.render(PLAN[kk][0], s, t, uk, PLAN[kk][1])
+        n = cv2.GaussianBlur(rng.normal(0, 0.014, (1920, 1080)).astype(np.float32), (0, 0), 0.8)
+        out = np.clip(out + n[..., None], 0, 1)
+        cv2.imwrite(f'c2/{j:04d}.jpg', (out * 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 93])
+        continue
     sh, sw = s.shape[:2]
     mx = np.broadcast_to(uuS[None] * (sw - 1), (HS, WS)).astype(np.float32)
     scr = cv2.remap(s, mx, vvS * (sh - 1), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
@@ -129,26 +120,26 @@ for j in range(F0, F1 + 1):
     bl1 = cv2.resize(cv2.GaussianBlur(sm, (0, 0), 4.5), (WS, HS)) * 0.12
     bl2 = cv2.resize(cv2.GaussianBlur(sm, (0, 0), 22), (WS, HS)) * 0.10
     out = 1 - (1 - out) * (1 - bl1) * (1 - bl2)
-    # camera
-    k, cx, cy, z, rot = shot_at(t)
-    sx = 4 * np.sin(t * 0.83 + 1) + 4 * np.sin(t * 1.9 + 2) + 2 * np.sin(t * 4.1)
-    sy = 4 * np.sin(t * 0.71 + 3) + 3 * np.sin(t * 2.3 + 1) + 2 * np.sin(t * 3.7 + 4)
-    rr = rot + 0.15 * np.sin(t * 0.6 + 0.5) + 0.05 * np.sin(t * 1.7)
-    A = cv2.getRotationMatrix2D((cx * S, cy * S), rr, z / S)
+    k, u = seg(t)
+    sx = 4 * np.sin(t * 0.83 + 1) + 2 * np.sin(t * 1.9 + 2) + 1 * np.sin(t * 4.1)
+    sy = 4 * np.sin(t * 0.71 + 3) + 2 * np.sin(t * 2.3 + 1) + 1 * np.sin(t * 3.7 + 4)
+    cx, cy, z = FRONT
+    z = z * (1 + 0.02 * u)
+    A = cv2.getRotationMatrix2D((cx * S, cy * S), 0.12 * np.sin(t * 0.6 + 0.5), z / S)
     A[0, 2] += 540 - cx * S + sx; A[1, 2] += 960 - cy * S + sy
     out = cv2.warpAffine(out, A, (1080, 1920), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-    if k == len(SHOTS) - 1:  # end card: dim
-        u = np.clip((t - BEATS[-1]) / 0.25, 0, 1)
-        out = out * (1 - 0.55 * u)
+    if k == len(PLAN) - 1:  # end card: dim + flash on the big hit
+        uu_ = np.clip((t - BEATS[-1]) / 0.25, 0, 1)
+        out = out * (1 - 0.55 * uu_)
         fl = np.exp(-(t - BEATS[-1]) / 0.08)
         out = out + (1 - out) * 0.55 * fl
     # captions
     over(out, TW, 1270, np.clip(min((t - 0.3) / 0.25, (DROP - 0.02 - t) / 0.08), 0, 1))
     ah = np.clip(min((t - DROP) / 0.06, (BEATS[1] - t) / 0.08), 0, 1)
     if ah > 0:
-        prof = np.exp(-((np.arange(1920) - 1730) / 170.0) ** 2).astype(np.float32)[:, None, None]
+        prof = np.exp(-((np.arange(1920) - 1440) / 170.0) ** 2).astype(np.float32)[:, None, None]
         out = out * (1 - 0.5 * ah * prof)
-    over(out, TH, 1560, np.clip(min((t - DROP) / 0.06, (BEATS[1] - t) / 0.08), 0, 1))
+    over(out, TH, 1270, np.clip(min((t - DROP) / 0.06, (BEATS[1] - t) / 0.08), 0, 1))
     over(out, TE, 1180, np.clip((t - BEATS[-1]) / 0.12, 0, 1))
     n = cv2.GaussianBlur(rng.normal(0, 0.014, (1920, 1080)).astype(np.float32), (0, 0), 0.8)
     out = np.clip(out + n[..., None], 0, 1)
