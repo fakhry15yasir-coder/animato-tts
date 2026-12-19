@@ -51,3 +51,42 @@ if __name__ == '__main__':
     s = cv2.imread(DK + 'site2/f0060.jpg').astype(np.float32) / 255
     ims = [cv2.resize(render(n, s, 8.0, 0.5, (0, 0)), (288, 512)) for n in PL]
     cv2.imwrite('test.jpg', (np.hstack(ims) * 255).astype(np.uint8))
+
+# ---- close framing on the screen, rendered at 2x for sharpness ----
+S2 = 2
+_CACHE = {}
+def _hi(name):
+    if name in _CACHE: return _CACHE[name]
+    d = PL[name]
+    W2, H2 = 1080 * S2, 1920 * S2
+    xs = (np.arange(W2, dtype=np.float32) + 0.5) / S2 - 0.5
+    uu2 = np.interp(xs, np.arange(1080), d['uu']).astype(np.float32)
+    vv2 = cv2.resize(d['vv'], (W2, H2), interpolation=cv2.INTER_LINEAR)
+    a2 = cv2.resize(d['alpha'][..., 0], (W2, H2), interpolation=cv2.INTER_LINEAR)[..., None]
+    b2 = cv2.resize(d['base'], (W2, H2), interpolation=cv2.INTER_CUBIC)
+    _CACHE[name] = (uu2, vv2, a2, b2)
+    return _CACHE[name]
+def render_close(name, s, t, u, crop, pan):
+    uu2, vv2, a2, b2 = _hi(name)
+    cx, cy, cw = crop            # in 1080-plate coords; cw = crop width
+    ue = u * u * (3 - 2 * u)
+    cx = cx + pan[0] * (ue - 0.5) + 3 * np.sin(t * 0.83 + 1)
+    cy = cy + pan[1] * (ue - 0.5) + 3 * np.sin(t * 0.71 + 3)
+    ch = cw * 16 / 9
+    x0, y0 = int((cx - cw / 2) * S2), int((cy - ch / 2) * S2)
+    w, h = int(cw * S2), int(ch * S2)
+    x0 = max(0, min(x0, 1080 * S2 - w)); y0 = max(0, min(y0, 1920 * S2 - h))
+    sl = (slice(y0, y0 + h), slice(x0, x0 + w))
+    sh, sw = s.shape[:2]
+    mx = np.broadcast_to(uu2[None, x0:x0 + w] * (sw - 1), (h, w)).astype(np.float32)
+    my = (vv2[sl] * (sh - 1)).astype(np.float32)
+    scr = cv2.remap(s, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    scr = scr * 0.95 + 0.015
+    a = a2[sl]; out = b2[sl] * (1 - a) + scr * a
+    sm = cv2.resize(scr * a, (w // 8, h // 8), interpolation=cv2.INTER_AREA)
+    bl = cv2.resize(cv2.GaussianBlur(sm, (0, 0), 4), (w, h)) * 0.12
+    out = 1 - (1 - out) * (1 - bl)
+    out = cv2.resize(out, (1080, 1920), interpolation=cv2.INTER_AREA)
+    yy, xx = np.mgrid[0:1920, 0:1080].astype(np.float32)
+    vig = 1 - 0.35 * (((xx - 540) / 700) ** 2 + ((yy - 960) / 1150) ** 2)
+    return out * np.clip(vig, 0.5, 1)[..., None]
