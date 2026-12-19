@@ -52,14 +52,14 @@ def mouse_off(j, t):
     # rest position: pushed right so only part of the mouse is in frame
     rx, ry = 215.0, 20.0
     if j <= NI:
-        cx, cy = CUR[j - 1]
+        cx, cy = CUR[isrc(j) - 1]
         dx, dy = (cx - 800) * 0.06, (cy - 330) * 0.07
         w = 1.0
     else:
         tr = t - NI / 24
         dx = 14 * np.sin(tr * 0.7 + 0.4) + 6 * np.sin(tr * 1.9)
         dy = 8 * np.sin(tr * 0.55 + 1.3) + 3 * np.sin(tr * 2.3)
-        cx, cy = CUR[NI - 1]
+        cx, cy = CUR[NIS - 1]
         ex, ey = (cx - 800) * 0.06, (cy - 330) * 0.07
         w = np.clip(1 - tr / 1.2, 0, 1); w = w * w * (3 - 2 * w)
         dx, dy = ex * w + dx * (1 - w), ey * w + dy * (1 - w)
@@ -69,14 +69,17 @@ yy = np.arange(1920, dtype=np.float32)[:, None]
 vv = (yy - T[None]) / (B - T)[None]
 txt = cv2.imread('../bl3d/out3/text.png', cv2.IMREAD_UNCHANGED)
 N = 497
-NI = 274
+NIS = 274
+NI = 160
+def isrc(j):
+    return min(NIS, max(1, round((j - 1) * (NIS - 1) / (NI - 1)) + 1))
 pov = cv2.imread('../intro/pov.png', cv2.IMREAD_UNCHANGED)
 F0, F1 = int(sys.argv[1]), int(sys.argv[2])
 os.makedirs('c', exist_ok=True)
 rng = np.random.default_rng(F0)
 for j in range(F0, F1 + 1):
     if j <= NI:
-        s = cv2.imread(f'../intro/ff/f{j:04d}.jpg').astype(np.float32) / 255
+        s = cv2.imread(f'../intro/ff/f{isrc(j):04d}.jpg').astype(np.float32) / 255
     else:
         jj = j - NI
         si = min(500, max(1, round((jj - 1) * 500 / N) + 1))
@@ -121,7 +124,7 @@ for j in range(F0, F1 + 1):
     sx = 9 * np.sin(t * 0.83 + 1) + 5 * np.sin(t * 1.9 + 2) + 2 * np.sin(t * 4.1)
     sy = 8 * np.sin(t * 0.71 + 3) + 4 * np.sin(t * 2.3 + 1) + 2 * np.sin(t * 3.7 + 4)
     rot = 0.35 * np.sin(t * 0.6 + 0.5) + 0.12 * np.sin(t * 1.7)
-    scl = 1.045 + 0.02 * (t / 32.1)
+    scl = 1.045 + 0.02 * (t / 27.4)
     A = cv2.getRotationMatrix2D((540, 960), rot, scl); A[0, 2] += sx - SH; A[1, 2] += sy
     out = cv2.warpAffine(out, A, (1080, 1920), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     n = cv2.GaussianBlur(rng.normal(0, 0.014, (1920, 1080)).astype(np.float32), (0, 0), 0.8)
