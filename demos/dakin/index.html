@@ -1,30 +1,402 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>داكن | Dakin Chocolate, شوكولاتة يدوية</title>
-<meta name="description" content="داكن: شوكولاتة يدوية من حبة الكاكاو للقطعة، بنكهات التمر والهيل والزعفران. علب هدايا وتوزيعات.">
-<meta property="og:title" content="داكن | Dakin Chocolate, شوكولاتة يدوية">
-<meta property="og:description" content="داكن: شوكولاتة يدوية من حبة الكاكاو للقطعة، بنكهات التمر والهيل والزعفران. علب هدايا وتوزيعات.">
-<meta property="og:image" content="assets/v1.webp">
-<meta name="theme-color" content="#1b100b">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>داكن | ألواح شوكولاتة يدوية من دبي</title>
+<meta name="description" content="داكن: ألواح شوكولاتة يدوية من دبي بخمس نكهات. سوّ علبتك من ثلاث ألواح واطلب على واتساب.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c98a55'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%231b100b'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rakkas&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="video" href="assets/v1.mp4">
+<meta property="og:title" content="داكن | ألواح شوكولاتة يدوية">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233a2318'/%3E%3Cpath d='M18 16h28v32H18z' fill='%23c7a184'/%3E%3Cpath d='M18 27h28M18 38h28M32 16v32' stroke='%233a2318' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-html,body{background:#1b100b}
-:root{--bg:#1b100b;--bg2:#22150e;--ink:#f3e3d3;--mut:#b39a85;--line:#3a281d;--card:#24170f;--acc:#c98a55;--on-acc:#1b100b;--fh:"Rakkas";--fb:"Readex Pro";--fhw:400;--ko-bg:#1b100b;--ko-fg:#fff;--ko-mode:multiply;--ko-cap:#fff}
+:root{--bg:#c7a184;--ink:#1a1210;--paper:#efe7e1;--night:#17120f;--ease:cubic-bezier(.22,1,.36,1);--fh:"Rubik",sans-serif;--fb:"IBM Plex Sans Arabic",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);transition:background .9s var(--ease)}
+body{font:16px/1.6 var(--fb);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+.skip{position:absolute;right:12px;top:-60px;background:#000;color:#fff;padding:10px 14px;border-radius:10px;z-index:200}.skip:focus{top:12px}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.h{font-family:var(--fh);font-weight:900;line-height:1.02;margin:0;letter-spacing:-.01em}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+.mono{font:500 12px/1.6 var(--fb);letter-spacing:.02em;opacity:.7}
 
+/* header */
+.hd{position:fixed;top:12px;inset-inline:12px;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font:800 18px var(--fh)}
+.logo i{width:32px;height:32px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.logo i svg{width:16px;height:16px;fill:var(--bg);transition:fill .9s}
+.pill{display:none;gap:2px;padding:4px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);background:color-mix(in srgb,#fff 18%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.pill a{padding:7px 14px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none;transition:background .3s,color .3s}
+.pill a.on{background:#fff;color:#111}
+.hr{display:flex;gap:8px;align-items:center}
+.chip{height:38px;padding:0 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);background:transparent;font-size:13px;font-weight:600;display:none;align-items:center}
+.cart{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);background:color-mix(in srgb,#fff 25%,transparent);display:grid;place-items:center}
+.cart svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+.cart b{position:absolute;top:-4px;left:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--ink);color:#fff;font:700 11px/20px var(--fb);text-align:center;transform:scale(0);transition:transform .4s var(--ease)}
+.cart b.on{transform:scale(1)}
+.cta{height:40px;padding:0 16px;border-radius:999px;background:var(--ink);color:#fff;border:0;font-weight:600;font-size:14px;display:inline-flex;align-items:center;text-decoration:none}
+@media(min-width:860px){.pill{display:flex;position:absolute;left:50%;transform:translateX(-50%)}.chip{display:inline-flex}.hd{inset-inline:24px;top:16px}}
+
+/* wrapper (the chocolate bar pack) */
+.bar{--c:#3a2318;--t:#f3e3d3;position:relative;width:var(--w,120px);aspect-ratio:.56;color:var(--t);filter:drop-shadow(0 18px 22px rgba(40,20,10,.28))}
+.bar .bd{position:absolute;inset:7% 0;border-radius:4px;background:linear-gradient(100deg,rgba(255,255,255,.0) 8%,rgba(255,255,255,.28) 22%,rgba(255,255,255,0) 34%,rgba(0,0,0,.1) 60%,rgba(255,255,255,.16) 78%,rgba(0,0,0,.14) 100%),var(--c);display:flex;flex-direction:column;align-items:center;padding:9% 8% 7%;text-align:center;overflow:hidden}
+.bar::before,.bar::after{content:"";position:absolute;inset-inline:0;height:8.5%;background:linear-gradient(90deg,rgba(0,0,0,.12),rgba(255,255,255,.25),rgba(0,0,0,.12)),var(--c);-webkit-mask:repeating-linear-gradient(90deg,#000 0 3px,rgba(0,0,0,.55) 3px 6px);mask:repeating-linear-gradient(90deg,#000 0 3px,rgba(0,0,0,.55) 3px 6px)}
+.bar::before{top:0;border-radius:3px 3px 0 0}.bar::after{bottom:0;border-radius:0 0 3px 3px}
+.bar .br{font:800 calc(var(--w,120px)*.13) var(--fh);letter-spacing:.02em}
+.bar .fn{font:800 calc(var(--w,120px)*.1)/1.1 var(--fh);margin-top:3%;min-height:2.2em;display:flex;align-items:center}
+.bar .ph{width:78%;aspect-ratio:1;border-radius:50%;overflow:hidden;margin:6% 0;box-shadow:0 0 0 calc(var(--w,120px)*.02) rgba(255,255,255,.35),inset 0 0 0 1px rgba(0,0,0,.2)}
+.bar .ph img{width:100%;height:100%;object-fit:cover}
+.bar .sm{font:600 calc(var(--w,120px)*.065) var(--fb);opacity:.85;margin-top:auto;line-height:1.3}
+
+/* hero arc */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden}
+.arc{position:absolute;inset:0;top:12svh;height:52svh}
+.arc .bar{position:absolute;left:50%;top:50%;--w:clamp(92px,26vw,190px);transition:transform 1s var(--ease),opacity .8s,filter .8s;will-change:transform}
+.hname{position:absolute;inset-inline:0;bottom:15svh;text-align:center;padding:0 16px}
+.hname .h{font-size:clamp(46px,13vw,150px);display:inline-block}
+.hname .h span{display:inline-block;animation:up .9s var(--ease) both}
+@keyframes up{from{transform:translateY(60%);opacity:0;filter:blur(6px)}}
+.hsub{position:absolute;inset-inline:0;bottom:calc(15svh - 44px);text-align:center;font-weight:500;font-size:15px;padding:0 20px}
+.bign{position:absolute;bottom:4svh;left:16px;font:900 clamp(80px,22vw,220px)/1 var(--fh);color:transparent;-webkit-text-stroke:2px color-mix(in srgb,#fff 70%,transparent);pointer-events:none}
+.hnav{position:absolute;bottom:5svh;right:16px;display:flex;gap:10px;align-items:center}
+.rb{width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#111;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.rb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.auto{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;background:none;border:0;opacity:.75}
+.auto i{width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center}
+.auto svg{width:9px;height:9px;fill:currentColor}
+.dots{position:absolute;top:calc(12svh + 52svh + 6px);inset-inline:0;display:flex;justify-content:center;gap:6px}
+.dots button{width:8px;height:8px;border-radius:4px;border:0;padding:0;background:color-mix(in srgb,var(--ink) 30%,transparent);transition:width .5s var(--ease),background .5s}
+.dots button.on{width:28px;background:var(--ink)}
+.dots button::before{content:"";display:block;width:44px;height:44px;margin:-18px -18px}
+.bits{position:absolute;inset:0;pointer-events:none}
+.bits svg{position:absolute;width:var(--s,40px);height:auto;animation:fl var(--d,7s) ease-in-out infinite alternate;filter:drop-shadow(0 10px 10px rgba(40,20,10,.25))}
+@keyframes fl{to{transform:translate(var(--x,10px),var(--y,-22px)) rotate(var(--r,25deg))}}
+
+/* inside */
+.ins{position:relative;min-height:100svh;padding:110px 0 80px;overflow:hidden}
+.ins .wrap{display:grid;gap:28px;align-items:center}
+.ins h2{font-size:clamp(40px,10vw,84px);color:#fff}
+.ins .lead{font-size:17px;max-width:30ch;margin:14px 0 0}
+.stage{position:relative;height:min(78vw,520px);display:grid;place-items:center}
+.stage .ghost{position:absolute;font:900 min(70vw,460px)/1 var(--fh);color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.75)}
+.stage .bar{--w:min(46vw,290px);transform:rotate(calc(-14deg + var(--sp,0)*18deg)) translateY(calc(var(--sp,0)*-30px));transition:transform .2s linear}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.feat div{display:flex;gap:10px;align-items:center;font-weight:600;font-size:14px}
+.feat i{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);display:grid;place-items:center;background:rgba(255,255,255,.18)}
+.feat svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.7}
+@media(min-width:960px){.ins .wrap{grid-template-columns:1fr 1.2fr .8fr}.feat{grid-template-columns:1fr}}
+
+/* shop */
+.shop{background:var(--paper);color:#1a1210;padding:90px 0 100px}
+.gh{display:grid;gap:14px;margin-bottom:34px}
+.gh .h{font-size:clamp(56px,16vw,170px)}
+.gh .h span{display:inline-block;clip-path:inset(0 0 100% 0);transform:translateY(40%);transition:clip-path 1s var(--ease),transform 1s var(--ease)}
+.gh.in .h span{clip-path:inset(0 0 -10% 0);transform:none}
+.gh .h span:nth-child(2){transition-delay:.12s}
+.gh p{max-width:34ch;color:#5c4d44;margin:0}
+@media(min-width:900px){.gh{grid-template-columns:1fr auto;align-items:end}}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:900px){.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}}
+.pc{border-radius:22px;padding:22px 14px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--pb);opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.pc.in{opacity:1;transform:none}
+.pc .bar{--w:min(30vw,150px);transition:transform .6s var(--ease)}
+.pc:hover .bar{transform:rotate(-6deg) translateY(-6px)}
+.pc h3{font:800 17px/1.2 var(--fh);margin:6px 0 0;text-align:center}
+.pc p{margin:0;font-size:13px;color:#3d2f28;text-align:center}
+.pc .row{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:auto;padding-top:6px}
+.pr{font:800 18px var(--fh)}.pr small{font:500 12px var(--fb);margin-inline-start:3px}
+.add{width:44px;height:44px;border-radius:50%;border:0;background:#1a1210;color:#fff;display:grid;place-items:center;transition:transform .3s var(--ease)}
+.add:active{transform:scale(.92)}
+.add svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2}
+
+/* pack builder */
+.pack{background:var(--night);color:#f4ece6;padding:100px 0;overflow:hidden}
+.pack .wrap{display:grid;gap:36px;align-items:center}
+.pack h2{font-size:clamp(40px,10.5vw,86px)}
+.pack h2 em{font-style:normal;display:inline-grid;place-items:center;width:1.05em;height:1.05em;border-radius:.18em;background:#f4ece6;color:var(--night);margin-inline-end:.12em}
+.picks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:28px}
+.pk{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;font:700 11px/1.25 var(--fb);color:#f4ece6;text-align:center}
+.pk .tb{width:100%;aspect-ratio:1;border-radius:14px;background:var(--pb);display:grid;place-items:center;transition:transform .3s var(--ease),box-shadow .3s}
+.pk .tb .bar{--w:34%;filter:none}
+.pk .rd{width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);display:grid;place-items:center;font-size:11px}
+.pk.on .rd{background:#f4ece6;color:var(--night);border-color:#f4ece6}
+.pk:active .tb{transform:scale(.95)}
+.pgo{margin-top:26px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pgo .btn{height:52px;padding:0 22px;border-radius:999px;border:0;background:#9fbfb3;color:#0f1512;font-weight:700;font-size:16px;display:inline-flex;gap:10px;align-items:center;transition:opacity .3s,transform .3s var(--ease)}
+.pgo .btn[disabled]{opacity:.45;cursor:not-allowed}
+.pgo .btn small{opacity:.7;font-weight:500}
+.pgo .msg{font-size:14px;opacity:.75}
+.orb{position:relative;width:min(84vw,460px);aspect-ratio:1;margin-inline:auto;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(159,191,179,.55),rgba(159,191,179,.12) 45%,transparent 70%)}
+.slot{position:absolute;width:30%;aspect-ratio:.7;display:grid;place-items:center;transform:translate(-50%,-50%)}
+.slot:nth-child(1){left:50%;top:27%}.slot:nth-child(2){left:25%;top:70%}.slot:nth-child(3){left:75%;top:70%}
+.slot .x{width:40px;height:40px;border-radius:50%;background:#1f1a17;border:1.5px solid rgba(255,255,255,.7);display:grid;place-items:center}
+.slot .x svg{width:14px;height:14px;stroke:#fff;stroke-width:2}
+.slot .bar{--w:74%;animation:pop .7s var(--ease) both}
+@keyframes pop{from{transform:translateY(-120px) rotate(-30deg) scale(.6);opacity:0}}
+.slot button{border:0;background:none;padding:0;width:100%;display:grid;place-items:center}
+@media(min-width:960px){.pack .wrap{grid-template-columns:1fr 1fr}}
+
+/* reviews, faq, visit */
+.sec{padding:90px 0;background:var(--paper);color:#1a1210}
+.sec .h2{font:900 clamp(34px,8vw,64px)/1.05 var(--fh);margin:0 0 28px}
+.rv{display:grid;gap:12px}
+@media(min-width:900px){.rv{grid-template-columns:repeat(3,1fr)}}
+.rc{margin:0;background:#fff;border-radius:20px;padding:22px}
+.rc q{display:block;font-size:17px;line-height:1.6;quotes:none}
+.rc figcaption{margin-top:14px;font-size:14px;color:#6b5a50}
+.note{font-size:13px;color:#7a6a60;margin:14px 0 0}
+.fq details{border-top:1px solid #d9cec6;padding:4px 0}
+.fq details:last-child{border-bottom:1px solid #d9cec6}
+.fq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:16px 0;font:700 18px var(--fh);min-height:44px}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary i{flex:none;width:32px;height:32px;border-radius:50%;background:#1a1210;color:#fff;display:grid;place-items:center;transition:transform .4s var(--ease)}
+.fq details[open] summary i{transform:rotate(45deg)}
+.fq summary svg{width:14px;height:14px;stroke:currentColor;stroke-width:2.2}
+.fq p{margin:0 0 18px;color:#4d3f37;max-width:60ch}
+.visit{background:var(--bg);padding:90px 0 120px;transition:background .9s}
+.vc{border-radius:30px;background:var(--ink);color:#f4ece6;padding:clamp(28px,6vw,64px);display:grid;gap:24px}
+.vc .h{font-size:clamp(40px,10vw,90px)}
+.vc p{margin:0;max-width:40ch;opacity:.8}
+.vc .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;border-top:1px solid rgba(255,255,255,.15);padding-top:20px;font-size:14px}
+.vc .info b{display:block;opacity:.6;font-weight:500;margin-bottom:2px}
+.wa{height:54px;padding:0 24px;border-radius:999px;background:#f4ece6;color:#1a1210;font-weight:700;display:inline-flex;align-items:center;gap:10px;text-decoration:none;width:max-content}
+.wa svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+.ftr{background:var(--night);color:#cfc3ba;padding:40px 0 110px;font-size:13px}
+.ftr .big{font:900 clamp(80px,26vw,300px)/.9 var(--fh);color:#f4ece6;margin-bottom:20px}
+.ftr .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+/* drawer */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .4s;z-index:80}
+.ov.on{opacity:1;pointer-events:auto}
+.dw{position:fixed;z-index:90;inset-inline:0;bottom:0;max-height:86svh;background:#fff;color:#1a1210;border-radius:26px 26px 0 0;transform:translateY(105%);transition:transform .5s var(--ease);display:flex;flex-direction:column}
+.dw.on{transform:none}
+@media(min-width:760px){.dw{inset-inline:auto 0;left:auto;top:0;bottom:0;width:420px;max-height:none;border-radius:0;transform:translateX(105%)}}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid #eee}
+.dh h3{margin:0;font:800 22px var(--fh)}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid #e5ddd7;background:#fff;display:grid;place-items:center}
+.ib svg{width:16px;height:16px;stroke:currentColor;stroke-width:2}
+.db{overflow:auto;padding:8px 20px;flex:1}
+.li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #f1ebe6}
+.li .tb{flex:none;width:58px;height:58px;border-radius:12px;background:var(--pb);display:grid;place-items:center}
+.li .tb .bar{--w:24px;filter:none}
+.li .t{flex:1}.li h4{margin:0;font:700 15px var(--fh)}.li p{margin:2px 0 0;font-size:13px;color:#7a6a60}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:34px;height:34px;border-radius:50%;border:1px solid #e5ddd7;background:#fff;font-weight:700}
+.qty button::after{content:"";position:absolute}
+.df{padding:16px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid #eee;display:grid;gap:12px}
+.tot{display:flex;justify-content:space-between;font:800 18px var(--fh)}
+.go{height:54px;border-radius:999px;border:0;background:#1a1210;color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+.go svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+.empty{text-align:center;padding:40px 0;color:#7a6a60}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,30px);background:#1a1210;color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transition:opacity .4s,transform .5s var(--ease);z-index:100;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.mbar{position:fixed;bottom:12px;inset-inline:12px;z-index:40;display:flex;gap:8px;transform:translateY(140%);transition:transform .5s var(--ease)}
+.mbar.on{transform:none}
+.mbar a{flex:1;height:52px;border-radius:999px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.mbar a.w{flex:none;width:52px;background:#fff;color:#1a1210}
+.mbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+@media(min-width:860px){.mbar{display:none}}
+html.dark .hd{--ink:#f4ece6}html.dark .logo i svg{fill:#17120f}html.dark .pill a.on{background:#f4ece6}html.dark .cta{color:#17120f}html.dark .cart b{color:#17120f}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.gh .h span{clip-path:none;transform:none}.pc{opacity:1;transform:none}}
 </style>
-<link rel="stylesheet" href="../kit/kit.css">
 </head>
 <body>
-<script>window.SITE={"slug": "dakin", "ar": "داكن", "en": "Dakin Chocolate", "kind": "شوكولاتة يدوية", "area": "دبي، جميرا", "mode": "shop", "desc": "داكن: شوكولاتة يدوية من حبة الكاكاو للقطعة، بنكهات التمر والهيل والزعفران. علب هدايا وتوزيعات.", "hero": {"v": "frame", "eb": "شوكولاتة يدوية من دبي", "h": "شوكولاتة تذوب على مهلها", "p": "نحمص الكاكاو بأنفسنا ونخلطه مع تمر خلاص وهيل وزعفران. كل علبة تنسوى بنفس اليوم.", "cta": "اختر علبتك", "chips": ["كاكاو ٧٠٪", "بدون مواد حافظة", "تغليف هدايا"]}, "marquee": ["تمر وكراميل", "هيل وقهوة", "زعفران وفستق", "بندق محمص", "داكن ٨٥٪", "علب توزيعات"], "story": {"nav": "الصنعة", "eb": "من الحبة للقطعة", "h": "الطعم يبدأ من الحمص", "steps": [["نحمص الحبوب", "كاكاو من بيرو وغانا نحمصه على دفعات صغيرة عشان نطلع النكهة اللي نبيها.", 2, "50% 50%"], ["نذيبها ونضبطها", "نذوبها ونبردها على درجات محسوبة، هذا اللي يعطي القطعة اللمعة والطقة.", 6, "50% 50%"], ["نحشيها باليد", "تمر وفستق وزعفران، كل حشوة نسويها بنفس اليوم.", 3, "50% 50%"]]}, "cat": {"nav": "الشوكولاتة", "eb": "المتجر", "h": "علب وقطع", "p": "كل العلب تقدر تضيف لها بطاقة باسمك.", "tabs": ["علب", "ألواح", "توزيعات"], "items": [{"n": "علبة المجلس ١٦ قطعة", "d": "أربع نكهات خليجية", "p": 145, "i": 2, "c": "علب", "b": "الأكثر طلباً"}, {"n": "علبة الهيل ٩ قطع", "d": "هيل وقهوة عربية", "p": 95, "i": 4, "c": "علب", "pos": "40% 50%"}, {"n": "لوح داكن ٨٥٪", "d": "٨٠ غرام، ملح بحري", "p": 38, "i": 3, "c": "ألواح"}, {"n": "لوح تمر وكراميل", "d": "بالحليب ٤٥٪", "p": 36, "i": 6, "c": "ألواح", "pos": "60% 40%"}, {"n": "فراولة مغطسة", "d": "١٢ حبة، بنفس اليوم", "p": 89, "i": 6, "c": "علب", "z": 1.2}, {"n": "توزيعات مولود", "d": "من ٢٥ علبة صغيرة باسمكم", "p": 12, "i": 5, "c": "توزيعات", "u": "للعلبة", "b": "طلب خاص"}, {"n": "صندوق العيد ٣٦ قطعة", "d": "صندوق خشب فاخر", "p": 320, "i": 5, "c": "علب", "pos": "30% 50%", "z": 1.3}, {"n": "كرات بندق", "d": "٢٠٠ غرام، بالحليب", "p": 55, "i": 4, "c": "ألواح", "pos": "70% 50%", "z": 1.3}]}, "tag": "الشوكولاتة الزينة ما تحتاج *سكر* زيادة. تحتاج *وقت*.", "band": {"h": "صغار بالكمية، كبار بالطعم", "facts": [["٧٠٪", "كاكاو في الأساس"], ["٤٨ ساعة", "من الحمص للعلبة"], ["٢٢", "نكهة بالسنة"]]}, "gal": {"nav": "المعرض", "h": "تفاصيل تنشاف", "imgs": [5, 6, 1, 3, 4], "caps": ["الصندوق", "المغطس", "الشوكولاتة السايلة", "الألواح", "الكرات"]}, "rev": [["أحلى هدية وصلت لأهلي، الكل سأل عن المحل.", "لطيفة", "دبي"], ["الهيل والقهوة طعم ما تحصله بمكان ثاني.", "خالد", "أبوظبي"], ["سووا لنا توزيعات مولود بالاسم وطلعت مرتبة جداً.", "أمل", "العين"]], "faq": [["كم تقعد الشوكولاتة؟", "أسبوعين في مكان بارد، وشهر بالثلاجة."], ["توصلون والجو حار؟", "نوصل بسيارات مبردة وبأكياس ثلج داخل الإمارات."], ["تسوون توزيعات بالاسم؟", "إيه، من ٢٥ علبة، ونحتاج ٥ أيام."], ["في خيارات بدون سكر؟", "عندنا لوح ٨٥٪ وعلبة محلاة بالتمر."]], "ship": "التوصيل بسيارة مبردة داخل الإمارات.", "cta": {"i": 2, "h": "ذوق قبل ما تطلب", "p": "تعال المحل في جميرا وجرب كل النكهات، والقهوة علينا.", "btn": "اسألنا عن التوزيعات", "info": [["المكان", "جميرا ١، دبي"], ["الدوام", "١٠ ص إلى ١١ م"], ["التوصيل", "نفس اليوم في دبي"]]}};</script>
-<script src="../kit/kit.js" defer></script>
-<noscript><p style="padding:40px">داكن | Dakin Chocolate, شوكولاتة يدوية. فعّل الجافاسكربت عشان تشوف الموقع.</p></noscript>
+<a class="skip" href="#shop">انتقل للمتجر</a>
+<header class="hd">
+ <a class="logo" href="#top" aria-label="داكن"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6z M6 9.3h12M6 14.6h12M12 4v16" stroke="#000" stroke-width="0"/><rect x="6" y="4" width="5" height="4.6" rx="1"/><rect x="13" y="4" width="5" height="4.6" rx="1"/><rect x="6" y="9.7" width="5" height="4.6" rx="1"/><rect x="13" y="9.7" width="5" height="4.6" rx="1"/><rect x="6" y="15.4" width="5" height="4.6" rx="1"/><rect x="13" y="15.4" width="5" height="4.6" rx="1"/></svg></i>داكن</a>
+ <nav class="pill" aria-label="الأقسام"><a href="#top" class="on">النكهات</a><a href="#inside">من جوا</a><a href="#shop">المتجر</a><a href="#pack">العلبة</a></nav>
+ <div class="hr"><span class="chip">٪ وفر بالعلبة</span><button class="cart" id="ob" type="button" aria-label="السلة"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="ct">٠</b></button><a class="cta" href="#pack">سوّ علبتك</a></div>
+</header>
+
+<main>
+<section class="hero" id="top" aria-label="نكهات داكن">
+ <div class="bits" id="bits" aria-hidden="true"></div>
+ <div class="arc" id="arc"></div>
+ <div class="dots" id="dots" role="tablist" aria-label="النكهات"></div>
+ <div class="hname" aria-live="polite"><h1 class="h" id="hn"></h1></div>
+ <p class="hsub" id="hs"></p>
+ <div class="bign" id="bn" aria-hidden="true"></div>
+ <div class="hnav"><button class="auto" id="auto" type="button" aria-pressed="true"><i><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></i>تلقائي</button><button class="rb" id="nx" type="button" aria-label="النكهة الجاية"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div>
+</section>
+
+<section class="ins" id="inside">
+ <div class="wrap">
+  <div><h2 class="h">كاكاو حقيقي،<br>أول شي</h2><p class="lead">نحمص حبوب الكاكاو بأنفسنا في جميرا، ونحلي بالتمر بدل السكر الأبيض. كل لوح ينصب بيدنا بنفس يوم طلبك.</p></div>
+  <div class="stage"><span class="ghost" id="gn">١</span><div id="big"></div></div>
+  <div class="feat">
+   <div><i><svg viewBox="0 0 24 24"><path d="M12 3c4 3 6 6 6 9a6 6 0 0 1-12 0c0-3 2-6 6-9Z"/><path d="M12 7v13"/></svg></i>كاكاو ٧٠٪ وفوق</div>
+   <div><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 12h8"/></svg></i>بدون مواد حافظة</div>
+   <div><i><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></i>محلى بالتمر</div>
+   <div><i><svg viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></svg></i>ينسوى بنفس اليوم</div>
+  </div>
+ </div>
+</section>
+
+<section class="shop" id="shop">
+ <div class="wrap">
+  <div class="gh" id="gh"><h2 class="h"><span>خذ</span> <span>لوحك</span></h2><p>خمس نكهات، نفس الكاكاو الزين. اختار المفضل عندك، أو جربهم كلهم.</p></div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section class="pack" id="pack">
+ <div class="wrap">
+  <div>
+   <h2 class="h">سوّ علبتك<br>من <em>٣</em> ألواح<br>ووفر ١٥ درهم</h2>
+   <div class="picks" id="picks"></div>
+   <div class="pgo"><button class="btn" id="pgo" type="button" disabled>اختار ٣ ألواح</button><span class="msg" id="pmsg">العلبة بـ ٩٩ درهم بدل ١١٤</span></div>
+  </div>
+  <div class="orb" id="orb"><div class="slot"></div><div class="slot"></div><div class="slot"></div></div>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="wrap">
+  <h2 class="h2">شو قالوا عنا</h2>
+  <div class="rv">
+   <figure class="rc"><q>لوح القهوة والهيل ما يتعوض، صار هدية ثابتة لأمي كل جمعة.</q><figcaption>شما، دبي</figcaption></figure>
+   <figure class="rc"><q>سويت علبة الثلاث وحطيت فيها الداكن مرتين، الطعم مركز ومو حالي زيادة.</q><figcaption>راشد، الشارقة</figcaption></figure>
+   <figure class="rc"><q>وصلت مبردة مع إن الجو كان حر، والتغليف يفتح النفس.</q><figcaption>لطيفة، أبوظبي</figcaption></figure>
+  </div>
+  <p class="note">آراء تجريبية لغرض العرض.</p>
+ </div>
+</section>
+
+<section class="sec" id="faq" style="padding-top:0">
+ <div class="wrap fq">
+  <h2 class="h2">أسئلة</h2>
+  <details open><summary>كم تقعد الشوكولاتة؟<i><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i></summary><p>أسبوعين في مكان بارد، وشهر بالثلاجة.</p></details>
+  <details><summary>توصلون والجو حار؟<i><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i></summary><p>نوصل بسيارات مبردة وبأكياس ثلج داخل الإمارات، ونفس اليوم في دبي.</p></details>
+  <details><summary>تسوون توزيعات بالاسم؟<i><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i></summary><p>إيه، من ٢٥ لوح بغلاف باسمكم، ونحتاج ٥ أيام.</p></details>
+  <details><summary>في خيار بدون سكر؟<i><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i></summary><p>لوح الداكن ٨٥٪ فيه سكر قليل جداً، وكل الألواح محلاة بالتمر.</p></details>
+ </div>
+</section>
+
+<section class="visit" id="visit">
+ <div class="wrap">
+  <div class="vc">
+   <h2 class="h">ذوق قبل<br>ما تطلب</h2>
+   <p>تعال المحل في جميرا وجرب كل النكهات، والقهوة علينا.</p>
+   <a class="wa" id="wa1" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20 11.6A8.4 8.4 0 0 1 7.6 19L4 20l1-3.5A8.4 8.4 0 1 1 20 11.6Z"/></svg>كلمنا على واتساب</a>
+   <div class="info"><div><b>المكان</b>جميرا ١، دبي</div><div><b>الدوام</b>١٠ ص إلى ١١ م</div><div><b>التوصيل</b>نفس اليوم في دبي</div></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="ftr"><div class="wrap"><div class="big">داكن</div><div class="row"><span>داكن · ألواح شوكولاتة يدوية · دبي</span><span>ديمو من تصميم <a id="wa2" href="#" target="_blank" rel="noopener">Fakhry Studio</a> · الأسماء والأسعار للعرض فقط</span></div></div></footer>
+
+<div class="mbar" id="mbar"><a href="#pack">سوّ علبتك</a><a class="w" id="wa3" href="#" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M20 11.6A8.4 8.4 0 0 1 7.6 19L4 20l1-3.5A8.4 8.4 0 1 1 20 11.6Z"/></svg></a></div>
+<div class="ov" id="ov"></div>
+<aside class="dw" id="dw" role="dialog" aria-modal="true" aria-labelledby="dwt" aria-hidden="true"><div class="dh"><h3 id="dwt">سلتك</h3><button class="ib" id="dwx" type="button" aria-label="سكر"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="db" id="dwb"></div><div class="df" id="dwf"></div></aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const WA='971588563303',D='٠١٢٣٤٥٦٧٨٩',ar=n=>String(n).replace(/\d/g,d=>D[d]),$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const F=[
+ {id:'d85',n:'داكن ٨٥٪',s:'مر وناعم، بملح بحري',c:'#3a2318',t:'#f1dcc8',bg:'#c7a184',pb:'#d9bda5',i:3,p:38},
+ {id:'bnd',n:'بندق بالحليب',s:'بندق محمص كامل',c:'#a8713f',t:'#fff3e4',bg:'#e0b88d',pb:'#ebcfb0',i:4,p:38},
+ {id:'frw',n:'فراولة وداكن',s:'قطع فراولة مجففة',c:'#d9718f',t:'#fff0f3',bg:'#f1b3c4',pb:'#f6cdd8',i:6,p:38},
+ {id:'qhw',n:'قهوة وهيل',s:'قهوة عربية وهيل',c:'#6f8f63',t:'#f2f7ec',bg:'#b6cda3',pb:'#cddcbf',i:2,p:38},
+ {id:'krm',n:'كراميل وتمر',s:'تمر خلاص وكراميل',c:'#d39a33',t:'#3a2410',bg:'#ecc77a',pb:'#f2d8a2',i:1,p:38}];
+const barH=(f,w)=>`<div class="bar" style="--c:${f.c};--t:${f.t}${w?';--w:'+w:''}"><div class="bd"><span class="br">داكن</span><span class="fn">${f.n}</span><span class="ph"><img src="assets/s${f.i}.webp" alt="" loading="lazy"></span><span class="sm">لوح يدوي<br>٨٠ غرام</span></div></div>`;
+const rt=document.documentElement;
+/* hero arc */
+const arc=$('#arc'),N=7;let cur=0;
+const slots=[];for(let k=0;k<N;k++){arc.insertAdjacentHTML('beforeend','<div></div>');}
+$('#dots').innerHTML=F.map((f,i)=>`<button type="button" role="tab" aria-label="${f.n}"></button>`).join('');
+function layout(){
+ const vw=innerWidth,step=Math.min(vw*.2,170);
+ [...arc.children].forEach((el,k)=>{
+  const off=k-3,fi=((cur+off)%F.length+F.length)%F.length;
+  if(el.dataset.f!==String(fi)){el.innerHTML=barH(F[fi]);el.dataset.f=fi}
+  const b=el.firstChild,a=Math.abs(off);
+  b.style.transform=`translate(calc(-50% + ${-off*step}px), calc(-50% + ${a*a*10}px)) rotate(${-off*7}deg) scale(${off?1-a*.1:1.35})`;
+  b.style.zIndex=10-a;b.style.opacity=a>2&&vw<600?.0:1;
+ });
+}
+const bits=[['chunk','8%','18%',44],['bean','86%','14%',38],['chunk','90%','62%',34],['bean','6%','70%',40],['leaf','74%','8%',30],['chunk','18%','6%',28]];
+const SV={chunk:'<svg viewBox="0 0 40 34"><path d="M3 9 22 2l15 9-3 18-19 4L3 24Z" fill="#4a2b1c"/><path d="M3 9 22 2l15 9-17 6Z" fill="#6b4029"/><path d="M20 17l17-6-3 18-19 4Z" fill="#3a2116"/></svg>',bean:'<svg viewBox="0 0 30 40"><ellipse cx="15" cy="20" rx="12" ry="18" fill="#7a4a2e"/><path d="M15 3c-5 6-5 28 0 34" stroke="#4d2c1a" stroke-width="2.5" fill="none"/></svg>',leaf:'<svg viewBox="0 0 30 40"><path d="M15 2C3 14 3 30 15 38 27 30 27 14 15 2Z" fill="#6f8f63"/><path d="M15 6v30" stroke="#4f6d45" stroke-width="2"/></svg>'};
+$('#bits').innerHTML=bits.map((b,i)=>`<span style="position:absolute;left:${b[1]};top:${b[2]}">${SV[b[0]].replace('<svg',`<svg style="--s:${b[3]}px;--d:${5+i}s;--x:${i%2?14:-12}px;--y:${-18-i*3}px;--r:${i%2?30:-28}deg"`)}</span>`).join('');
+function show(i){
+ cur=(i+F.length)%F.length;const f=F[cur];
+ rt.style.setProperty('--bg',f.bg);layout();
+ $('#hn').innerHTML=f.n.split(' ').map((w,k)=>`<span style="animation-delay:${k*90}ms">${w}</span>`).join(' ');
+ $('#hs').textContent=f.s+' · '+ar(f.p)+' درهم';
+ $('#bn').textContent=ar(cur+1);
+ $$('#dots button').forEach((d,k)=>{d.classList.toggle('on',k===cur);d.setAttribute('aria-selected',k===cur)});
+ $('#big').innerHTML=barH(f);$('#gn').textContent=ar(cur+1);
+}
+let auto=!RM,tm;
+function loop(){clearInterval(tm);if(auto)tm=setInterval(()=>show(cur+1),3400)}
+$('#nx').addEventListener('click',()=>{show(cur+1);loop()});
+$('#auto').addEventListener('click',e=>{auto=!auto;e.currentTarget.setAttribute('aria-pressed',auto);loop()});
+$('#dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b){show([...b.parentNode.children].indexOf(b));loop()}});
+let sx=null;const hero=$('.hero');
+hero.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+hero.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){show(cur+(dx>0?1:-1));loop()}sx=null});
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowLeft'){show(cur+1);loop()}if(e.key==='ArrowRight'){show(cur-1);loop()}});
+addEventListener('resize',layout);
+show(0);loop();
+/* inside scroll tilt */
+const ins=$('#inside'),stg=$('.stage');
+/* shop */
+$('#grid').innerHTML=F.map(f=>`<article class="pc" style="--pb:${f.pb}">${barH(f)}<h3>${f.n}</h3><p>${f.s}</p><div class="row"><span class="pr">${ar(f.p)}<small>درهم</small></span><button class="add" type="button" data-add="${f.id}" aria-label="أضف ${f.n} للسلة"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></article>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
+$$('.pc').forEach((p,i)=>{p.style.transitionDelay=(i*70)+'ms';io.observe(p)});io.observe($('#gh'));
+/* pack */
+let pick=[];
+$('#picks').innerHTML=F.map(f=>`<button class="pk" type="button" data-p="${f.id}" style="--pb:${f.pb}"><span class="tb">${barH(f)}</span>${f.n}<span class="rd"></span></button>`).join('');
+function drawPack(){
+ const sl=$$('#orb .slot');
+ sl.forEach((s,k)=>{const id=pick[k];const want=id?id:'';if(s.dataset.v===want)return;s.dataset.v=want;
+  s.innerHTML=id?`<button type="button" data-rm="${k}" aria-label="شيل ${F.find(f=>f.id===id).n}">${barH(F.find(f=>f.id===id))}</button>`:'<span class="x"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>'});
+ $$('.pk').forEach(b=>{const n=pick.filter(x=>x===b.dataset.p).length;b.classList.toggle('on',n>0);b.querySelector('.rd').textContent=n?ar(n):''});
+ const g=$('#pgo');g.disabled=pick.length<3;g.innerHTML=pick.length<3?'اختار '+ar(3-pick.length)+' ألواح بعد':'أضف العلبة للسلة <small>٩٩ درهم</small>';
+}
+$('#picks').addEventListener('click',e=>{const b=e.target.closest('.pk');if(!b)return;if(pick.length<3)pick.push(b.dataset.p);else toast('العلبة فيها ٣ ألواح بس. شيل وحدة من الدائرة');drawPack()});
+$('#orb').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;pick.splice(+b.dataset.rm,1);$$('#orb .slot').forEach(s=>s.dataset.v='-');drawPack()});
+$('#pgo').addEventListener('click',()=>{if(pick.length<3)return;const key='pack:'+pick.join('+');addItem(key);toast('انضافت علبتك للسلة');pick=[];$$('#orb .slot').forEach(s=>s.dataset.v='-');drawPack()});
+drawPack();
+/* cart */
+let cart={};try{cart=JSON.parse(localStorage.getItem('fs-dakin2'))||{}}catch(e){}
+const info=k=>{if(k.startsWith('pack:')){const ids=k.slice(5).split('+');return{n:'علبة ٣ ألواح',d:ids.map(i=>F.find(f=>f.id===i).n).join('، '),p:99,f:F.find(f=>f.id===ids[0])}}const f=F.find(x=>x.id===k);return{n:'لوح '+f.n,d:'٨٠ غرام',p:f.p,f}};
+function save(){try{localStorage.setItem('fs-dakin2',JSON.stringify(cart))}catch(e){}const n=Object.values(cart).reduce((a,b)=>a+b,0);const c=$('#ct');c.textContent=ar(n);c.classList.toggle('on',n>0)}
+function addItem(k){cart[k]=(cart[k]||0)+1;save()}
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){addItem(a.dataset.add);toast('انضاف للسلة');}});
+const dw=$('#dw'),ov=$('#ov');
+function render(){
+ const ks=Object.keys(cart).filter(k=>cart[k]>0);
+ if(!ks.length){$('#dwb').innerHTML='<p class="empty">سلتك فاضية. جرب تسوي علبة الثلاث.</p>';$('#dwf').innerHTML='';return}
+ let tot=0;$('#dwb').innerHTML=ks.map(k=>{const x=info(k);tot+=x.p*cart[k];return `<div class="li"><span class="tb" style="--pb:${x.f.pb}">${barH(x.f)}</span><div class="t"><h4>${x.n}</h4><p>${x.d}</p><p>${ar(x.p)} درهم</p></div><div class="qty"><button type="button" data-q="${k}" data-d="-1" aria-label="أقل">−</button><span>${ar(cart[k])}</span><button type="button" data-q="${k}" data-d="1" aria-label="زيد">+</button></div></div>`}).join('');
+ const msg='هلا داكن، حاب أطلب:\n'+ks.map(k=>{const x=info(k);return '• '+x.n+(k.startsWith('pack:')?' ('+x.d+')':'')+' × '+cart[k]}).join('\n')+'\nالمجموع: '+tot+' درهم';
+ $('#dwf').innerHTML=`<div class="tot"><span>المجموع</span><span>${ar(tot)} درهم</span></div><a class="go" href="${wa(msg)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20 11.6A8.4 8.4 0 0 1 7.6 19L4 20l1-3.5A8.4 8.4 0 1 1 20 11.6Z"/></svg>اطلب على واتساب</a>`;
+}
+$('#dwb').addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(!q)return;cart[q.dataset.q]=Math.max(0,(cart[q.dataset.q]||0)+ +q.dataset.d);if(!cart[q.dataset.q])delete cart[q.dataset.q];save();render()});
+function open(){render();dw.classList.add('on');ov.classList.add('on');dw.setAttribute('aria-hidden','false');$('#dwx').focus()}
+function close(){dw.classList.remove('on');ov.classList.remove('on');dw.setAttribute('aria-hidden','true')}
+$('#ob').addEventListener('click',open);$('#dwx').addEventListener('click',close);ov.addEventListener('click',close);
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+save();
+['#wa1','#wa3'].forEach(s=>$(s).href=wa('هلا داكن، شفت موقعكم وحاب أستفسر.'));$('#wa2').href=wa('هلا Fakhry Studio، شفت ديمو داكن وأبي موقع مثله.');
+/* scroll: nav state, tilt, mbar */
+const secs=['top','inside','shop','pack'].map(i=>document.getElementById(i)),links=$$('.pill a');let tk=false;
+function frame(){tk=false;const y=scrollY,vh=innerHeight;
+ let on=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<vh*.4)on=i});links.forEach((l,i)=>l.classList.toggle('on',i===on));
+ const r=ins.getBoundingClientRect();stg.style.setProperty('--sp',Math.max(0,Math.min(1,(vh-r.top)/(vh+r.height))).toFixed(3));
+ $('#mbar').classList.toggle('on',y>vh*.8);
+ rt.classList.toggle('dark',$('#pack').getBoundingClientRect().top<60&&$('#pack').getBoundingClientRect().bottom>60);
+}
+addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(frame)}},{passive:true});frame();
+}
+</script>
 </body>
 </html>
