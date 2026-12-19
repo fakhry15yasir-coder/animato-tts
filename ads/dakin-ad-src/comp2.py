@@ -88,6 +88,14 @@ def over(out, im, y0, a):
     h = im.shape[0]; al = im[..., 3:4].astype(np.float32) / 255 * a
     out[y0:y0 + h] = out[y0:y0 + h] * (1 - al) + im[..., :3].astype(np.float32) / 255 * al
 TOT = int(round(END * 24))
+CAPEND = BEATS[-1] - 0.02 if os.environ.get('CAPHOLD') else BEATS[2]
+def cap_with(out, t):  # «موقعك مع فخري ستوديو», held across the first two drop shots
+    ah = float(np.clip(min((t - DROP) / 0.06, (CAPEND - t) / 0.12), 0, 1))
+    if ah > 0:
+        prof = np.exp(-((np.arange(1920) - 1440) / 170.0) ** 2).astype(np.float32)[:, None, None]
+        out = out * (1 - 0.5 * ah * prof)
+        over(out, TH, 1270, ah)
+    return out
 SEGSRC = {4:'s4',5:'s5',6:'s6',7:'s7',8:'s8',9:'s9'}
 SEGN = {d: len(os.listdir(DK + d)) for d in SEGSRC.values()}
 F0, F1 = int(sys.argv[1]), int(sys.argv[2])
@@ -109,6 +117,7 @@ for j in range(F0, F1 + 1):
     kk, uk = seg(t)
     if PLAN[kk] != 'front':
         out = angles.render(PLAN[kk][0], s, t, uk, PLAN[kk][1])
+        out = cap_with(out, t)
         n = cv2.GaussianBlur(rng.normal(0, 0.014, (1920, 1080)).astype(np.float32), (0, 0), 0.8)
         out = np.clip(out + n[..., None], 0, 1)
         cv2.imwrite(f'{OUT}/{j:04d}.jpg', (out * 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 93])
@@ -146,11 +155,7 @@ for j in range(F0, F1 + 1):
         out = out + (1 - out) * 0.55 * fl
     # captions
     over(out, TW, 1270, np.clip(min((t - 0.3) / 0.25, (DROP - 0.02 - t) / 0.08), 0, 1))
-    ah = np.clip(min((t - DROP) / 0.06, (BEATS[1] - t) / 0.08), 0, 1)
-    if ah > 0:
-        prof = np.exp(-((np.arange(1920) - 1440) / 170.0) ** 2).astype(np.float32)[:, None, None]
-        out = out * (1 - 0.5 * ah * prof)
-    over(out, TH, 1270, np.clip(min((t - DROP) / 0.06, (BEATS[1] - t) / 0.08), 0, 1))
+    out = cap_with(out, t)
     over(out, TE, 1180, np.clip((t - BEATS[-1]) / 0.12, 0, 1))
     n = cv2.GaussianBlur(rng.normal(0, 0.014, (1920, 1080)).astype(np.float32), (0, 0), 0.8)
     out = np.clip(out + n[..., None], 0, 1)
