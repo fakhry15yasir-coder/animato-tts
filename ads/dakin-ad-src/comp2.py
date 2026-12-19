@@ -62,8 +62,8 @@ bad = cv2.imread(DK + 'bad.jpg').astype(np.float32) / 255
 TW = cv2.imread(DK + 't_without.png', cv2.IMREAD_UNCHANGED)
 TH = cv2.imread(DK + 't_with.png', cv2.IMREAD_UNCHANGED)
 TE = cv2.imread(DK + 't_end.png', cv2.IMREAD_UNCHANGED)
-DROP = 6.83
-BEATS = [6.83, 7.37, 7.90, 8.47, 8.93, 9.50, 10.07, 10.57, 11.10]
+DROP = 6.80
+BEATS = [6.80, 7.34, 7.87, 8.41, 8.93, 9.48, 10.01, 10.54, 11.44]
 # shots: (cx, cy, zoom, rot, zoom drift) in 1080-plate coords
 SHOTS = [(610, 900, 1.15, 0, 0.05),   # intro wide
          (560, 930, 1.30, 0, -0.10),    # drop punch
@@ -80,10 +80,13 @@ def shot_at(t):
     for i, b_ in enumerate(BEATS):
         if t >= b_: k = i + 1
     t0 = 0 if k == 0 else BEATS[k - 1]
-    t1 = BEATS[k] if k < len(BEATS) else 15.1
+    t1 = BEATS[k] if k < len(BEATS) else 13.5
     u = (t - t0) / (t1 - t0)
     cx, cy, z, rot, dz = SHOTS[k]
-    if k == 1:  # punch: ease-out from tighter
+    if k == len(SHOTS) - 1:  # boom: slam out from tight
+        e = 1 - (1 - min(u * 3.0, 1)) ** 3
+        z = z * (1 + 0.25 * (1 - e) + 0.04 * u)
+    elif k == 1:  # punch: ease-out from tighter
         e = 1 - (1 - min(u * 1.6, 1)) ** 3
         z = z * (1 + 0.12 * (1 - e))
     else:
@@ -95,7 +98,7 @@ def over(out, im, y0, a):
     if a <= 0: return
     h = im.shape[0]; al = im[..., 3:4].astype(np.float32) / 255 * a
     out[y0:y0 + h] = out[y0:y0 + h] * (1 - al) + im[..., :3].astype(np.float32) / 255 * al
-TOT = 363
+TOT = 324
 F0, F1 = int(sys.argv[1]), int(sys.argv[2])
 os.makedirs('c2', exist_ok=True)
 rng = np.random.default_rng(F0)
@@ -133,8 +136,10 @@ for j in range(F0, F1 + 1):
     A[0, 2] += 540 - cx * S + sx; A[1, 2] += 960 - cy * S + sy
     out = cv2.warpAffine(out, A, (1080, 1920), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     if k == len(SHOTS) - 1:  # end card: dim
-        u = np.clip((t - BEATS[-1]) / 0.6, 0, 1)
+        u = np.clip((t - BEATS[-1]) / 0.25, 0, 1)
         out = out * (1 - 0.55 * u)
+        fl = np.exp(-(t - BEATS[-1]) / 0.08)
+        out = out + (1 - out) * 0.55 * fl
     # captions
     over(out, TW, 1270, np.clip(min((t - 0.3) / 0.25, (DROP - 0.02 - t) / 0.08), 0, 1))
     ah = np.clip(min((t - DROP) / 0.06, (BEATS[2] - t) / 0.1), 0, 1)
@@ -142,7 +147,7 @@ for j in range(F0, F1 + 1):
         prof = np.exp(-((np.arange(1920) - 1730) / 170.0) ** 2).astype(np.float32)[:, None, None]
         out = out * (1 - 0.5 * ah * prof)
     over(out, TH, 1560, np.clip(min((t - DROP) / 0.06, (BEATS[2] - t) / 0.1), 0, 1))
-    over(out, TE, 1180, np.clip((t - BEATS[-1] - 0.3) / 0.4, 0, 1))
+    over(out, TE, 1180, np.clip((t - BEATS[-1]) / 0.12, 0, 1))
     n = cv2.GaussianBlur(rng.normal(0, 0.014, (1920, 1080)).astype(np.float32), (0, 0), 0.8)
     out = np.clip(out + n[..., None], 0, 1)
     cv2.imwrite(f'c2/{j:04d}.jpg', (out * 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 93])
