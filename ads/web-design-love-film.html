@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500&display=block" rel="stylesheet">
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=block" rel="stylesheet">
 <style>
-html,body{margin:0;width:360px;height:640px;overflow:hidden;background:#000;font-family:'IBM Plex Sans Arabic',sans-serif}
+html,body{margin:0;width:360px;height:640px;overflow:hidden;background:#000;font-family:'Inter',sans-serif;letter-spacing:-.1px}
 .scene{position:fixed;inset:0;display:none}
 .band{position:absolute;left:0;right:0;background:#0b0b12}
 .bub{position:absolute;border-radius:999px;white-space:nowrap;line-height:1}
 /* chat (wide) */
 #chat .band{top:272px;height:108px}
-#chat .av{position:absolute;right:20px;top:20px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3d2a8,#b07a4c 60%,#6b4428)}
-#chat .in{right:58px;top:15px;background:#26262e;color:#ececf1;font-size:13px;padding:9px 13px 10px}
-#chat .out{left:17px;top:54px;background:#6a3ff0;color:#fff;font-size:13px;padding:9px 13px 10px}
+#chat .av{position:absolute;left:20px;top:20px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3d2a8,#b07a4c 60%,#6b4428)}
+#chat .in{left:52px;top:15px;background:#26262e;color:#ececf1;font-size:13px;padding:9px 13px 10px}
+#chat .out{right:17px;top:54px;background:#6a3ff0;color:#fff;font-size:13px;padding:9px 13px 10px}
 /* close-up */
 #close .band{top:178px;height:224px}
 #close .out{left:50%;top:50%;transform:translate(-50%,-50%);background:#6a3ff0;color:#fff;font-size:25px;padding:20px 26px 22px}
@@ -23,12 +23,12 @@ html,body{margin:0;width:360px;height:640px;overflow:hidden;background:#000;font
 </style></head><body>
 <div class="scene" id="chat"><div class="band">
  <div class="av"></div>
- <div class="bub in">شكلك واقع في الحب؟</div>
- <div class="bub out">لا. واقع في تصميم المواقع.</div>
+ <div class="bub in">Are you in love?</div>
+ <div class="bub out">No. I’m in web design.</div>
 </div></div>
-<div class="scene" id="close"><div class="band"><div class="bub out">لا. واقع في تصميم المواقع.</div></div></div>
+<div class="scene" id="close"><div class="band"><div class="bub out">No. I’m in web design.</div></div></div>
 <script>
-const CL=[['own-waraq',0],['fox-couture-hero-720',1],['own-noor',0],['halvenmotos-hero-720',1],['perfume-studio-photo-stack-720',1],['mons-unmask-hero-720',1],['maison-lookbook-tunnel-720',1],['hex-bay-showroom-720',1],['yacht-charter',1]];
+const CL=[['own-waraq',0],['burger-layers',1],['own-noor',0],['blendy-smoothie-slider-720',1],['chaverse-teahouse-walk-v2',2.3],['cocoveil-cacao-scroll-720',2.1],['barbershop-walk-in',1],['nocta-lamp-glow-720',2.6],['bakery-tour',1]];
 const CUT=[6.4,7.4,8.4,9.4,10.333,11.367,12.3,13.4,14.333,15.3];
 const sites=CL.map(([n,off],i)=>{const d=document.createElement('div');d.className='scene site';
  d.innerHTML=`<div class="bg"><video muted preload="auto" src="/mono/ms/${n}.mp4"></video></div><div class="wash"></div><div class="card"><video muted preload="auto" src="/mono/ms/${n}.mp4"></video></div>`;
