@@ -67,10 +67,8 @@ BEATS = [6.80, 7.34, 7.87, 8.41, 8.93, 9.48, 10.01, 10.54, 11.44]
 # shots: (cx, cy, zoom, rot, zoom drift) in 1080-plate coords
 FRONT = (560, 920, 1.08)
 # per beat-segment: 'front' or angle plate + slow pan (px over the shot)
-PLAN = ['front', 'front',
-        ('left', (330, 640, 560), (-40, 0)), ('right', (760, 560, 560), (40, 0)), ('low', (520, 620, 640), (-30, 0)),
-        ('left', (560, 620, 520), (40, 0)), ('right', (520, 560, 520), (-40, 0)), ('low', (600, 620, 640), (30, 0)),
-        ('right', (760, 560, 560), (-50, 0)), 'front']
+PLAN = ['front', 'front', ('left2', (-30, 0)), ('top2', (0, 20)), ('right2', (30, 0)), ('low2', (-25, 0)),
+        'front', ('right2', (-30, 0)), ('left2', (30, 0)), 'front']
 def seg(t):
     k = 0
     for i, b_ in enumerate(BEATS):
@@ -99,7 +97,7 @@ for j in range(F0, F1 + 1):
         s = cv2.imread(DK + f'site2/f{k:04d}.jpg').astype(np.float32) / 255
     kk, uk = seg(t)
     if PLAN[kk] != 'front':
-        out = angles.render_close(PLAN[kk][0], s, t, uk, PLAN[kk][1], PLAN[kk][2])
+        out = angles.render(PLAN[kk][0], s, t, uk, PLAN[kk][1])
         n = cv2.GaussianBlur(rng.normal(0, 0.014, (1920, 1080)).astype(np.float32), (0, 0), 0.8)
         out = np.clip(out + n[..., None], 0, 1)
         cv2.imwrite(f'c2/{j:04d}.jpg', (out * 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 93])

@@ -29,7 +29,7 @@ def prep(name):
     alpha = np.clip(cv2.GaussianBlur(key, (0, 0), 0.8), 0, 1)
     alpha = np.maximum(alpha, cv2.erode(M.astype(np.float32), np.ones((3, 3))))[..., None]
     return dict(base=base, alpha=alpha, uu=uu, vv=vv)
-PL = {n: prep(n) for n in ['left', 'right', 'top', 'low']}
+PL = {n: prep(n) for n in ['left2', 'right2', 'top2', 'low2']}
 def render(name, s, t, u, pan):
     d = PL[name]
     sh, sw = s.shape[:2]
