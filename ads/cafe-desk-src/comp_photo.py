@@ -50,17 +50,17 @@ import json
 CUR = json.load(open('../intro/cur.json'))
 def mouse_off(j, t):
     # rest position: pushed right so only part of the mouse is in frame
-    rx, ry = 120.0, 20.0
+    rx, ry = 215.0, 20.0
     if j <= NI:
         cx, cy = CUR[j - 1]
-        dx, dy = (cx - 800) * 0.085, (cy - 330) * 0.07
+        dx, dy = (cx - 800) * 0.06, (cy - 330) * 0.07
         w = 1.0
     else:
         tr = t - NI / 24
         dx = 14 * np.sin(tr * 0.7 + 0.4) + 6 * np.sin(tr * 1.9)
         dy = 8 * np.sin(tr * 0.55 + 1.3) + 3 * np.sin(tr * 2.3)
         cx, cy = CUR[NI - 1]
-        ex, ey = (cx - 800) * 0.085, (cy - 330) * 0.07
+        ex, ey = (cx - 800) * 0.06, (cy - 330) * 0.07
         w = np.clip(1 - tr / 1.2, 0, 1); w = w * w * (3 - 2 * w)
         dx, dy = ex * w + dx * (1 - w), ey * w + dy * (1 - w)
     return rx + dx, ry + dy
