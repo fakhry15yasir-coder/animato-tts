@@ -849,8 +849,9 @@ qEl.addEventListener("input", applyGrid); sortEl.addEventListener("change", appl
 /* ---------- showroom: drag to spin ---------- */
 const stage = document.getElementById("stage"), spinImg = document.getElementById("spinImg"), showEl = document.getElementById("spin"), swEl = document.getElementById("sw"), lb = document.getElementById("lb"), degEl = document.getElementById("deg");
 const NF = 48, frames = [[],[],[]]; let sIdx = 0, ang = 0, vel = 0, drag = null, lastT = 0, idleAt = 0, showOn = false;
-function loadSet(k){ if (frames[k].length) return Promise.resolve(); let done = 0;
-  return new Promise(res => { for (let f=1; f<=NF; f++){ const im = new Image(); im.decoding = "async"; im.onload = im.onerror = () => { done++; if (k===sIdx){ lb.firstElementChild.style.width = (done/NF*100)+"%"; } if (done===NF){ res(); } }; im.src = `assets/f${k}/${String(f).padStart(2,"0")}.webp`; frames[k].push(im); } }); }
+const sets = [];
+function loadSet(k){ return sets[k] || (sets[k] = new Promise(res => { const s = document.createElement("script"); s.src = `assets/spin${k}.js`; s.onerror = () => { sets[k] = null; };
+  s.onload = () => { let done = 0; SPIN[k].forEach(u => { const im = new Image(); im.decoding = "async"; im.onload = im.onerror = () => { done++; if (k===sIdx) lb.firstElementChild.style.width = (done/NF*100)+"%"; if (done===NF) res(); }; im.src = u; frames[k].push(im); }); }; document.head.appendChild(s); })); }
 function showSet(k){
   sIdx = k; const s = SCENTS[k], p = PID[s.key];
   showEl.style.setProperty("--sc", s.bg); showEl.style.setProperty("--sk", s.ink);
