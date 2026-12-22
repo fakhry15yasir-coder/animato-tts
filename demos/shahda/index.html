@@ -96,9 +96,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');
 $('#bc').onclick=()=>{cart.clear();sync()};
 $('#bo').onclick=()=>{let t=0,s='السلام عليكم، أبا أطلب:\n';cart.forEach((v,k)=>{s+='• '+k+' × '+v.q+'\n';t+=v.q*v.p});wa(s+'المجموع: '+t+' درهم'+(window.note?window.note():''))};
 
+/* retry-img: لو صورة ما نزلت، نحاول مرة ثانية */
+const again=i=>{const n=+(i.dataset.n||0);if(n<3){i.dataset.n=n+1;setTimeout(()=>{i.src=i.src.split('?')[0]+'?r='+(n+1)},700*(n+1))}};
+$$('img').forEach(i=>{i.addEventListener('error',()=>again(i));if(i.complete&&i.src&&!i.naturalWidth&&i.loading!=='lazy')again(i)});
+
 /* ماي حقيقي يتحرك فوق الصورة */
 function water(cv,src,o){const gl=cv.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:true});if(!gl||RM)return;
-const im=new Image();im.onload=()=>{const S=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);return x},P=gl.createProgram();
+const im=new Image();im.crossOrigin="anonymous";im.onload=()=>{const S=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);return x},P=gl.createProgram();
 cv.width=Math.min(im.width,innerWidth<700?720:1200);cv.height=Math.round(cv.width*im.height/im.width);
 gl.attachShader(P,S(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 u;void main(){u=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'));
 gl.attachShader(P,S(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 u;uniform sampler2D s;uniform float t,line,base,x0,x1;uniform vec3 mist;
