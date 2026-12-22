@@ -96,8 +96,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');
 $('#bc').onclick=()=>{cart.clear();sync()};
 $('#bo').onclick=()=>{let t=0,s='السلام عليكم، أبا أطلب:\n';cart.forEach((v,k)=>{s+='• '+k+' × '+v.q+'\n';t+=v.q*v.p});wa(s+'المجموع: '+t+' درهم'+(window.note?window.note():''))};
 
-/* retry-img: لو صورة ما نزلت، نحاول مرة ثانية */
-const again=i=>{const n=+(i.dataset.n||0);if(n<3){i.dataset.n=n+1;setTimeout(()=>{i.src=i.src.split('?')[0]+'?r='+(n+1)},700*(n+1))}};
+/* retry-img: لو صورة ما نزلت، نجيبها من السيرفر الاحتياطي */
+const alt=u=>{const c=u.split('?')[0],m=c.match(/^https:\/\/cdn\.jsdelivr\.net\/gh\/([^@]+)@([^/]+)\/(.*)$/);return m?'https://raw.githubusercontent.com/'+m[1]+'/'+m[2]+'/'+m[3]:c+'?r='+Date.now()};
+const again=i=>{const n=+(i.dataset.n||0);if(n<3){i.dataset.n=n+1;setTimeout(()=>{i.src=alt(i.src)},n*800)}};
 $$('img').forEach(i=>{i.addEventListener('error',()=>again(i));if(i.complete&&i.src&&!i.naturalWidth&&i.loading!=='lazy')again(i)});
 
 /* ماي حقيقي يتحرك فوق الصورة */
@@ -116,7 +117,7 @@ c=mix(c,mist,m*w*.75*(1.-rx*.85*smoothstep(line-.12,line-.04,u.y)));gl_FragColor
 gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS)){console.error(gl.getProgramInfoLog(P));return}gl.useProgram(P);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const A=gl.getAttribLocation(P,'a');gl.enableVertexAttribArray(A);gl.vertexAttribPointer(A,2,gl.FLOAT,false,0,0);
 gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);for(const v of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,v[0],v[1]);
 const U=k=>gl.getUniformLocation(P,k);for(const k of['line','base','x0','x1'])gl.uniform1f(U(k),o[k]);gl.uniform3fv(U('mist'),o.mist);const T=U('t');gl.viewport(0,0,cv.width,cv.height);
-let last=0;(function go(ms){requestAnimationFrame(go);if(!o.on()||document.hidden||ms-last<30)return;last=ms;gl.uniform1f(T,ms/1000);gl.drawArrays(gl.TRIANGLES,0,3);cv._ok=1})(0)};im.src=src}
+let last=0;(function go(ms){requestAnimationFrame(go);if(!o.on()||document.hidden||ms-last<30)return;last=ms;gl.uniform1f(T,ms/1000);gl.drawArrays(gl.TRIANGLES,0,3);cv._ok=1})(0)};im.onerror=()=>{im.onerror=null;im.src=alt(im.src)};im.src=src}
 /* صورة تغطي الشاشة وترجع مكان أي نقطة فيها */
 function cover(el,ar){const w=Math.max(VW,VH*ar),h=w/ar,l=(VW-w)/2,t=(VH-h)/2;el.style.cssText+=`;width:${w}px;height:${h}px;left:${l}px;top:${t}px`;return(x,y)=>[l+x*w,t+y*h]}
 
