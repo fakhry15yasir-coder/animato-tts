@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fakhry Yasir · مصمم مواقع في الإمارات</title>
-<meta name="claude:search" content="Arabic portfolio page of web designer Fakhry Yasir. A short dark page: his name filled with moving footage, a grid of seven demo websites to tap and open, three steps, three packages and a WhatsApp button.">
-<meta name="description" content="فخري ياسر، مصمم مواقع في الإمارات. من مونتاج الفيديو إلى مواقع تتحرك.">
+<meta name="claude:search" content="Arabic portfolio page of web designer Fakhry Yasir. A short dark page: his name filled with moving footage, a grid of twenty demo websites to filter, tap and open, an Arabic and English switch, three steps, three packages and a WhatsApp button.">
+<meta name="description" content="فخري ياسر، مصمم مواقع في الإمارات. 20 موقع تجريبي شغال، افتح أي واحد واطلب مثله.">
 <meta name="theme-color" content="#0e0d0c">
 <style>
 @font-face{font-family:Anton;src:url(assets/fonts/anton-latin-400-normal.woff2) format('woff2');font-display:swap}
@@ -68,6 +68,17 @@ header .btn{height:44px;padding:0 16px;font-size:15px}
 @media(min-width:800px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
 @media(hover:hover){.t:hover{transform:translateY(-6px)}}
 
+.you.wide{grid-column:1/-1;aspect-ratio:auto;padding:18px;gap:2px}.you.wide svg{margin:0 0 8px}
+.chips{display:flex;gap:8px;margin-top:18px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
+.chips::-webkit-scrollbar{display:none}
+.chips button,.lang{appearance:none;font:600 15px Plex,sans-serif;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:99px;height:44px;padding:0 16px;white-space:nowrap;cursor:pointer;flex:none}
+.chips button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.all{width:100%;margin-top:14px;background:none;color:var(--fg);cursor:pointer}
+.all[hidden]{display:none}
+.hd{display:flex;gap:8px;align-items:center}
+.lang{background:rgba(14,13,12,.78);border-color:transparent;padding:0;width:44px;font-size:14px}
+@media(max-width:350px){header{padding-inline:10px}header .btn,.brand{padding:0 11px;font-size:14px}.hd{gap:2px}}
+
 /* plan */
 .sec{padding:72px 20px 0;max-width:760px;margin:auto}
 .sec>h2{font-size:clamp(30px,8.4vw,52px);line-height:1.4}
@@ -78,15 +89,22 @@ header .btn{height:44px;padding:0 16px;font-size:15px}
 .steps p{grid-column:2;color:var(--mute)}
 .offer{color:var(--gold);font-weight:600;margin-top:6px}
 .pk{display:grid;gap:12px;margin-top:26px}
-.pk a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;transition:transform .4s var(--ease),border-color .3s var(--ease)}
-.pk a:active{transform:scale(.985)}
-@media(hover:hover){.pk a:hover{border-color:var(--gold)}}
+.pk>div{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.pk .ac{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pk .btn{height:44px;font-size:15px;padding:0 10px}
+@media(min-width:700px){.pk>div{grid-template-columns:auto 1fr auto}.pk .ac{grid-column:auto;grid-template-columns:auto auto}.pk .btn{padding:0 18px}}
 .pk .n{font:400 44px/1 Anton,sans-serif;min-width:74px;direction:ltr}
-.pk .n small{display:block;font:400 13px Plex,sans-serif;color:var(--mute);margin-top:6px;text-align:start;direction:rtl}
+.pk .n small{display:block;font:400 13px Plex,sans-serif;color:var(--mute);margin-top:6px;text-align:start;direction:inherit}
 .pk b{font:700 18px/1.6 Alex,sans-serif;display:block}
-.pk span span{color:var(--mute);font-size:15px;line-height:1.6;display:block}
-.pk svg{width:22px;height:22px;color:var(--gold)}
-.more{display:inline-flex;min-height:44px;align-items:center;margin-top:12px;color:var(--gold);font-weight:600;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.pk .ds span{color:var(--mute);font-size:15px;line-height:1.6;display:block}
+.cmp{margin-top:14px}
+.cmp summary{min-height:48px;display:flex;align-items:center;color:var(--gold);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;list-style:none}
+.cmp summary::-webkit-details-marker{display:none}
+.cmp table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}
+.cmp th,.cmp td{padding:11px 4px;border-top:1px solid var(--line);text-align:center;width:17%}
+.cmp td:first-child,.cmp th:first-child{text-align:start;width:auto;padding-inline-start:0}
+.cmp thead th{border:0;font:400 20px Anton,sans-serif}
+.cmp .no{color:#6f695f}
 .end{padding:88px 20px calc(var(--tl) + 28px);max-width:760px;margin:auto}
 .end h2{font-size:clamp(36px,10.5vw,80px);line-height:1.3}
 .end p{color:var(--mute);margin-top:10px;max-width:36ch}
@@ -98,60 +116,104 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding-top:18px;font-si
 </style>
 </head>
 <body>
-<a class="skip" href="#works">انتقل للمواقع</a>
-<header><a class="brand" href="#top" aria-label="Fakhry Studio"><span>Fakhry</span><b>Studio</b></a><a class="btn wa" data-wa="هلا فخري، أبي موقع لمحلي." target="_blank" rel="noopener">اطلب موقعك</a></header>
+<a class="skip" href="#works" data-t="skip"></a>
+<header><a class="brand" href="#top" aria-label="Fakhry Studio"><span>Fakhry</span><b>Studio</b></a><div class="hd"><button class="lang" id="lang" type="button"></button><a class="btn wa" data-wa="wa0" target="_blank" rel="noopener" data-t="ask"></a></div></header>
 <main>
 <section class="hero" id="top">
  <div class="name" role="img" aria-label="Fakhry Yasir"><video src="assets/hero.mp4" poster="assets/hero.webp" muted loop playsinline autoplay></video><div class="m" aria-hidden="true"><span class="l1">Fakhry</span><span class="l2">Yasir</span></div></div>
- <div class="txt"><h1>وأنا صغير كنت مهووس بتصميم الفيديوهات. <em>كبرت، وصرت مهووس بتصميم المواقع.</em></h1><p>مصمم مواقع في الإمارات.</p></div>
+ <div class="txt"><h1><span data-t="h1">وأنا صغير كنت مهووس بتصميم الفيديوهات.</span> <em data-t="h2">كبرت، وصرت مهووس بتصميم المواقع.</em></h1><p data-t="role">مصمم مواقع في الإمارات.</p></div>
 </section>
 
-<section class="works" id="works"><h2>اضغط وجرب</h2><p>محلات تجريبية من تصميمي، كلها شغالة.</p><div class="grid" id="grid"></div></section>
+<section class="works" id="works"><h2 data-t="wH"></h2><p data-t="wP"></p><div class="chips" id="chips"></div><div class="grid" id="grid"></div><button class="btn line all" id="all" type="button"></button></section>
 
 <div class="after">
-<section class="sec"><h2>كيف نشتغل</h2>
- <ol class="steps">
-  <li><span class="d">1</span><h3>تكلمني بالواتساب</h3><p>ونتفق على الباقة والسعر.</p></li>
-  <li><span class="d">2</span><h3>أصمم موقعك</h3><p>من 3 إلى 7 أيام، وتعدل عليه مرتين.</p></li>
-  <li><span class="d">3</span><h3>تستلم الرابط جاهز</h3><p>تدفع النص قبل، والنص عند التسليم.</p></li>
- </ol></section>
-<section class="sec"><h2>الباقات</h2><p class="offer">عرض الافتتاح لأول 3 عملاء.</p>
+<section class="sec"><h2 data-t="sH"></h2><ol class="steps" id="steps"></ol></section>
+<section class="sec" id="pkgs"><h2 data-t="pH"></h2><p class="offer" data-t="offer"></p>
  <div class="pk" id="pk"></div>
- <a class="more" href="https://fakhrystudio.vercel.app/d/gallery#pkgs" target="_blank" rel="noopener">قارن الباقات بالتفصيل</a></section>
-<section class="end"><h2>اللقطة الجاية موقعك.</h2><p>أرسل لي اسم محلك، ونبدأ من هني.</p>
- <div class="cta"><a class="btn wa" data-wa="هلا فخري، شفت صفحتك وأبي موقع لمحلي." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3-.4-4.300-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.300-.2.300-.9.900-.9 2.200s.9 2.500 1.100 2.700c.1.200 1.900 2.900 4.600 4 1.700.7 2.400.8 3.200.7.500-.1 1.500-.6 1.700-1.200.2-.6.200-1.100.2-1.200-.1-.100-.3-.2-.5-.300Z"/></svg>كلمني على واتساب</a>
- <a class="btn line" href="https://www.instagram.com/designwithfakhry" target="_blank" rel="noopener"><span dir="ltr">@designwithfakhry</span></a>
- <a class="btn line" href="https://fakhrystudio.vercel.app/d/gallery" target="_blank" rel="noopener">شوف المكتبة كاملة</a></div>
- <footer>Fakhry Yasir، مؤسس Fakhry Studio في الإمارات.</footer></section>
+ <details class="cmp"><summary data-t="cmp"></summary><div id="cmp"></div></details></section>
+<section class="end"><h2 data-t="eH"></h2><p data-t="eP"></p>
+ <div class="cta"><a class="btn wa" data-wa="wa1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3-.4-4.300-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.300-.2.300-.9.900-.9 2.200s.9 2.500 1.100 2.700c.1.200 1.900 2.900 4.600 4 1.700.7 2.400.8 3.200.7.500-.1 1.500-.6 1.700-1.200.2-.6.200-1.100.2-1.200-.1-.100-.3-.2-.5-.300Z"/></svg><span data-t="chat"></span></a>
+ <a class="btn line" href="https://www.instagram.com/designwithfakhry" target="_blank" rel="noopener"><span dir="ltr">@designwithfakhry</span></a></div>
+ <footer data-t="foot"></footer></section>
 </div>
 </main>
 <script>
 (function(){
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var RM=matchMedia('(prefers-reduced-motion:reduce)').matches,G='https://fakhrystudio.vercel.app/d/';
+/* file, link, category, Arabic name, English name, Arabic kind, English kind, card colour, text colour */
 var S=[
-['shahda','شهدة','عسل طبيعي','#e9b65b','#2b1704'],
-['khatwa','خطوة','أحذية رياضية','#f08a5c','#2a0f04'],
-['majlis-menu','بيت المجلس','منيو مطعم','#4a1f40','#fbeadd'],
-['batla','بتلة','ورد وباقات','#f5cbc8','#22301f'],
-['dar-al-oud','دار العود','عطور وعود','#cdb592','#2a160c'],
-['qahwa-house','قهوة هاوس','كافيه','#a94a24','#fff3e4'],
-['dakin','داكن','شوكولاتة يدوية','#e2a3b5','#36101f']];
-$('#grid').innerHTML=S.map(function(s){return '<a class="t" href="'+G+s[0]+'" target="_blank" rel="noopener" style="--c:'+s[3]+';--i:'+s[4]+'"><b>'+s[1]+'</b><span>'+s[2]+'</span><video data-src="assets/'+s[0]+'.mp4" poster="assets/'+s[0]+'.webp" muted loop playsinline aria-hidden="true" tabindex="-1"></video></a>'}).join('')+'<a class="t you" data-wa="هلا فخري، شفت مواقعك وأبي موقع لمحلي." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3-.4-4.300-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.300-.2.300-.9.900-.9 2.200s.9 2.500 1.100 2.700c.1.200 1.900 2.900 4.600 4 1.700.7 2.400.8 3.200.7.500-.1 1.500-.6 1.700-1.200.2-.6.200-1.100.2-1.200-.1-.100-.3-.2-.5-.300Z"/></svg><b>وهني موقعك</b><span>كلمني على واتساب</span></a>';
-var AR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
-$('#pk').innerHTML=[[300,'الأساسية','موقع بسيط يعرض منتجاتك، والطلب بالواتساب.'],[500,'المتقدمة','بألوان محلك، مع سلة ودفع أونلاين وحجز.'],[800,'الاحترافية','موقع سينمائي خاص فيك، بفيديو وعربي وإنجليزي.']].map(function(p){return '<a data-wa="هلا فخري، أبي باقة '+p[0]+' درهم." target="_blank" rel="noopener"><span class="n">'+p[0]+'<small>درهم</small></span><span><b>'+p[1]+'</b><span>'+p[2]+'</span></span>'+AR+'</a>'}).join('');
-$$('[data-wa]').forEach(function(a){a.href='https://wa.me/971588563303?text='+encodeURIComponent(a.dataset.wa)});
+['shahda','shahda','shop','شهدة','Shahda','عسل طبيعي','Raw honey','#e9b65b','#2b1704'],
+['khatwa','khatwa','shop','خطوة','Khatwa','أحذية رياضية','Sneakers','#f08a5c','#2a0f04'],
+['majlis-menu','example-restaurants-deqsyz','food','بيت المجلس','Bait Al Majlis','منيو مطعم','Restaurant menu','#4a1f40','#fbeadd'],
+['batla','batla','shop','بتلة','Batla','ورد وباقات','Flowers','#f5cbc8','#22301f'],
+['dar-al-oud','example-perfumes-khtia3','shop','دار العود','Dar Al Oud','عطور وعود','Perfume and oud','#cdb592','#2a160c'],
+['qahwa-house','example-cafe-5rnegk','food','قهوة هاوس','Qahwa House','كافيه','Café','#a94a24','#fff3e4'],
+['dakin','dakin','shop','داكن','Dakin','شوكولاتة يدوية','Handmade chocolate','#e2a3b5','#36101f'],
+['miqat','miqat','shop','ميقات','Miqat','ساعات فاخرة','Fine watches','#a9bccd','#0f2136'],
+['milaqa','milaqa','food','ملعقة','Milaqa','جيلاتو','Gelato','#dfe08a','#3a3408'],
+['noor-atelier','example-fashion-9h8kyx','shop','نور أتيليه','Noor Atelier','عبايات وأزياء','Abayas and fashion','#ddd0bf','#241c14'],
+['maison-alya','example-luxury-cgpyd8','shop','ميزون عليا','Maison Alya','مجوهرات فاخرة','Fine jewellery','#33241a','#f3dfbf'],
+['salsal','salsal','shop','صلصال','Salsal','فخار يدوي','Handmade pottery','#0f5a3c','#eaf6dc'],
+['volt','example-electronics-s3u52y','shop','فولت','Volt','إلكترونيات','Electronics','#c9f73a','#101405'],
+['lumiere','example-salon-n4zdfh','svc','لوميير','Lumière','صالون تجميل','Beauty salon','#7a2450','#ffe9f1'],
+['glow-lab','example-cosmetics-bqe5wp','shop','جلو لاب','Glow Lab','مستحضرات تجميل','Cosmetics','#f3c7a4','#3a1c0a'],
+['sadu-home','example-furniture-vtvk6h','shop','سدو هوم','Sadu Home','أثاث وديكور','Furniture','#9c3a2c','#fdeee0'],
+['hadaya','example-general-jzydt9','shop','هدايا','Hadaya','متجر هدايا','Gift shop','#5b2a74','#f7e9ff'],
+['bright-smile','example-clinic-9rj7zt','svc','برايت سمايل','Bright Smile','عيادة أسنان','Dental clinic','#8fdcc8','#062a24'],
+['iron-desert','example-gym-bbtwwq','svc','آيرن ديزرت','Iron Desert','نادي رياضي','Gym','#eba23c','#2a1602'],
+['palm-key','example-realestate-kae99h','svc','مفتاح النخلة','Palm Key','عقارات','Real estate','#2d5566','#eef7f4']];
+var CATS=[['all','الكل','All'],['shop','متاجر','Shops'],['food','مطاعم وكافيهات','Food and cafés'],['svc','خدمات','Services']];
+var T={
+skip:['انتقل للمواقع','Skip to the sites'],ask:['اطلب موقعك','Get your site'],
+h1:['وأنا صغير كنت مهووس بتصميم الفيديوهات.','As a kid I was obsessed with making videos.'],h2:['كبرت، وصرت مهووس بتصميم المواقع.','I grew up, and got obsessed with making websites.'],role:['مصمم مواقع في الإمارات.','Website designer in the UAE.'],
+wH:['اضغط وجرب','Tap and try'],wP:['محلات تجريبية من تصميمي، كلها شغالة.','Sample shops I designed. Every one works.'],all:['شوف باقي المواقع (#)','See the other # sites'],
+you:['وهني موقعك','Your site goes here'],chat:['كلمني على واتساب','Chat on WhatsApp'],
+sH:['كيف نشتغل','How we work'],pH:['الباقات','Packages'],offer:['عرض الافتتاح لأول 3 عملاء.','Launch offer for the first 3 clients.'],
+aed:['درهم','AED'],tryIt:['جرب مثال','Try an example'],order:['اطلبها','Order it'],cmp:['قارن الباقات بالتفصيل','Compare the packages in detail'],yes:['موجود','Included'],no:['مب موجود','Not included'],
+eH:['اللقطة الجاية موقعك.','Next up: your site.'],eP:['أرسل لي اسم محلك، ونبدأ من هني.','Send me your shop name and we start from there.'],foot:['Fakhry Yasir، مؤسس Fakhry Studio في الإمارات.','Fakhry Yasir, founder of Fakhry Studio, UAE.'],
+wa0:['هلا فخري، أبي موقع لمحلي.','Hi Fakhry, I want a website for my shop.'],wa1:['هلا فخري، شفت صفحتك وأبي موقع لمحلي.','Hi Fakhry, I saw your page and want a website for my shop.'],waP:['هلا فخري، أبي باقة # درهم.','Hi Fakhry, I want the # AED package.']};
+var ST=[['تكلمني بالواتساب','Message me on WhatsApp','ونتفق على الباقة والسعر.','We agree on the package and the price.'],['أصمم موقعك','I design your site','من 3 إلى 7 أيام، وتعدل عليه مرتين.','3 to 7 days, with two rounds of changes.'],['تستلم الرابط جاهز','You get the link, ready','تدفع النص قبل، والنص عند التسليم.','Pay half before and half on delivery.']];
+var PK=[[300,'الأساسية','Basic','موقع بسيط يعرض منتجاتك، والطلب بالواتساب.','A simple site for your products, with orders on WhatsApp.','t300/index.html?k=perfumes'],[500,'المتقدمة','Advanced','بألوان محلك، مع سلة ودفع أونلاين وحجز.','Your colours, plus cart, online payment and bookings.','t500/index.html?k=perfumes'],[800,'الاحترافية','Pro','موقع سينمائي خاص فيك، بفيديو وعربي وإنجليزي.','A cinematic site made for you, with video, Arabic and English.','example-perfumes-khtia3']];
+var FT=[['يشتغل على الجوال','Works on phones',[1,1,1]],['منتجاتك بالصور والأسعار','Products with photos and prices',[1,1,1]],['الطلب على واتساب','Orders on WhatsApp',[1,1,1]],['تصميم بهوية وألوان محلك','Your brand identity and colours',[0,1,1]],['حركة وأنيميشن','Motion and animation',[0,['خفيفة','Light'],['احترافية','Pro']]],['سلة ودفع أونلاين (بطاقة، وApple Pay وtabby إذا توفر)','Cart and online payment (card, plus Apple Pay and tabby where available)',[0,1,1]],['أقسام وفلترة وعرض سريع','Categories, filters, quick view',[0,1,1]],['حجز مواعيد وآراء العملاء','Bookings and reviews',[0,1,1]],['تصميم خاص ما يتكرر','One of a kind design',[0,0,1]],['فيديوهات وصور بالذكاء الاصطناعي','AI made video and photos',[0,0,1]],['عربي وإنجليزي','Arabic and English',[0,0,1]]];
+var WAI='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3-.4-4.300-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.300-.2.300-.9.900-.9 2.200s.9 2.500 1.100 2.700c.1.200 1.900 2.900 4.600 4 1.700.7 2.400.8 3.200.7.500-.1 1.500-.6 1.700-1.200.2-.6.200-1.100.2-1.200-.1-.100-.3-.2-.5-.300Z"/></svg>';
+var L=0,cat='all',open=false,FIRST=7;
+try{if(localStorage.getItem('fs-lang')==='en')L=1}catch(e){}
+if(/[?&]lang=en/.test(location.search))L=1;
+var t=function(k,n){var x=T[k][L];return n===undefined?x:x.replace('#',n)},wa=function(m){return 'https://wa.me/971588563303?text='+encodeURIComponent(m)};
+function text(){
+ document.documentElement.lang=L?'en':'ar';document.documentElement.dir=L?'ltr':'rtl';
+ $$('[data-t]').forEach(function(e){e.textContent=t(e.dataset.t)});
+ $$('[data-wa]').forEach(function(a){a.href=wa(t(a.dataset.wa))});
+ $('#lang').textContent=L?'ع':'EN';$('#lang').setAttribute('aria-label',L?'العربية':'English');
+ $('#steps').innerHTML=ST.map(function(s,i){return '<li><span class="d">'+(i+1)+'</span><h3>'+s[L]+'</h3><p>'+s[2+L]+'</p></li>'}).join('');
+ $('#pk').innerHTML=PK.map(function(p){return '<div><span class="n">'+p[0]+'<small>'+t('aed')+'</small></span><span class="ds"><b>'+p[1+L]+'</b><span>'+p[3+L]+'</span></span><span class="ac"><a class="btn wa" href="'+wa(t('waP',p[0]))+'" target="_blank" rel="noopener">'+t('order')+'</a><a class="btn line" href="'+G+p[5]+'" target="_blank" rel="noopener">'+t('tryIt')+'</a></span></div>'}).join('');
+ $('#cmp').innerHTML='<table><thead><tr><th></th>'+PK.map(function(p){return '<th scope="col">'+p[0]+'</th>'}).join('')+'</tr></thead><tbody>'+FT.map(function(f){return '<tr><td>'+f[L]+'</td>'+f[2].map(function(v){return v&&v.length?'<td>'+v[L]+'</td>':v?'<td aria-label="'+t('yes')+'">✓</td>':'<td class="no" aria-label="'+t('no')+'">–</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>';
+ $('#chips').innerHTML=CATS.map(function(c){return '<button type="button" data-c="'+c[0]+'" aria-pressed="'+(c[0]===cat)+'">'+c[1+L]+' '+S.filter(function(s){return c[0]==='all'||s[2]===c[0]}).length+'</button>'}).join('');
+ grid();
+}
+function grid(){
+ $$('#grid video').forEach(function(v){near&&near.unobserve(v);vis&&vis.unobserve(v);v.pause()});
+ var all=S.filter(function(s){return cat==='all'||s[2]===cat}),cutIt=!open&&all.length>FIRST+1,l=cutIt?all.slice(0,FIRST):all;
+ $('#grid').innerHTML=l.map(function(s){return '<a class="t" href="'+G+s[1]+'" target="_blank" rel="noopener" style="--c:'+s[7]+';--i:'+s[8]+'"><b>'+s[3+L]+'</b><span>'+s[5+L]+'</span><video data-src="assets/'+s[0]+'.mp4" poster="assets/'+s[0]+'.webp" muted loop playsinline aria-hidden="true" tabindex="-1"></video></a>'}).join('')+'<a class="t you'+(l.length%2?'':' wide')+'" href="'+wa(t('wa1'))+'" target="_blank" rel="noopener">'+WAI+'<b>'+t('you')+'</b><span>'+t('chat')+'</span></a>';
+ $('#all').hidden=!cutIt;$('#all').textContent=t('all',all.length-FIRST);
+ $$('#grid video').forEach(watch);
+}
 
 /* videos load when close, play only on screen */
-var play=function(v){if(v.dataset.src&&!v.src)v.src=v.dataset.src;if(!RM){var p=v.play();p&&p.catch(function(){})}};
+var near,vis,play=function(v){if(v.dataset.src&&!v.src)v.src=v.dataset.src;if(!RM){var p=v.play();p&&p.catch(function(){})}},
+watch=function(v){v.muted=true;if(near){near.observe(v);vis.observe(v)}else play(v)};
 if('IntersectionObserver'in window){
- var near=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.target.dataset.src&&!e.target.src){e.target.preload='auto';e.target.src=e.target.dataset.src}})},{rootMargin:'60% 0px'}),
+ near=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.target.dataset.src&&!e.target.src){e.target.preload='auto';e.target.src=e.target.dataset.src}})},{rootMargin:'60% 0px'});
  vis=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?play(e.target):e.target.pause()})},{threshold:.05});
- $$('video').forEach(function(v){near.observe(v);vis.observe(v)});
-}else $$('video').forEach(play);
-if(RM)$('.name video').pause();
+}
+if(RM)$('.name video').pause();else watch($('.name video'));
 addEventListener('touchend',function(){$$('video').forEach(function(v){if(v.src&&v.paused){var r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)play(v)}})},{once:true,passive:true});
-
+$('#chips').onclick=function(e){var b=e.target.closest('button');if(!b)return;cat=b.dataset.c;$$('#chips button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});grid()};
+$('#all').onclick=function(){open=true;grid();var n=$$('#grid .t')[FIRST];n&&n.focus({preventScroll:true})};
+$('#lang').onclick=function(){L=L?0:1;try{localStorage.setItem('fs-lang',L?'en':'ar')}catch(e){}text()};
+text();
+if(location.hash==='#pkgs')$('#pkgs').scrollIntoView();
 })();
 </script>
 </body>
