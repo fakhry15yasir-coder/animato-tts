@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fakhry Yasir · مصمم مواقع في الإمارات</title>
+<meta name="claude:search" content="Arabic portfolio page of web designer Fakhry Yasir. A dark cinematic page with a video editing timeline that follows the scroll, his story, seven demo websites playing in phones, steps, packages and a WhatsApp button.">
+<meta name="description" content="فخري ياسر، مصمم مواقع في الإمارات. من مونتاج الفيديو إلى مواقع تتحرك.">
+<meta name="theme-color" content="#0e0d0c">
+<style>
+@font-face{font-family:Anton;src:url(assets/fonts/anton-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Alex;font-weight:500;src:url(assets/fonts/alexandria-arabic-500-normal.woff2) format('woff2');font-display:swap;unicode-range:U+0600-06FF,U+200C-200F}
+@font-face{font-family:Alex;font-weight:700;src:url(assets/fonts/alexandria-arabic-700-normal.woff2) format('woff2');font-display:swap;unicode-range:U+0600-06FF,U+200C-200F}
+@font-face{font-family:Alex;font-weight:500;src:url(assets/fonts/alexandria-latin-500-normal.woff2) format('woff2');font-display:swap;unicode-range:U+0000-00FF}
+@font-face{font-family:Alex;font-weight:700;src:url(assets/fonts/alexandria-latin-700-normal.woff2) format('woff2');font-display:swap;unicode-range:U+0000-00FF}
+@font-face{font-family:Plex;font-weight:400;src:url(assets/fonts/IBMPlexSansArabic-400-arabic.woff2) format('woff2');font-display:swap;unicode-range:U+0600-06FF,U+200C-200F}
+@font-face{font-family:Plex;font-weight:600;src:url(assets/fonts/IBMPlexSansArabic-600-arabic.woff2) format('woff2');font-display:swap;unicode-range:U+0600-06FF,U+200C-200F}
+@font-face{font-family:Plex;font-weight:400;src:url(assets/fonts/IBMPlexSansArabic-400-latin.woff2) format('woff2');font-display:swap;unicode-range:U+0000-00FF,U+2019}
+@font-face{font-family:Plex;font-weight:600;src:url(assets/fonts/IBMPlexSansArabic-600-latin.woff2) format('woff2');font-display:swap;unicode-range:U+0000-00FF,U+2019}
+html,body{background:#0e0d0c;margin:0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0e0d0c;--card:#181715;--line:#2f2c28;--fg:#f4efe6;--mute:#ada79c;--gold:#d6b27a;--ease:cubic-bezier(.22,1,.36,1);--tl:calc(60px + env(safe-area-inset-bottom));--hd:calc(64px + env(safe-area-inset-top))}
+body{color:var(--fg);font:400 17px/1.75 Plex,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:Alex,Plex,sans-serif;margin:0;font-weight:700;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:inherit;text-decoration:none}
+video,img{display:block}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.skip{position:fixed;inset-inline-start:-999px;z-index:99}.skip:focus{inset-inline-start:12px;top:12px;background:var(--fg);color:var(--bg);padding:8px 14px}
+header{position:fixed;inset:0 0 auto;z-index:30;height:var(--hd);display:flex;align-items:center;justify-content:space-between;padding:env(safe-area-inset-top) 16px 0;pointer-events:none}
+header>*{pointer-events:auto}
+.brand{font:700 15px Alex,sans-serif;background:rgba(14,13,12,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:0 16px;height:44px;display:flex;align-items:center;gap:.3em;border-radius:99px;direction:ltr}
+.brand b{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:99px;font:600 16px Plex,sans-serif;transition:transform .3s var(--ease),background .3s var(--ease);white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px;flex:none}
+.wa{background:#25d366;color:#06170c}
+header .btn{height:44px;padding:0 16px;font-size:15px}
+.line{border:1px solid #57524a}
+@media(hover:hover){.wa:hover{background:#3be07a}.line:hover{background:#26231f}}
+
+/* hero */
+.hero{min-height:100svh;padding:calc(var(--hd) + 8px) 16px calc(var(--tl) + 20px);display:flex;flex-direction:column;justify-content:center;gap:28px}
+.name{position:relative;isolation:isolate;overflow:hidden;direction:ltr;container-type:inline-size;width:100%;max-width:min(100%,58svh);margin-inline:auto}
+.name video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.name .m{position:relative;background:#000;color:#fff;mix-blend-mode:multiply;font-family:Anton,Impact,sans-serif;text-transform:uppercase;margin:-1px}
+.name .m span{display:block;white-space:nowrap;line-height:1.0;width:max-content}
+.name .l1{font-size:36.2cqw}.name .l2{font-size:48.3cqw}
+.name:after{content:"";position:absolute;inset:-1px;background:var(--bg);mix-blend-mode:lighten;pointer-events:none}
+.hero h1{font-size:clamp(24px,6.7vw,50px);line-height:1.45}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .txt p{color:var(--mute);margin-top:8px;max-width:34ch}
+.cta{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+@media(min-width:900px){.hero{flex-direction:row-reverse;align-items:center;justify-content:center;gap:72px;padding-inline:48px}.name{margin:0;flex:none;width:58svh}.hero .txt{max-width:520px}}
+
+/* story */
+.story{height:380svh;position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.beat{position:absolute;inset:calc(var(--hd) + 14px) 20px auto;opacity:0;max-width:560px;margin-inline:auto}
+.beat h2{font-size:clamp(26px,7vw,46px);line-height:1.4}
+.beat p{color:var(--mute);margin-top:6px}
+@media(min-width:900px){.beat{inset:0 max(48px,calc(50vw - 540px)) auto auto;top:36svh;width:460px;margin:0}}
+.cam{position:absolute;overflow:hidden;background:#000;left:0;top:0;will-change:transform,clip-path}
+.cam video{width:100%;height:100%;object-fit:cover}
+.trim{position:absolute;left:0;top:0;pointer-events:none;border-radius:12px;border:solid var(--gold);border-width:4px 18px}
+.trim:before,.trim:after{content:"";position:absolute;top:50%;width:3px;height:26px;margin-top:-13px;border-radius:3px;background:#241a0c}
+.trim:before{left:-11px}.trim:after{right:-11px}
+.bez{position:absolute;left:0;top:0;pointer-events:none;border:7px solid #23211e;outline:1px solid #4a463f;outline-offset:-1px;border-radius:36px;opacity:0}
+
+/* works */
+.intro{padding:88px 20px 56px;max-width:640px;margin:auto}
+.intro h2{font-size:clamp(32px,9vw,60px);line-height:1.35}
+.intro p{color:var(--mute);margin-top:12px}
+.shot{position:sticky;top:0;height:100svh;background:var(--c);color:var(--i);overflow:hidden;border-radius:28px 28px 0 0}
+.shot .in{height:100%;padding:calc(var(--hd) + 6px) 20px calc(var(--tl) + 14px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px;transform-origin:50% 0;will-change:transform}
+.shot h3{font-size:clamp(34px,10vw,72px);line-height:1.3}
+.shot .k{font-weight:600}
+.ph{justify-self:center;height:100%;aspect-ratio:390/844;border-radius:clamp(22px,4svh,40px);border:6px solid #14110f;background:#14110f;overflow:hidden;box-shadow:0 30px 50px -18px rgba(0,0,0,.45);display:block;transition:transform .5s var(--ease)}
+.ph:active{transform:scale(.98)}
+.ph video,.ph img{width:100%;height:100%;object-fit:cover;border-radius:clamp(16px,3.4svh,33px)}
+.shot .go{justify-self:stretch;background:var(--i);color:var(--c)}
+@media(min-width:900px){.shot .in{grid-template:1fr auto auto 1fr/1fr 1fr;max-width:1080px;margin:auto;column-gap:80px;row-gap:20px}.shot .tx{grid-area:2/1}.shot .go{grid-area:3/1;justify-self:start}.shot .ph{grid-area:1/2/5/3}}
+
+/* plan */
+.after{position:relative;z-index:2;background:var(--bg);border-radius:28px 28px 0 0}
+.sec{padding:88px 20px 24px;max-width:760px;margin:auto}
+.sec>h2{font-size:clamp(30px,8.4vw,52px);line-height:1.4}
+.steps{list-style:none;padding:0;margin:28px 0 0}
+.steps li{display:grid;grid-template-columns:104px 1fr;gap:4px 16px;padding:22px 0;border-top:1px solid var(--line)}
+.steps .d{color:var(--gold);font-weight:600;line-height:1.9}
+.steps h3{font-size:21px;line-height:1.6}
+.steps p{grid-column:2;color:var(--mute)}
+.offer{color:var(--gold);font-weight:600;margin-top:6px}
+.pk{display:grid;gap:12px;margin-top:26px}
+.pk a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;transition:transform .4s var(--ease),border-color .3s var(--ease)}
+.pk a:active{transform:scale(.985)}
+@media(hover:hover){.pk a:hover{border-color:var(--gold)}}
+.pk .n{font:400 44px/1 Anton,sans-serif;min-width:74px;direction:ltr}
+.pk .n small{display:block;font:400 13px Plex,sans-serif;color:var(--mute);margin-top:6px;text-align:start;direction:rtl}
+.pk b{font:700 18px/1.6 Alex,sans-serif;display:block}
+.pk span span{color:var(--mute);font-size:15px;line-height:1.6;display:block}
+.pk svg{width:22px;height:22px;color:var(--gold)}
+.more{display:inline-flex;min-height:44px;align-items:center;margin-top:12px;color:var(--gold);font-weight:600;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.end{padding:112px 20px calc(var(--tl) + 28px);max-width:760px;margin:auto}
+.end h2{font-size:clamp(44px,13.5vw,104px);line-height:1.3}
+.end p{color:var(--mute);margin-top:10px;max-width:36ch}
+.end .cta .btn{flex:1 1 100%}
+@media(min-width:600px){.end .cta .btn{flex:0 0 auto}}
+footer{border-top:1px solid var(--line);margin-top:72px;padding-top:18px;font-size:14px;color:var(--mute);line-height:1.8}
+
+/* timeline */
+.tl{position:fixed;inset:auto 0 0;z-index:30;background:rgba(14,13,12,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);padding:6px 12px calc(6px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px}
+.tc{direction:ltr;font:600 13px Plex,monospace;font-variant-numeric:tabular-nums;color:var(--gold);width:46px;text-align:center;flex:none}
+.trk{position:relative;flex:1;height:48px;display:flex;align-items:center;gap:2px;min-width:0}
+.trk button{appearance:none;border:0;padding:4px 0;margin:0;background:none;height:48px;min-width:0;cursor:pointer;flex-basis:0}
+.trk i{display:block;height:100%;border-radius:5px;background:var(--b,#37332d) center/auto 100%;opacity:.55;transition:opacity .3s var(--ease)}
+.trk .on i{opacity:1}
+.pl{position:absolute;top:0;bottom:0;right:0;width:2px;background:#fff;border-radius:2px;pointer-events:none;will-change:transform}
+.pl:before{content:"";position:absolute;top:-1px;left:-5px;width:12px;height:9px;background:#fff;clip-path:polygon(0 0,100% 0,100% 45%,50% 100%,0 45%)}
+@media(min-width:900px){.tl{padding-inline:32px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.story{height:auto}.stage{position:static;height:auto;padding:90px 20px 40px}.beat{position:static;opacity:1!important;transform:none!important;margin-bottom:36px}.cam,.trim,.bez{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#works">انتقل للمواقع</a>
+<header><a class="brand" href="#top" aria-label="Fakhry Studio"><span>Fakhry</span><b>Studio</b></a><a class="btn wa" data-wa="هلا فخري، أبي موقع لمحلي." target="_blank" rel="noopener">اطلب موقعك</a></header>
+<main>
+<section class="hero" id="top" data-clip="البداية">
+ <div class="name" role="img" aria-label="Fakhry Yasir"><video src="assets/hero.mp4" poster="assets/hero.webp" muted loop playsinline autoplay></video><div class="m" aria-hidden="true"><span class="l1">Fakhry</span><span class="l2">Yasir</span></div></div>
+ <div class="txt"><h1>كنت أمنتج فيديوهات.<br><em>الحين أصمم مواقع تتحرك.</em></h1><p>مصمم مواقع في الإمارات. انزل وشوف القصة لقطة لقطة.</p></div>
+</section>
+
+<section class="story" id="story" data-clip="القصة"><div class="stage">
+ <div class="cam"><video data-src="assets/shahda.mp4" poster="assets/shahda.webp" muted loop playsinline></video></div><div class="trim"></div><div class="bez"></div>
+ <div class="beat"><h2>وأنا صغير كنت مهووس بتصميم الفيديوهات.</h2><p>أقص اللقطة وأرجع أقصها، لين تضبط.</p></div>
+ <div class="beat"><h2>المونتاج علمني شي واحد.</h2><p>أول ثانية هي اللي تقرر إذا الناس تكمل ولا تطلع.</p></div>
+ <div class="beat"><h2>كبرت، وصرت مهووس بتصميم المواقع.</h2><p>نفس الإحساس، بس الحين الزبون يلمس اللقطة ويطلب منها.</p></div>
+</div></section>
+
+<section class="intro" id="works" data-clip="المواقع"><h2>7 مواقع من تصميمي.</h2><p>كلها شغالة، افتح أي واحد وجربه. المحلات تجريبية، سويتها عشان تشوف كيف بيطلع موقعك.</p></section>
+<div id="shots"></div>
+
+<div class="after">
+<section class="sec" data-clip="كيف نشتغل"><h2>كيف نشتغل مع بعض</h2>
+ <ol class="steps">
+  <li><span class="d">اليوم الأول</span><h3>تكلمني بالواتساب</h3><p>قول لي شو تبيع، وأي موقع من مواقعي عجبك.</p></li>
+  <li><span class="d">قبل ما نبدأ</span><h3>نتفق على كل شي</h3><p>سعر واضح ومكتوب. تدفع النص، والباقي عند التسليم.</p></li>
+  <li><span class="d">3 إلى 7 أيام</span><h3>أصمم وأنت تشوف</h3><p>أرسل لك الموقع على تلفونك، وتعدل عليه مرتين.</p></li>
+  <li><span class="d">التسليم</span><h3>موقعك يشتغل</h3><p>تستلم الرابط جاهز، وتحطه في الانستغرام وترسله لزباينك.</p></li>
+ </ol></section>
+<section class="sec" data-clip="الباقات"><h2>الباقات</h2><p class="offer">عرض الافتتاح لأول 3 عملاء.</p>
+ <div class="pk" id="pk"></div>
+ <a class="more" href="https://fakhrystudio.vercel.app/d/gallery#pkgs" target="_blank" rel="noopener">قارن الباقات بالتفصيل</a></section>
+<section class="end" data-clip="موقعك"><h2>اللقطة الجاية موقعك.</h2><p>أرسل لي اسم محلك، ونبدأ من هني.</p>
+ <div class="cta"><a class="btn wa" data-wa="هلا فخري، شفت صفحتك وأبي موقع لمحلي." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3-.4-4.300-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.300-.2.300-.9.900-.9 2.200s.9 2.500 1.100 2.700c.1.200 1.900 2.900 4.600 4 1.700.7 2.400.8 3.200.7.500-.1 1.500-.6 1.700-1.200.2-.6.200-1.100.2-1.200-.1-.100-.3-.2-.5-.300Z"/></svg>كلمني على واتساب</a>
+ <a class="btn line" href="https://www.instagram.com/designwithfakhry" target="_blank" rel="noopener"><span dir="ltr">@designwithfakhry</span></a>
+ <a class="btn line" href="https://fakhrystudio.vercel.app/d/gallery" target="_blank" rel="noopener">شوف المكتبة كاملة</a></div>
+ <footer>Fakhry Yasir، مؤسس Fakhry Studio في الإمارات.</footer></section>
+</div>
+</main>
+<nav class="tl" aria-label="أقسام الصفحة"><div class="trk" id="trk"><b class="pl"></b></div><span class="tc" id="tc" aria-hidden="true">00:00</span></nav>
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var RM=matchMedia('(prefers-reduced-motion:reduce)').matches,G='https://fakhrystudio.vercel.app/d/';
+var S=[
+['shahda','شهدة','عسل طبيعي','العسل ينصب قدامك وإنت تنزل.','#e9b65b','#2b1704'],
+['khatwa','خطوة','أحذية رياضية','كل سحبة، حذاء ولون جديد.','#f08a5c','#2a0f04'],
+['majlis-menu','بيت المجلس','منيو مطعم','منيو تلفه بإيدك وتطلب منه.','#4a1f40','#fbeadd'],
+['batla','بتلة','ورد وباقات','وردة وردة، لين تصير باقة.','#f5cbc8','#22301f'],
+['dar-al-oud','دار العود','عطور وعود','لف القارورة وشوفها من كل جهة.','#cdb592','#2a160c'],
+['qahwa-house','قهوة هاوس','كافيه','اختار كوبك وحجمه، واطلب.','#a94a24','#fff3e4'],
+['dakin','داكن','شوكولاتة يدوية','اللوح يلف ويوريك كل جهة منه.','#e2a3b5','#36101f']];
+var V={shahda:'assets/shahda',khatwa:'assets/khatwa','majlis-menu':'assets/majlis-menu',batla:'assets/batla','dar-al-oud':'assets/dar-al-oud','qahwa-house':'assets/qahwa-house',dakin:'assets/dakin'};
+$('#shots').innerHTML=S.map(function(s){return '<section class="shot" id="s-'+s[0]+'" data-clip="'+s[1]+'" data-img="'+V[s[0]]+'.webp" style="--c:'+s[4]+';--i:'+s[5]+'"><div class="in"><div class="tx"><h3>'+s[1]+'</h3><p><span class="k">'+s[2]+'.</span> '+s[3]+'</p></div><a class="ph" href="'+G+s[0]+'" target="_blank" rel="noopener" aria-label="افتح موقع '+s[1]+'"><video data-src="'+V[s[0]]+'.mp4" poster="'+V[s[0]]+'.webp" muted loop playsinline></video></a><a class="btn go" href="'+G+s[0]+'" target="_blank" rel="noopener">افتح الموقع</a></div></section>'}).join('');
+var AR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+$('#pk').innerHTML=[[300,'الأساسية','موقع بسيط يعرض منتجاتك، والطلب بالواتساب.'],[500,'المتقدمة','بألوان محلك، مع سلة ودفع أونلاين وحجز.'],[800,'الاحترافية','موقع سينمائي خاص فيك، بفيديو وعربي وإنجليزي.']].map(function(p){return '<a data-wa="هلا فخري، أبي باقة '+p[0]+' درهم." target="_blank" rel="noopener"><span class="n">'+p[0]+'<small>درهم</small></span><span><b>'+p[1]+'</b><span>'+p[2]+'</span></span>'+AR+'</a>'}).join('');
+$$('[data-wa]').forEach(function(a){a.href='https://wa.me/971588563303?text='+encodeURIComponent(a.dataset.wa)});
+
+/* videos load when close, play only on screen */
+var play=function(v){if(v.dataset.src&&!v.src)v.src=v.dataset.src;if(!RM){var p=v.play();p&&p.catch(function(){})}};
+if('IntersectionObserver'in window){
+ var near=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.target.dataset.src&&!e.target.src){e.target.preload='auto';e.target.src=e.target.dataset.src}})},{rootMargin:'120% 0px'}),
+ vis=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?play(e.target):e.target.pause()})},{threshold:.05});
+ $$('video').forEach(function(v){near.observe(v);vis.observe(v)});
+}else $$('video').forEach(play);
+if(RM)$('.name video').pause();
+addEventListener('touchend',function(){$$('video').forEach(function(v){if(v.src&&v.paused){var r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)play(v)}})},{once:true,passive:true});
+
+/* timeline */
+var secs=$$('[data-clip]'),trk=$('#trk'),pl=$('.pl'),tc=$('#tc'),tops=[],vh=innerHeight,max=1,cur=-1;
+var B=secs.map(function(s,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',s.dataset.clip);b.innerHTML='<i></i>';if(s.dataset.img)b.firstChild.style.cssText='background-image:url('+s.dataset.img+');background-size:cover;background-position:50% 35%';b.onclick=function(){scrollTo({top:tops[i]+(i&&s.className!=='shot'?0:0),behavior:RM?'auto':'smooth'})};trk.insertBefore(b,pl);return b});
+var shots=$$('.shot'),box=$('#shots');
+function measure(){vh=innerHeight;max=Math.max(1,document.documentElement.scrollHeight-vh);var bt=box.getBoundingClientRect().top+scrollY,sh=shots[0].offsetHeight;
+ tops=secs.map(function(s){var k=shots.indexOf(s);return k>=0?bt+k*sh:s.getBoundingClientRect().top+scrollY});
+ tops.forEach(function(t,i){B[i].style.flexGrow=Math.max(.35,Math.min(1.5,((tops[i+1]||max+vh)-t)/vh))});stage();draw()}
+var cam=$('.cam'),trim=$('.trim'),bez=$('.bez'),beats=$$('.beat'),story=$('.story'),W,H,cx,cy,sw;
+function stage(){sw=document.documentElement.clientWidth;var wide=sw>=900,top=wide?84:Math.max.apply(0,beats.map(function(b){return b.offsetTop+b.offsetHeight}))+22,av=vh-top-60-24;H=Math.min(av,wide?760:620);W=H*390/844;cx=wide?Math.max(sw/2-260,sw*.28):sw/2;cy=top+H/2;cam.style.width=W+'px';cam.style.height=H+'px'}
+var cl=function(x){return x<0?0:x>1?1:x},io=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+function put(e,x,y,w,h){e.style.transform='translate('+x+'px,'+y+'px)';e.style.width=w+'px';e.style.height=h+'px'}
+function draw(){var y=scrollY;
+ /* playhead */
+ var i=0;while(i<tops.length-1&&y+vh*.4>=tops[i+1])i++;
+ var a=i?tops[i]:0,b=i<tops.length-1?tops[i+1]:max+vh*.4,f=cl((y+(i?vh*.4:0)-a)/Math.max(1,b-a-(i?0:vh*.4)));
+ var r=B[i].getBoundingClientRect(),t=trk.getBoundingClientRect();pl.style.transform='translateX('+(-(t.right-r.right+r.width*f))+'px)';
+ if(i!==cur){B[cur]&&(B[cur].classList.remove('on'),B[cur].removeAttribute('aria-current'));B[i].classList.add('on');B[i].setAttribute('aria-current','true');cur=i}
+ var s=Math.round(y/max*60);tc.textContent=(s>59?'01:':'00:')+('0'+s%60).slice(-2);
+ if(RM)return;
+ /* story: a trimmed landscape clip opens into a phone */
+ var st=tops[1],p=cl((y-st)/(story.offsetHeight-vh));
+ if(y<st+story.offsetHeight&&y>st-vh){
+  var m=io(cl((p-.5)/.24)),cw=Math.min(sw-72,sw>=900?480:560),z0=cw/W,z=z0+(1-z0)*m,vis0=cw*9/16/z0,vb=vis0+(H-vis0)*m,off=(-.02*H)*(1-m);
+  /* small re-cuts while still a clip */
+  var tr=(1-m)*(.5-.5*Math.cos(cl(p/.45)*Math.PI*4))*.16,ix=W*tr,iw=W-ix*1.5;
+  var X=cx-W/2,Y=cy-H/2-(1-m)*H*.12;
+  cam.style.transform='translate('+X+'px,'+Y+'px) scale('+z+')';
+  var it=(H-vb)/2+off,ib=(H-vb)/2-off;cam.style.clipPath='inset('+Math.max(0,it)+'px '+(ix*.5)+'px '+Math.max(0,ib)+'px '+ix+'px round '+(8+24*m)/z+'px)';
+  var fx=cx+(-W/2+ix)*z,fy=Y+H/2+(it-H/2)*z,fw=iw*z,fh=(H-Math.max(0,it)-Math.max(0,ib))*z;
+  put(trim,fx-18,fy-4,fw+36,fh+8);trim.style.opacity=1-cl(m*3);
+  put(bez,fx-6,fy-6,fw+12,fh+12);bez.style.opacity=cl(m*3-2);
+  [[-1,.27],[.27,.52],[.52,2]].forEach(function(q,k){var o=cl((p-q[0])/.05)*cl((q[1]-p)/.05);beats[k].style.opacity=o;beats[k].style.transform='translateY('+(p<q[0]+.06?(1-o)*26:-(1-o)*26)+'px)'});
+ }
+ /* the covered site sinks back */
+ shots.forEach(function(s,k){var n=tops[2+1+k],q=k<shots.length-1?cl((y-n)/vh):0;s.firstChild.style.transform=q&&q<1?'scale('+(1-q*.08)+') translateY('+(-q*30)+'px)':''});
+}
+var tick=0;addEventListener('scroll',function(){if(!tick){tick=1;requestAnimationFrame(function(){tick=0;draw()})}},{passive:true});
+var lw=0;addEventListener('resize',function(){if(innerWidth!==lw||Math.abs(innerHeight-vh)>120){lw=innerWidth;measure()}});
+measure();document.fonts&&document.fonts.ready.then(measure);addEventListener('load',measure);
+})();
+</script>
+</body>
+</html>
