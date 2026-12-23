@@ -38,6 +38,8 @@ Made without filming: the desk template in `desk/` (real desk photo, live demo s
 1. دار العود: built, waiting for approval. Song: Montagem Alquimia (slowed), drop on the moment the site fills the screen (5.13 s).
 2. Next site gets its own song, pacing and text. Do not reuse this edit.
 
+Phone in the desk shot (`IPHONE=1`): iPhone 15 Pro, right side, below the monitor. It must never cover the desktop screen, and the desk photo itself stays unchanged. Text goes on the left between monitor and keyboard.
+
 Trending songs can only be added inside the Instagram/TikTok app, so the file is silent and cut to the song's beats.
 `episodes/001-mahfazti.js` is dropped: kept only as an example of the render engine.
 

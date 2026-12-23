@@ -1,4 +1,5 @@
 # python3 comp.py <framesDir> <outDir> <k/n | t1,t2,...>   desk plate + captured screen -> finished 1080x1920 frames
+# PHONE=<dir with hi/ and desk/ from iphone.py> PHFR=<phone framesDir>: adds the iPhone below the monitor, on the right
 import cv2, numpy as np, os, sys, json
 cv2.setNumThreads(1)
 FR,OUT,SEL=sys.argv[1:4]; FPS=30; B0,BT=5.13,.5445; H=1920
@@ -28,6 +29,18 @@ def heal(I):
 base_h,spill_h=heal(base),heal(spill); shm=cv2.GaussianBlur(MM.astype(np.float32)/255,(0,0),14)
 alpha=np.clip(cv2.GaussianBlur(cv2.dilate(key,np.ones((3,3))),(0,0),.8),0,1); al3=alpha[...,None]; vv=(YY-T[None])/hh[None]; vig=(1-.12*np.clip(vv,0,1)**2)[...,None].astype(np.float32)
 hook,cta=[cv2.imread(f+'.png',cv2.IMREAD_UNCHANGED).astype(np.float32)/255 for f in('hook','cta')]; TY=int(B[540]+42)
+PHD=os.environ.get('PHONE'); PKG=float(os.environ.get('PKG','1.25'))
+if PHD:
+    import json as _j
+    hook,cta=[cv2.imread(f+'.png',cv2.IMREAD_UNCHANGED).astype(np.float32)/255 for f in('hookp','ctap')]
+    L=lambda d,n:np.nan_to_num(np.load(f'{PHD}/{d}/{n}.npy')); g=_j.load(open(PHD+'/hi/geo.json')); px,py=g['crop'][:2]; pM,pK,pS,pm=[L('hi',n) for n in('M','K','S','mask')]
+    ph,pw=pM.shape[:2]; pa=np.clip(pM[...,3:],0,1); pm=np.clip(pm[...,:1],0,1); pM,pK,pS=pM[...,:3],pK[...,:3],pS[...,:3]*(1-pm)   # light the screen throws on itself is not real
+    pq=np.float32([[(x-px)*2,(y-py)*2] for x,y in g['screen']])
+    d0,d1,ds=[L('desk',n) for n in('D0','D1','DS')]; gx,gy=_j.load(open(PHD+'/desk/geo.json'))['crop'][:2]; dh,dw=d0.shape[:2]; dc=(slice(gy,gy+dh),slice(gx,gx+dw))
+    cov=cv2.erode((d1[...,3:]>.98).astype(np.float32),np.ones((3,3)))[...,None]; base0=np.maximum(cv2.GaussianBlur(d0[...,:3],(0,0),3),2e-3)
+    fe=np.clip(np.minimum(np.arange(dw)[None]/90,np.arange(dh)[:,None]/60),0,1)[...,None].astype(np.float32); fe=np.where(np.arange(dw)[None,:,None]>dw/2,np.minimum(1,np.arange(dh)[:,None,None]/60),fe).astype(np.float32)
+    shd=1-(1-np.clip(d1[...,:3].mean(-1,keepdims=True)/base0.mean(-1,keepdims=True),0,1))*cov*fe*.82; glow=np.clip(ds[...,:3]/base0,0,4)*cov*fe
+    shd=cv2.GaussianBlur(shd,(0,0),1.5)[...,None]; glow=cv2.GaussianBlur(glow,(0,0),2)
 CUR=json.load(open(FR+'/cur.json')); N=len(CUR); END=N/FPS
 def shake(t): return (9*np.sin(t*.83+1)+5*np.sin(t*1.9+2)+2*np.sin(t*4.1), 8*np.sin(t*.71+3)+4*np.sin(t*2.3+1)+2*np.sin(t*3.7+4), .35*np.sin(t*.6+.5)+.12*np.sin(t*1.7))
 def bloom(I,s,k=4): return cv2.resize(cv2.GaussianBlur(cv2.resize(I,(W//k,H//k),interpolation=cv2.INTER_AREA),(0,0),s/k),(W,H),interpolation=cv2.INTER_LINEAR)
@@ -43,10 +56,19 @@ for i in todo:
     sp=cv2.warpAffine(spr,Tm,(W,H))*np.clip(.45+.55*mean/.6,.45,1.15); a=cv2.warpAffine(ma,Tm,(W,H))[...,None]; sd=cv2.warpAffine(shm,Tm+np.float32([[0,0,6],[0,0,12]]),(W,H))[...,None]
     bg=(base_h+spill_h[...,None]*tint.astype(np.float32))*(1-.55*sd); bg=bg*(1-a)+sp*a
     out=bg*(1-al3)+lit; out=1-(1-out)*(1-bloom(lit,12,2)*.12)*(1-bloom(lit,60)*.13)
+    if PHD:
+        f=(cv2.imread(f"{os.environ['PHFR']}/{i:04d}.jpg").astype(np.float32)/255)**2.2; fh,fw=f.shape[:2]; mp=f.mean((0,1)); mon=np.maximum(mean,.02)**2.2
+        d=np.clip(out[dc],0,1)**2.2; out[dc]=(d*shd+(d+.0012)*glow*mp/np.maximum(mon,.06)*.55)**(1/2.2)
+        q4=cv2.getPerspectiveTransform(np.float32([[0,0],[fw,0],[fw,fh],[0,fh]]),pq); sc=cv2.warpPerspective(cv2.GaussianBlur(f,(0,0),.45),q4,(pw,ph),flags=cv2.INTER_LINEAR)*pm
+        lay=pM*mon*1.4+pK*PKG*np.float32([.86,.95,1])*(1-.6*pm)+pS*mp*1.7+sc*.93; pbl=cv2.GaussianBlur(cv2.resize(sc,(pw//8,ph//8),interpolation=cv2.INTER_AREA),(0,0),4)
     for im,t0,t1 in((hook,-1,B0-.2),(cta,B0+8*BT,END+1)):
         q=min((t-t0)/.14,(t1-t)/.14,1)
-        if q>0: A=im[...,3:]*q; out[TY:TY+320,:1080]=out[TY:TY+320,:1080]*(1-A)+im[...,:3]*A
+        if q>0: A=im[...,3:]*q; hh_,ww_=im.shape[:2]; X_=22 if PHD else 0; Y_=TY-8 if PHD else TY; out[Y_:Y_+hh_,X_:X_+ww_]=out[Y_:Y_+hh_,X_:X_+ww_]*(1-A)+im[...,:3]*A
     sx,sy,rot=shake(t); A=cv2.getRotationMatrix2D((540,960),rot,1.045+.03*t/END); A[0,2]+=sx; A[1,2]+=sy
     out=cv2.warpAffine(out,A,(1080,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
+    if PHD:   # phone is laid in at its own resolution, straight into the finished frame, so its text stays crisp
+        T2=np.vstack([A,[0,0,1]])@np.array([[.5,0,px-.25],[0,.5,py-.25],[0,0,1]]); T8=np.vstack([A,[0,0,1]])@np.array([[4,0,px],[0,4,py],[0,0,1]])
+        l=cv2.warpAffine(lay,T2[:2],(1080,H),flags=cv2.INTER_LINEAR); al=cv2.warpAffine(pa,T2[:2],(1080,H),flags=cv2.INTER_LINEAR)[...,None]; gl=cv2.warpAffine(pbl,T8[:2],(1080,H),flags=cv2.INTER_LINEAR)
+        out=np.clip((np.clip(out,0,1)**2.2)*(1-al)+l+gl*.010,0,1)**(1/2.2)
     n=cv2.GaussianBlur(np.random.default_rng(i).normal(0,.014,(H,1080)).astype(np.float32),(0,0),.8)
     cv2.imwrite(f'{OUT}/{i:04d}.jpg',(np.clip(out+n[...,None],0,1)*255).astype(np.uint8),[cv2.IMWRITE_JPEG_QUALITY,96])
