@@ -1,4 +1,4 @@
-// Usage: node render.js <episode.js> <site.har> <outDir> [part/parts]   Renders the real site inside a deterministic clock.
+// Usage: node render.js <episode.js> <site.har> <outDir> [k/n | t1,t2,...]   Renders the real site inside a deterministic clock.
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
 const ep=require(path.resolve(process.argv[2])),har=process.argv[3],out=process.argv[4];const stills=process.argv[5];
 const FPS=30,DT=1000/FPS;fs.mkdirSync(out,{recursive:true});
@@ -31,7 +31,7 @@ const step=n=>p.evaluate(([n,d])=>{const w=document.querySelector('iframe').cont
 await p.evaluate(()=>{const w=document.querySelector('iframe').contentWindow;w.document.documentElement.style.scrollBehavior='auto';[...w.document.images].forEach(i=>i.loading='eager')});
 await step(60);for(const y of ep.warm||[]){await p.evaluate(y=>document.querySelector('iframe').contentWindow.scrollTo(0,y),y);await step(12);await p.waitForTimeout(500)}
 await p.evaluate(y=>document.querySelector('iframe').contentWindow.scrollTo(0,y),ep.scroll[0][1]);await step(40);await p.waitForTimeout(700);
-const N=Math.round(ep.len*FPS);let down=false;const want=stills?new Set(stills.split(',').map(s=>Math.round(+s*FPS))):null;
+const N=Math.round(ep.len*FPS);let down=false;const part=/^(\d+)\/(\d+)$/.exec(stills||'');const want=part?{has:i=>Math.floor(i*part[2]/N)==part[1]-1}:stills?new Set(stills.split(',').map(s=>Math.round(+s*FPS))):null;
 for(let i=0;i<N;i++){const t=i/FPS;const [sy]=kf(ep.scroll,t),[x,y,op]=kf(ep.finger,t),cam=kf(ep.cam,t);let sh=[0,0];for(const s of ep.shake||[]){const k=t-s;if(k>=0&&k<.4){const a=13*(1-k/.4);sh=[a*Math.sin(i*2.7),a*Math.cos(i*3.9)]}}
  const drag=(ep.drags||[]).some(([a,b])=>t>=a&&t<b),taps=(ep.taps||[]).filter(s=>Math.round(s*FPS)==i).length;
  const ns=(ep.notifs||[]).filter(n=>t>=n.t&&t<n.end+.25);

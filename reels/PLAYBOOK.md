@@ -4,6 +4,9 @@ Goal: short comedy where the real demo site is the *stage*, never an ad about a 
 
 ## Hard rules
 - One reel a day. Never the same format two days running. Never reuse a joke, riff or end line.
+- Sound: the owner's own recorded voice. No synthesized music or sound effects, no AI voice.
+- Score hook, joke, twist, clean picture and voice honestly before showing anything. Anything you would mark down gets fixed first, not reported as a weakness afterwards.
+- No recorded voice for an episode = it is not finished: do not post it, ask for the lines.
 - Banned (already overused): phone in a hand, blurred end card, "اكتب X في الخاص" on screen, price list, "which one would you buy from", showcase montages.
 - Site shown exactly as it is, from the live demo library: https://fakhrystudio.vercel.app/studio/demos
 - Real joke first, Emirati Arabic, 10-16 s, motion and text on frame 0, a twist in the last 4 s, one light line about the shop owner's own site.
@@ -22,7 +25,7 @@ Goal: short comedy where the real demo site is the *stage*, never an ad about a 
 ## Next ideas
 | # | Format | Site | Premise |
 |---|---|---|---|
-| 001 | 1 | دار العود | wallet: "شيل صبعك" ... then leaves the group (DONE) |
+| 001 | 1 | دار العود | wallet begs him to leave, then falls for it: "خذ ثنتين" (picture done, waiting for voice) |
 | 002 | 2 | قهوة هاوس | pause = your drink today, one of the options is "ماي" |
 | 003 | 3 | خطوة | shoes argue over who he will wear, the old pair joins the chat |
 | 004 | 4 | داكن | commentary on a dieter approaching chocolate |
@@ -33,7 +36,7 @@ Goal: short comedy where the real demo site is the *stage*, never an ad about a 
 After 7 posts read the numbers (views, skip rate, shares) and make more of the best format, drop the worst.
 
 ## Build
-`./build.sh episodes/NNN-name.js <workdir>` gives reel.mp4 and sheet.jpg. Episode fields: see `episodes/001-mahfazti.js`; test frames with `node render.js <ep> <har> <out> 0,2.5,6`.
+`./build.sh episodes/NNN-name.js <workdir>` gives reel.mp4 and sheet.jpg. Put the recording, cut to the episode timing, at `<workdir>/vo.wav`; without it the result is a silent guide. Episode fields: see `episodes/001-mahfazti.js`; test frames with `node render.js <ep> <har> <out> 0,2.5,6`.
 
 ## Log
 | Date | Episode | Instagram | TikTok | 24h views IG / TT | Skip % |
