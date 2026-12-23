@@ -50,11 +50,12 @@ img{display:block;max-width:100%}
 .word i{display:inline-block;font-style:normal;will-change:transform}
 .layer{position:absolute;inset:0;mix-blend-mode:multiply;will-change:transform;pointer-events:none}
 .layer.wl{mix-blend-mode:normal}
-.bottle{position:absolute;left:50%;mix-blend-mode:multiply;transform:translate(calc(-50% + var(--mx,0)*10px),calc(var(--my,0)*8px));transition:transform .8s var(--ease)}
+.bottle{position:absolute;left:50%;transform:translate(calc(-50% + var(--mx,0)*10px),calc(var(--my,0)*8px));transition:transform .8s var(--ease)}
 .bottle img{display:block;width:100%;height:auto;mix-blend-mode:multiply;animation:float 6s ease-in-out infinite alternate}
 .piece{position:absolute;transform:translate(calc(var(--mx,0)*var(--d)*1px),calc(var(--my,0)*var(--d)*1px));transition:transform .9s var(--ease)}
-.piece img{display:block;width:100%;height:auto;mix-blend-mode:multiply;animation:bob var(--t,4s) ease-in-out var(--dl,0s) infinite alternate;rotate:var(--r,0deg)}
-.layer.cl .piece{filter:blur(7px)}
+.piece img{display:block;width:100%;height:auto;animation:bob var(--t,4s) ease-in-out var(--dl,0s) infinite alternate;rotate:var(--r,0deg)}
+.layer.cl .piece img{scale:1.222}
+.hero.off *{animation-play-state:paused!important}
 @keyframes bob{from{translate:0 -7px;rotate:calc(var(--r,0deg) - 3deg)}to{translate:0 7px;rotate:calc(var(--r,0deg) + 3deg)}}
 @keyframes float{from{translate:0 -4px}to{translate:0 4px}}
 
@@ -199,7 +200,7 @@ footer nav{display:flex;gap:16px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;background:var(--ink);color:#110b0d;border-radius:14px;padding:12px 18px;font-weight:500;font-size:15px;z-index:60;box-shadow:0 14px 40px rgba(0,0,0,.4);transition:transform .5s var(--ease);max-width:calc(100% - 32px)}
 .toast.show{transform:translate(-50%,0);visibility:visible}
 
-.menu{position:fixed;inset:0;z-index:50;background:rgba(17,11,13,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:flex;flex-direction:column;padding:90px 28px 28px;gap:6px;opacity:0;pointer-events:none;transition:opacity .4s var(--ease)}
+.menu{position:fixed;inset:0;z-index:50;background:rgba(17,11,13,.97);display:flex;flex-direction:column;padding:90px 28px 28px;gap:6px;opacity:0;pointer-events:none;transition:opacity .4s var(--ease)}
 .menu.open{opacity:1;pointer-events:auto}
 .menu a{font-family:var(--display);font-size:40px;line-height:1.4;opacity:0;transform:translateY(24px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
 .menu.open a{opacity:1;transform:none}
@@ -207,7 +208,7 @@ footer nav{display:flex;gap:16px}
 
 
 
-.bottle video{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;animation:float 6s ease-in-out infinite alternate;background:transparent}
+.bottle video{display:block;width:100%;height:100%;object-fit:contain;animation:float 6s ease-in-out infinite alternate;background:transparent}
 /* showroom */
 .show{position:relative;padding:80px 0 72px;transition:background .8s var(--ease);background:var(--sc,#dcc5a6);color:var(--sk,#2a1810);overflow:hidden}
 .show .eyebrow{color:inherit;opacity:.7}
@@ -695,11 +696,11 @@ addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 const slidesEl = document.getElementById("slides"), tabsEl = document.getElementById("tabs"), dotsEl = document.getElementById("dots"), uline = document.getElementById("uline");
 // [dx, dy, size, rotation, sheet item, layer] in units of the bottle height
 const PIECES = [[-0.42,-0.30,0.21,-12,0,"f"],[0.40,-0.22,0.22,10,1,"f"],[-0.52,0.10,0.26,-6,2,"f"],[0.52,0.16,0.20,18,3,"f"],[0.31,0.35,0.19,-14,0,"f"],[-0.33,0.38,0.16,24,3,"f"],[-0.80,0.46,0.42,8,2,"c"],[0.76,-0.50,0.34,20,1,"c"]];
-function piece(i,p){ return `<div class="piece" data-p="${PIECES.indexOf(p)}" style="--d:${p[5]==="c"?40:(18+Math.abs(p[0])*20)|0}"><img src="assets/ing${i}${p[4]}.webp" alt="" style="--r:${p[3]}deg;--t:${(3.2+Math.random()*1.8).toFixed(2)}s;--dl:${(-Math.random()*4).toFixed(2)}s"></div>`; }
+function piece(i,p){ return `<div class="piece" data-p="${PIECES.indexOf(p)}" style="--d:${p[5]==="c"?40:(18+Math.abs(p[0])*20)|0}"><img src="assets/ing${i}${p[4]}${p[5]==="c"?"b":""}.webp" alt=""${i?' loading="lazy"':""} decoding="async" style="--r:${p[3]}deg;--t:${(3.2+Math.random()*1.8).toFixed(2)}s;--dl:${(-Math.random()*4).toFixed(2)}s"></div>`; }
 SCENTS.forEach((s,i) => {
   const sl = document.createElement("div"); sl.className = "slide" + (i===0?" on":""); sl.style.background = s.bg;
   sl.innerHTML = `<div class="layer wl" data-f=".40"><div class="word" style="color:${s.wordColor}"><i>${s.word}</i></div></div>`
-    + `<div class="layer bl" data-f=".15"><div class="bottle"><video src="assets/spin${i}.mp4" poster="assets/b-${s.key}.webp" muted loop playsinline preload="${i===0?"auto":"metadata"}" aria-label="قارورة ${s.tab} تدور"></video></div></div>`
+    + `<div class="layer bl" data-f=".15"><div class="bottle"><video src="assets/spin${i}.mp4" ${i===0?`poster="assets/b-${s.key}.webp"`:`data-poster="assets/b-${s.key}.webp"`} muted loop playsinline preload="${i===0?"auto":"none"}" aria-label="قارورة ${s.tab} تدور"></video></div></div>`
     + `<div class="layer fl" data-f=".55">${PIECES.filter(p=>p[5]==="f").map(p=>piece(i,p)).join("")}</div>`
     + `<div class="layer cl" data-f=".75">${PIECES.filter(p=>p[5]==="c").map(p=>piece(i,p)).join("")}</div>`;
   slidesEl.appendChild(sl);
@@ -765,7 +766,11 @@ addEventListener("pointerup", e => { if (px===null) return; const dx=e.clientX-p
 setInterval(() => { if (!document.hidden && performance.now()-lastUser > 7000 && heroVisible) go(cur+1, 1, false); }, 5400);
 function playSpin(i){ slides.forEach((sl,k)=>{ const v = sl.querySelector("video"); if (k===i){ if(RM) return; try{ v.currentTime = 0; }catch(e){} v.play().catch(()=>{}); } else setTimeout(()=>v.pause(), 1000); }); }
 playSpin(0);
-let heroVisible = true; new IntersectionObserver(es => heroVisible = es[0].isIntersecting).observe(hero);
+let heroVisible = true;
+// off screen the hero stops working, so the rest of the page scrolls freely
+new IntersectionObserver(es => { heroVisible = es[0].isIntersecting; hero.classList.toggle("off", !heroVisible); if (RM) return; const v = slides[cur].querySelector("video"); if (heroVisible) v.play().catch(()=>{}); else v.pause(); }).observe(hero);
+// the other bottles load after the first screen is ready, not with it
+addEventListener("load", () => setTimeout(() => slides.forEach(sl => { const v = sl.querySelector("video"); if (v.dataset.poster) v.poster = v.dataset.poster; }), 1200));
 
 const RMQ = 0; /* ---------- marquee ---------- */
 const mqT = ["باتشولي","ياسمين","هيل","جلد","فانيلا","مسك أبيض","برغموت","عنبر"].map(x=>`<span>${x}</span><em>·</em>`).join("");
@@ -859,6 +864,7 @@ function showSet(k){
   swEl.querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed", i===k));
   spinImg.src = `assets/b-${s.key}.webp`; spinImg.alt = "قارورة " + s.tab;
   lb.style.opacity = 1; lb.firstElementChild.style.width = "0%";
+  if (!showOn) return; // the turning frames load when the visitor reaches the bottle
   loadSet(k).then(() => { if (sIdx===k){ lb.style.opacity = 0; draw(); } });
 }
 SCENTS.forEach((s,i) => { const b = document.createElement("button"); b.style.setProperty("--dot", s.bg); b.innerHTML = `<i></i>${s.tab}`; b.onclick = () => { showSet(i); vel = 9; }; swEl.appendChild(b); });
@@ -876,7 +882,7 @@ addEventListener("pointercancel", () => { drag = null; });
 (function tick(now){ requestAnimationFrame(tick); if (!showOn || drag || RM) return;
   if (Math.abs(vel) > 0.05){ ang += vel; vel *= 0.94; draw(); }
   else if (now - idleAt > 1600){ ang += 0.16; draw(); } })(0);
-new IntersectionObserver(es => { showOn = es[0].isIntersecting; if (showOn && !frames[sIdx].length) showSet(sIdx); }, {rootMargin:"200px"}).observe(showEl);
+new IntersectionObserver(es => { showOn = es[0].isIntersecting; if (showOn && !frames[sIdx].length) showSet(sIdx); }, {rootMargin:"-40px"}).observe(showEl);
 showSet(0);
 
 /* ---------- quiz ---------- */
