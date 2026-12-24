@@ -12,3 +12,7 @@
 ## الصوت
 - الموسيقى: House Vibez (Mixkit، من مكتبة video-shotcraft)، 122 نبضة.
 - المؤثرات: Pixabay (من HyperFrames) و Mixkit. الملفات الأصلية ما انحفظت هني.
+
+## Timing
+
+`warp.py` maps the choreography beats to a 92 BPM song ("Boom Clap", Charli XCX): each shop world opens on a "Boom" (0.87 s, then every 5.22 s). It writes `worlds/warp.json`. `gen.py` mixes the song; `gen.py sfx` builds the effects-only version, for adding the song inside the app. The song file is not in the repo.

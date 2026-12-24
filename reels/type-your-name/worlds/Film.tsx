@@ -2,9 +2,12 @@
 import React from 'react';
 import {AbsoluteFill, Easing, Img, staticFile, useCurrentFrame} from 'remotion';
 import TOP from './top.json';
+import WARP from './warp.json';
 import FONTS from './fonts.json';
 const A = (f: string) => staticFile('sn/' + f);
-const T = 60 / 122.01;                       // one beat, seconds
+// film time runs on the song: seconds -> choreography beat
+const B = (t: number) => {const x = Math.max(0, t) * WARP.hz, i = Math.min(WARP.b.length - 2, Math.floor(x)); return WARP.b[i] + (WARP.b[i + 1] - WARP.b[i]) * (x - i);};
+const END = WARP.b.findIndex((b) => b >= 28) / WARP.hz;
 const cl = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const seg = (x: number, a: number, b: number) => cl((x - a) / (b - a));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -147,10 +150,10 @@ const worldAt = (b: number) => (b < D[0].end ? 0 : b < D[1].end ? 1 : 2);
 const PTS = [[0, 0], [390, 0], [0, 844], [390, 844], [195, 422], [332, 35]];
 const proj = (c: Cam, p: number[]) => [540 + (p[0] - c.x) * c.z, 1920 * MID + (p[1] - c.y) * c.z];
 // adaptive shutter: 180 degrees, one sample per ~9 px of travel
-export const FRAMES = Math.round(28 * T * 30);
+export const FRAMES = Math.round(END * 30);
 export const SAMPLES: [number, number][] = [];
 for (let f = 0; f < FRAMES; f++) {
-  const b = f / 30 / T, d = .25 / 30 / T, w = D[worldAt(b)], A0 = camAt(w, b - d), A1 = camAt(w, b + d);
+  const b = B(f / 30), d = (B((f + .25) / 30) - B((f - .25) / 30)) / 2, w = D[worldAt(b)], A0 = camAt(w, b - d), A1 = camAt(w, b + d);
   let m = 0;
   for (const p of PTS) {const u = proj(A0, p), v = proj(A1, p); if (u[0] > -300 && u[0] < 1380 && u[1] > -300 && u[1] < 2220) m = Math.max(m, Math.hypot(u[0] - v[0], u[1] - v[1]));}
   let n = Math.ceil(m / 9);
@@ -165,6 +168,6 @@ for (let f = 0; f < FRAMES; f++) {
 export const Film: React.FC<{sub?: boolean}> = ({sub}) => {
   const fr = useCurrentFrame();
   const [f, o] = sub ? SAMPLES[fr] : [fr, 0];
-  const b = Math.max(0, (f + o) / 30 / T), bq = f / 30 / T, i = worldAt(bq);
+  const b = B((f + o) / 30), bq = B(f / 30), i = worldAt(bq);
   return <World w={D[i]} b={b} bq={bq} prev={['#F5F0E8', `rgb(${(TOP as any).milaqa[0]})`, `rgb(${(TOP as any).miqat[0]})`][i]} />;
 };
