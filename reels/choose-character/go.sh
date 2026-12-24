@@ -1,0 +1,2 @@
+N=10; node full.js fr $N && for k in 0 1 2 3; do ffmpeg -v error -y -start_number $((k*150*N)) -framerate 300 -i fr/%05d.jpg -frames:v 150 -vf "tmix=frames=$N,select='eq(mod(n,$N),$((N-1)))',setpts=N/30/TB,format=yuv420p" -r 30 -c:v libx264 -threads 1 -preset fast -crf 6 p$k.mp4 & done; wait
+for k in 0 1 2 3; do echo "file p$k.mp4"; done > l.txt; ffmpeg -v error -y -f concat -i l.txt -c:v libx264 -preset medium -crf 15 -pix_fmt yuv420p -movflags +faststart -color_primaries bt709 -color_trc bt709 -colorspace bt709 "$1"; echo ENC
