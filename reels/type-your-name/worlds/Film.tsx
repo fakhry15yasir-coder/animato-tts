@@ -31,7 +31,7 @@ const D: W[] = [
     scroll: [[0, 0], [.2, 0], [1.0, 2450], [1.15, 2560], [2.6, 5000], [3, 5150]],
     camT: [14.4, 15.5, 17.8], cam: [{x: 195, y: 445, z: 2.0, rx: 0, ry: 0, rz: 0}, {x: 198, y: 432, z: 2.0, rx: 8, ry: 14, rz: -2}, {x: 192, y: 458, z: 2.08, rx: 10, ry: -14, rz: 2.5}]},
   {id: 'batla', name: 'بتلة', font: 'Baloo', weight: 700, size: 24, col: 'rgb(34,48,26)', right: 370, cy: 35.8, w: 35.3, bg: '#F6D3CF',
-    a: 19.6, type0: 19.65, dt: 0.2, flood: 20.5, pull: [21.9, 23], rew: [99, 99], push: [99, 99], del: 99, end: 29,
+    a: 19.6, type0: 19.75, dt: 0.2, flood: 20.5, pull: [21.9, 23], rew: [99, 99], push: [99, 99], del: 99, end: 29,
     src: [[22.8, 0.1], [25.1, 2.5], [25.85, 3]],
     scroll: [[0, 0], [.2, 0], [2.4, 2250], [3, 2500]],
     camT: [23, 25.4, 28.6], cam: [{x: 195, y: 445, z: 2.0, rx: 0, ry: 0, rz: 0}, {x: 205, y: 430, z: 1.98, rx: 5, ry: 16, rz: -2.5}, {x: 192, y: 436, z: 2.0, rx: 3, ry: -9, rz: 1.5}]},
@@ -41,14 +41,15 @@ const q = (t: number) => (t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 const mc = (a: Cam, b: Cam, t: number): Cam => {const z = a.z * Math.pow(b.z / a.z, t), u = Math.abs(b.z / a.z - 1) < .3 ? t : (1 / z - 1 / a.z) / (1 / b.z - 1 / a.z); return {x: mix(a.x, b.x, u), y: mix(a.y, b.y, u), z, rx: mix(a.rx, b.rx, t), ry: mix(a.ry, b.ry, t), rz: mix(a.rz, b.rz, t)};};
 const camAt = (w: W, b: number): Cam => {
   const m = macro(w);
+  if (w.id === 'batla') m.x -= 6.4 * (1 - io2(seg(b, 19.75, 20.5))); // the caret starts where the last name left it
   if (b < w.pull[0]) return m;
   if (b < w.pull[1]) return mc(m, w.cam[0], io(seg(b, ...w.pull)));
   // smooth path through the phone views (blend of overlapping eases = no stop on the way)
   let c = w.cam[0]; for (let i = 1; i < w.cam.length; i++) c = mc(c, w.cam[i], io2(seg(b, w.camT[i - 1] - (i > 1 ? .5 : 0), w.camT[i] + .3)));
   return mc(c, m, io(seg(b, ...w.push)));
 };
-// going home: one clean dissolve to the top of the page, never a strobe through every screen
-const homeAt = (w: W, b: number) => seg(b, w.rew[0], w.rew[0] + .42);
+// going home: the page is flung back to its top in one swipe
+const homeAt = (w: W, b: number) => seg(b, w.rew[0], w.rew[0] + .7);
 const srcAt = (w: W, b: number) => (homeAt(w, b) >= 1 ? 0 : pl(w.src, b));
 const MID = 0.47; // camera centre on the frame's height
 const P3 = 2600;
@@ -68,8 +69,8 @@ const Props: React.FC<{w: W; b: number; front: boolean}> = ({w, b, front}) => <>
       {w.id === 'batla' && b > 20 && [['v_c1', -220, 300, -900, -800, 330, 160], ['v_y1', 200, 260, 820, -760, 280, -200], ['v_c3', 60, 380, 640, 980, 320, 220], ['v_w2', -60, 330, -720, 900, 260, -240], ['v_k1', 0, 250, -100, -1250, 260, 200], ['v_y3', 280, 330, 1200, 240, 280, -260], ['v_c2', -300, 340, -1250, 300, 320, 260], ['v_k3', 40, 420, 120, 1300, 240, 200]].map((f, i) => <Fly front={front} key={i} src={f[0] + '.webp'} t={seg(b, 20.6 + i * .13, 22.2 + i * .15)} x0={+f[1]} y0={+f[2]} x1={+f[3]} y1={+f[4]} s={+f[5]} r={+f[6]} near={2.8} />)}</>;
 const World: React.FC<{w: W; b: number; bq: number; prev: string}> = ({w, b, bq, prev}) => {
   const c = camAt(w, b), m = macro(w);
-  const st = srcAt(w, bq), fi = Math.round(cl(st, 0, 3) * 30), hm = homeAt(w, bq), scr = hm > 0 ? 70 * (1 - out(seg(b, w.rew[0] + .1, w.rew[0] + .8))) : pl(w.scroll, st, q);
-  const tc = ((TOP as any)[w.id][fi] as number[]).map((v, i) => mix(v, (TOP as any)[w.id][0][i], hm < 1 ? hm : 0));
+  const st = srcAt(w, bq), fi = Math.round(cl(st, 0, 3) * 30), hm = homeAt(w, bq), sw = io2(homeAt(w, b)), scr = hm > 0 ? 844 * (1 - sw) : pl(w.scroll, st, q);
+  const tc = ((TOP as any)[w.id][fi] as number[]).map((v, i) => mix(v, (TOP as any)[w.id][0][i], hm < 1 ? sw : 0));
   const fl = seg(b, w.flood, w.flood + .8), R = 2300 * io2(fl);
   const n = b < w.flood ? Math.floor((b - w.type0) / w.dt) + (w.a === 0 ? 2 : 1) : 99;
   const del = b > w.del ? Math.floor((b - w.del) / .1) + 1 : 0;
@@ -111,11 +112,11 @@ const World: React.FC<{w: W; b: number; bq: number; prev: string}> = ({w, b, bq,
         <div style={{position: 'absolute', left: 540 - R, top: 1920 * MID - 60 - R, width: 2 * R, height: 2 * R, borderRadius: '50%', boxShadow: `inset 0 0 ${120}px ${30}px rgba(255,255,255,${.55 * (1 - fl)})`}} />
         <AbsoluteFill style={{perspective: P3, perspectiveOrigin: `50% ${MID * 100}%`}}>
           <div style={{position: 'absolute', left: 540, top: 1920 * MID, width: 0, height: 0, transformStyle: 'preserve-3d', transform: `rotateX(${c.rx}deg) rotateY(${c.ry}deg) rotateZ(${c.rz}deg) scale(${c.z}) translate(${-c.x}px,${-c.y}px)`}}>
-            {[0, 1, 2, 3, 4].map((i) => <div key={i} style={{position: 'absolute', left: -pad - ext, top: -pad - ext, width: 390 + 2 * pad + 2 * ext, height: 844 + 2 * pad + 2 * ext, borderRadius: 62 + ext, background: i === 4 ? '#0b0b0d' : i === 0 ? '#1b1b1f' : '#8d8d92', transform: `translateZ(${-14 + i * 3}px)`, boxShadow: i === 0 ? `0 60px 90px -10px rgba(0,0,0,${dark ? .55 : .3}), 0 14px 26px rgba(0,0,0,.18)` : i === 4 ? 'inset 0 0 0 1.6px #a9a9b0, inset 0 0 0 2.6px #2a2a2e' : undefined}} />)}
+            {ext < 100 && [0, 1, 2, 3, 4].map((i) => <div key={i} style={{position: 'absolute', left: -pad - ext, top: -pad - ext, width: 390 + 2 * pad + 2 * ext, height: 844 + 2 * pad + 2 * ext, borderRadius: 62 + ext, background: i === 4 ? '#0b0b0d' : i === 0 ? '#1b1b1f' : '#8d8d92', transform: `translateZ(${-14 + i * 3}px)`, boxShadow: i === 0 ? `0 60px 90px -10px rgba(0,0,0,${dark ? .55 : .3}), 0 14px 26px rgba(0,0,0,.18)` : i === 4 ? 'inset 0 0 0 1.6px #a9a9b0, inset 0 0 0 2.6px #2a2a2e' : undefined}} />)}
             {<div style={{position: 'absolute', left: -ext, top: -ext, width: 390 + 2 * ext, height: 844 + 2 * ext, borderRadius: 54 + ext, overflow: 'hidden', background: wallCol}}>{ext > .5 && phoneIn > 0 && [['0,-844', '1,-1'], ['390,0', '-1,1'], ['390,-844', '-1,-1']].map(([t, k]) => <Img key={t} src={A(plate ? `${w.id}_plate.jpg` : `${w.id}/${String(fi).padStart(3, '0')}.jpg`)} style={{position: 'absolute', left: ext + +t.split(',')[0], top: ext + +t.split(',')[1], width: 390, height: 844, transform: `scale(${k})`, opacity: phoneIn}} />)}
               <div style={{position: 'absolute', left: ext, top: ext, width: 390, height: 844, opacity: phoneIn}}>
-              {!plate || b > w.pull[1] - .35 ? <Img src={A(`${w.id}/${String(fi).padStart(3, '0')}.jpg`)} style={{position: 'absolute', width: 390, height: 844}} /> : null}
-              {hm > 0 && hm < 1 && <Img src={A(`${w.id}/000.jpg`)} style={{position: 'absolute', width: 390, height: 844, opacity: hm}} />}
+              {!plate || b > w.pull[1] - .35 ? <Img src={A(`${w.id}/${String(fi).padStart(3, '0')}.jpg`)} style={{position: 'absolute', top: hm > 0 && hm < 1 ? 844 * sw : 0, width: 390, height: 844}} /> : null}
+              {hm > 0 && hm < 1 && <Img src={A(`${w.id}/000.jpg`)} style={{position: 'absolute', top: -844 * (1 - sw), width: 390, height: 844}} />}
               {pop > 0 && <Img src={A('batla_plate.jpg')} style={{position: 'absolute', width: 390, height: 844}} />}
               {plate && <Img src={A(`${w.id}_plate.jpg`)} style={{position: 'absolute', width: 390, height: 844, opacity: 1 - seg(b, w.pull[1] - .3, w.pull[1])}} />}
             </div></div>}
@@ -125,13 +126,13 @@ const World: React.FC<{w: W; b: number; bq: number; prev: string}> = ({w, b, bq,
       <Props w={w} b={b} front={false} />
       <AbsoluteFill style={{perspective: P3, perspectiveOrigin: `50% ${MID * 100}%`}}>
         <div style={{position: 'absolute', left: 540, top: 1920 * MID, width: 0, height: 0, transformStyle: 'preserve-3d', transform: `rotateX(${c.rx}deg) rotateY(${c.ry}deg) rotateZ(${c.rz}deg) scale(${c.z}) translate(${-c.x}px,${-c.y}px)`}}>
-          {scr < 60 && <div style={{position: 'absolute', left: w.right, top: w.cy - scr, width: 0, height: 0, transform: `scale(${1 / K})`}}>
-            <div style={{position: 'absolute', right: 0, top: -30 * K, height: 60 * K, display: 'flex', alignItems: 'center', direction: 'rtl', whiteSpace: 'nowrap', fontFamily: w.font, fontWeight: w.weight, fontSize: w.size * K, lineHeight: 1, color: w.col}}>
-              {txt ? <span>{txt}</span> : null}<i style={{width: w.w * .034 * K, height: w.size * .98 * K, marginRight: txt ? w.w * .05 * K : 0, background: w.col, opacity: cur, borderRadius: 4, flex: 'none', transform: `translateY(${w.size * -.04 * K}px)`}} />
+          {scr < 66 && <div style={{position: 'absolute', left: w.right, top: w.cy - scr, width: 0, height: 0, transform: `scale(${1 / K})`}}>
+            <div style={{position: 'absolute', right: 0, top: -30 * K, height: 60 * K, clipPath: scr > .5 ? `inset(${Math.max(0, scr + 30 - w.cy) * K}px -40px 0 -40px)` : undefined, display: 'flex', alignItems: 'center', direction: 'rtl', whiteSpace: 'nowrap', fontFamily: w.font, fontWeight: w.weight, fontSize: w.size * K, lineHeight: 1, color: w.col}}>
+              {txt ? <span>{txt}</span> : null}<i style={{width: (w.id === 'batla' ? .0485 : .034) * w.w * K, height: w.size * (w.id === 'batla' ? .8 : .98) * K, marginRight: txt ? w.w * .05 * K : 0, background: w.col, opacity: cur, borderRadius: 4, flex: 'none', transform: `translateY(${w.size * -.04 * K}px)`}} />
             </div>
           </div>}
           {hero}
-          {pop > 0 && <Img src={A('bouquet.webp')} style={{position: 'absolute', width: 390, height: 844, transformOrigin: '195px 290px', transform: `translateZ(${pop * 60}px) translate(${pop * 4}px,${-pop * 50 + popF * 2}px) scale(${1 + pop * .42}) rotate(${pop * -2.5 + popF * 1}deg)`, filter: `drop-shadow(0 ${pop * 16}px ${pop * 16}px rgba(40,50,20,${.32 * pop}))`}} />}
+          {pop > 0 && <div style={{position: 'absolute', width: 390, height: 844, transformOrigin: '195px 290px', transform: `translateZ(${pop * 60}px) translate(${pop * 4}px,${-pop * 50 + popF * 2}px) scale(${1 + pop * .42}) rotate(${pop * -2.5 + popF * 1}deg)`, filter: `drop-shadow(0 ${pop * 16}px ${pop * 16}px rgba(40,50,20,${.32 * pop}))`}}><Img src={A('bouquet.webp')} style={{position: 'absolute', width: 390, height: 844}} /><div style={{position: 'absolute', top: 843, left: 0, width: 390, height: 260 * seg(pop, 0, .16), overflow: 'hidden'}}><Img src={A('bouquet.webp')} style={{position: 'absolute', left: 0, bottom: 0, width: 390, height: 84400, maxWidth: 'none'}} /></div></div>}
         </div>
       </AbsoluteFill>
       <Props w={w} b={b} front />
@@ -152,6 +153,7 @@ for (let f = 0; f < FRAMES; f++) {
   if (b > w.flood && b < w.flood + .7) n = Math.max(n, 12);
   if (b > w.flood && b < w.pull[1] + .6) n = Math.max(n, 6);
   if (w.id === 'milaqa' && b > 5.7 && b < 9.2) n = Math.max(n, 5);
+  if (b > w.rew[0] && b < w.rew[0] + .7) n = Math.max(n, 16);
   if (w.id === 'batla' && b > 25.9 && b < 27) n = Math.max(n, 6);
   n = worldAt(b - d) !== worldAt(b + d) ? 1 : cl(n, 1, 18);
   for (let k = 0; k < n; k++) SAMPLES.push([f, n === 1 ? 0 : ((k + .5) / n - .5) * .5]);
@@ -160,5 +162,5 @@ export const Film: React.FC<{sub?: boolean}> = ({sub}) => {
   const fr = useCurrentFrame();
   const [f, o] = sub ? SAMPLES[fr] : [fr, 0];
   const b = Math.max(0, (f + o) / 30 / T), bq = f / 30 / T, i = worldAt(bq);
-  return <World w={D[i]} b={b} bq={bq} prev={['#F5F0E8', D[0].bg, 'rgb(209,220,229)'][i]} />;
+  return <World w={D[i]} b={b} bq={bq} prev={['#F5F0E8', `rgb(${(TOP as any).milaqa[0]})`, `rgb(${(TOP as any).miqat[0]})`][i]} />;
 };
