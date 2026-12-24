@@ -73,8 +73,8 @@ function drawEnd(t){const a=t-C.end+.35,a0=t-C.left-.1;const k=a0<0?'off':a>2.2?
   const d=seg(a0,0,.8,'io');x.save();x.strokeStyle='#d9b36c';x.lineWidth=lerp(5,2.6,cl(a));x.setLineDash([11,9]);x.beginPath();x.rect(0,0,390,844*d);x.clip();x.beginPath();x.roundRect(28,84,334,436,30);x.stroke();x.restore();
   const w=(s,y,f,c,t0)=>{const q=seg(a,t0,t0+.5,'o');if(q<=0)return;x.save();x.beginPath();x.rect(0,y-92,390,176);x.clip();x.font=f;x.fillStyle=c;x.globalAlpha=q;x.direction=s[0]=='@'?'ltr':'rtl';x.fillText(s,195,y+(1-q)*112);x.restore()};
   w('وهني',246,'800 88px Alx','#fff',.3);w('موقعك',398,'800 80px Alx','#d9b36c',.42);
-  const b=seg(a,.8,1.25,'b');if(b>0){x.save();x.translate(195,580);x.scale(b,b);x.fillStyle='#25d366';x.beginPath();x.roundRect(-167,-40,334,80,40);x.fill();x.fillStyle='#06210f';x.font='700 32px Alx';x.fillText('كلمني على واتساب',0,11);x.restore()}
-  w('@designwithfakhry',664,'600 25px Alx','#e8e2d6',1.0);w('Fakhry Studio',766,'600 20px Alx','#8f7a50',1.15)}endT.needsUpdate=true}
+  const b=seg(a,.8,1.25,'b');if(b>0){x.save();x.translate(195,580);x.scale(b,b);x.fillStyle='#d9b36c';x.beginPath();x.roundRect(-167,-40,334,80,40);x.fill();x.fillStyle='#1a1206';x.font='700 32px Alx';x.fillText('علّق بـ «موقع»',0,11);x.restore()}
+  w('وأرسل لك التفاصيل',656,'600 27px Alx','#ffffff',.95);w('@designwithfakhry',700,'600 21px Alx','#b9b2a6',1.05);w('Fakhry Studio',766,'600 20px Alx','#8f7a50',1.15)}endT.needsUpdate=true}
 // ---------- text
 function tx(x,s,cx,y,size,o){// one line; o: in,out progress; masked rise
  const{q=1,z=0,c='#fff',w=800,sh=0}=o;if(q<=0||z>=1)return;x.save();x.direction='rtl';x.textAlign='center';x.font=`${w} ${size}px Alx`;x.beginPath();x.rect(0,y-size*1.12,W,size*1.9);x.clip();if(sh){x.shadowColor=`rgba(0,0,0,${sh})`;x.shadowBlur=36;x.shadowOffsetY=4}x.fillStyle=c;x.fillText(s,cx,y+(1-q)*size*1.95-z*size*1.95);x.restore()}
