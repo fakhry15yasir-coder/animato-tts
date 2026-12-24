@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');const S='/tmp/claude-0/s/032620650438/scratchpad/';
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:3});await p.clock.install({time:new Date('2026-12-24T10:09:30')});await p.goto('http://localhost:8123/batla/index.html',{waitUntil:'load'});await p.clock.runFor(1500);await p.evaluate(()=>scrollTo(0,2500));await p.clock.runFor(3000);
+await p.evaluate(()=>document.querySelectorAll('#w img').forEach(e=>{const c=getComputedStyle(e);if(c.visibility!='hidden'&&+c.opacity>.05&&c.display!='none')e.classList.add('keep')}));
+await p.addStyleTag({content:'html,body{background:transparent!important} body *{visibility:hidden!important;background-color:transparent!important} .keep,.keep *{visibility:visible!important}'});await p.screenshot({path:S+'cap/bouquet.png',omitBackground:true});await b.close()})()
