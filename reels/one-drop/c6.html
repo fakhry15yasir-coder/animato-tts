@@ -1,0 +1,39 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:Al;src:url(Alexandria.woff2);font-weight:100 900;unicode-range:U+0600-06FF}@font-face{font-family:Al;src:url(Alexandria-latin.woff2);font-weight:100 900}
+*{margin:0}body{width:1080px;height:1920px;background:#0b0908;overflow:hidden;position:relative;isolation:isolate}
+#r,#b0,.s,.s img,.in,.ring,#t div,#w,#w img{position:absolute}#r{inset:0;width:1080px;height:1920px}
+.s{width:1080px;height:1920px;left:0;top:0;transform-origin:50% 0;overflow:hidden;z-index:20}.in{inset:0;overflow:hidden}.ring{z-index:21;width:2160px;height:3840px;left:-540px;top:-630px}
+#w{inset:0;z-index:5}#w img{width:540px;height:960px;border-radius:46px;left:270px;top:141px}#t{position:absolute;inset:0;z-index:22}
+#t div{left:0;width:1080px;text-align:center;font-family:Al;color:#f7efe0;direction:rtl;white-space:nowrap}</style>
+<img id=r><div id=lw style="position:absolute;inset:0"><img src=plate/052.png style="position:absolute;inset:0;width:1080px;height:1920px"><img src=latte.webp style="position:absolute;left:218px;top:1741px;width:671px;transform:scaleY(-1);opacity:.28;mask:linear-gradient(transparent 80%,#000)"><img src=latte.webp style="position:absolute;left:218px;top:299px;width:671px"></div><div id=lg style="position:absolute;left:215px;width:680px;height:300px;background:radial-gradient(closest-side,rgba(255,226,150,.95),rgba(255,176,60,.45) 45%,transparent)"></div><img id=b0><div id=w><img src=k_oud.jpg><img src=k1.jpg></div>
+<div id=s0 class=s><div class=in><img src=lay_bg.png style="width:1080px;height:1920px"><img id=b src=oud_cut.webp></div></div>
+<div id=s1 class=s><div class=in><img src=cafe.jpg style="width:1080px;height:1920px"></div></div>
+<div id=s2 class=s><div class=in><img id=kh style="width:1080px;height:1920px"></div></div><div id=ring class=ring></div>
+<div id=t><div id=t1 style="top:1158px;font-size:118px;font-weight:800">أصمم مواقع</div><div id=t2 style="top:1314px;font-size:118px;font-weight:800;color:#ffb938">وأبيعها</div><div id=t3 style="top:1500px;font-size:42px;font-weight:600;direction:ltr">Fakhry <span style="color:#d6b27a">Studio</span></div></div>
+<script>
+const L=[["ing00",51,224,83,88,-13.5],["ing01",373,314,87,208,8.5],["ing02",11.8,374.5,103,93,-7.5],["ing03",420,391.4,79,55,16.5],["ing00",333.8,500.4,83,88,-15.5],["ing03",98.2,503.7,67,47,22.5]];
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),bk=x=>{x=cl(x);const c=1.5;return 1+(c+1)*(x-1)**3+c*(x-1)**2},io=x=>{x=cl(x);return x<.5?8*x**4:1-(-2*x+2)**4/2};
+const P=L.map(l=>{const e=new Image;e.src=l[0]+'.webp';e.style.cssText=`width:${l[3]*2.5}px;height:${l[4]*2.5}px;left:${(l[1]-l[3]/2)*2.5}px;top:${(l[2]-l[4]/2)*2.5}px;mix-blend-mode:multiply`;$('b').parentNode.insertBefore(e,$('b'));return e});
+const k=408/576,PH=[{src:'oud_cut.webp',w:700*k,x:332-54*k,y:413-54*k},{src:'latte.webp',w:352*1.906,x:218,y:299},{src:'shoe_photo.png',w:1080*.9127,x:47.5,y:491}];Object.assign($('b').style,{width:PH[0].w+'px',left:PH[0].x+'px',top:PH[0].y+'px'});
+const C=[{o:2.12,c:3.0,x:540,y:1290,cy:860},{o:4.76,c:5.45,x:555,y:1700,cy:1000},{o:6.98,c:99,x:540,y:1335}];const D0=9.12;
+const pre={};const load=async(e,src)=>{if(e.dataset.s!=src){e.src=src;e.dataset.s=src;await e.decode()}};
+const pad=n=>String(n).padStart(3,'0');
+window.renderAt=async(f,sub)=>{const t=(f+sub)/30;
+let src=f<85?`frames3/${pad(Math.min(66,f))}.png`:f<160?`g1f/${pad(cl(f-95,0,53))}.png`:`g2f/${pad(cl(f-168,0,45))}.png`;await load($('r'),src);
+// product photo <-> render hand-offs
+const F=[[1.94,.17,3.17,.12],[98,1,99,1],[6.80,.17,99,1]];let i=t<3.6?0:t<6.0?1:2;await load($('b0'),PH[i].src);Object.assign($('b0').style,{width:PH[i].w+'px',left:PH[i].x+'px',top:PH[i].y+'px',opacity:t>D0?0:cl((t-F[i][0])/F[i][1])*(1-cl((t-F[i][2])/F[i][3]))});
+$('r').style.opacity=t>7.6?0:1;
+{const a=cl((t-4.50)/.27),b=cl((t-5.60)/.20),on=t>4.5&&t<5.8,y=b>0?300+1500*b:1800-1520*(a*a*(3-2*a));$('lw').style.display=on?'':'none';$('lg').style.display=on&&(a<1||b>0)?'':'none';$('lg').style.top=y-150+'px';$('lg').style.opacity=b>0?Math.min(1,(1-b)*5,b*8):Math.min(1,a*8,(1-a)*5);$('lw').style.maskImage=`linear-gradient(transparent ${y-60}px,#000 ${y+60}px)`}
+const RR=x=>2150*(1-(1-cl(x))**2.6),CC=x=>2150*(1-cl(x))**1.7;$('ring').style.display='none';
+C.forEach((c,i)=>{const e=$('s'+i);const q=(t-c.o)/.5,u=(t-c.c)/.30;const on=q>0&&u<1;e.style.display=on?'':'none';if(!on)return;const inn=e.firstElementChild,cls=u>0,R=cls?CC(u):RR(q),v=cls?CC(u)-CC(u+.004/.3):RR(q)-RR(q-.004/.5),Fz=26+Math.max(0,v*2.2),y=cls?c.cy:c.y;
+if(q>=1&&!cls){inn.style.mask='none';return}
+inn.style.mask=`radial-gradient(circle at ${c.x}px ${y}px,#000 ${Math.max(0,R-Fz)}px,transparent ${R+Fz}px)`;const o=cls?1-cl(u)**6:1-cl(q)**3;
+Object.assign($('ring').style,{display:'',opacity:o,background:`radial-gradient(circle at ${c.x+540}px ${y+630}px,transparent ${Math.max(0,R-Fz*3-60)}px,rgba(255,190,90,.25) ${Math.max(0,R-Fz)}px,#ffd98a ${R}px,rgba(255,170,50,.35) ${R+Fz}px,transparent ${R+Fz*3+70}px)`})});
+const S0=2.12;P.forEach((e,i)=>{const u=bk((t-S0-.05-i*.035)/.42),l=L[i],dx=(540-l[1]*2.5)*(1-u),dy=(900-l[2]*2.5)*(1-u);e.style.transform=`translate(${dx}px,${dy+Math.sin(t*2.2+i*1.7)*7}px) rotate(${l[5]+(1-u)*200*(i%2?1:-1)}deg) scale(${.2+.8*u})`;e.style.opacity=t>S0+.04+i*.035?1:0});
+// the shoe site is running: two taps change the shoe
+if(t>6.9){const e=1e-3,n=t<7.65?13:t<8.5?Math.floor(cl(18+(t-7.65)*30+e,18,43)):Math.floor(cl(101+(t-8.5)*30+e,101,139));await load($('kh'),`../reel/rec/khatwa3/${pad(n)}.jpg`)}
+const z=io((t-D0)/.6);$('s2').style.transform=`translateY(${120*z}px) scale(${1-.48*z})`;$('s2').style.borderRadius=80*z+'px';$('s2').style.boxShadow=z?`0 0 0 ${7*z}px #ffb938,0 60px 160px rgba(255,170,60,${.35*z})`:'';
+[...$('w').children].forEach((e,i)=>{const d=i?1:-1,u=1-(1-cl((t-D0-.72)/.75))**4,x=d*(430-Math.max(0,t-D0-.8)*22)*u;e.style.transform=`translate(${x}px,${14*u}px) rotate(${d*3.2*u}deg) scale(${.78*(.7+.3*u)})`;e.style.opacity=u>0?1:0;e.style.filter='brightness(.62)'});
+[[D0+.38,'t1'],[D0+.75,'t2'],[D0+1.2,'t3']].forEach(([a,i])=>{const u=bk((t-a)/.34);$(i).style.opacity=cl((t-a)/.1);$(i).style.transform=`translateY(${(1-u)*90}px) scale(${.8+.2*u})`})};
+Promise.all([document.fonts.load('800 50px Al','أ'),document.fonts.load('600 50px Al','F'),...[...document.images].filter(i=>i.src).map(i=>i.decode())]).then(()=>window.ok=1)
+</script>
