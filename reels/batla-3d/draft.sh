@@ -1,0 +1,1 @@
+rm -rf dr; for k in 0 1 2 3;do (../v4/bv/bin/python W.py draft $k 4; ../v4/bv/bin/python TX.py draft $k 4) & done; wait; ../v4/bv/bin/python comp.py draft; ffmpeg -y -v error -i comp.mp4 -i sfx.wav -c:v copy -c:a aac -b:a 192k -movflags +faststart draft.mp4; echo DONE
