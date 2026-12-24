@@ -1,0 +1,27 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:Al;src:url(Alexandria-latin.woff2);font-weight:100 900;unicode-range:U+0-24F}
+@font-face{font-family:Al;src:url(Alexandria.woff2);font-weight:100 900;unicode-range:U+600-6FF,U+FE70-FEFF}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#150d09;position:relative}
+#code{position:absolute;inset:0;font:500 27px/44px "DejaVu Sans Mono",monospace;color:#b99c84;white-space:pre;direction:ltr}
+#code div{position:absolute;left:104px;height:44px}#code i{position:absolute;left:28px;font-style:normal;color:#5d4637}
+#code s{text-decoration:none;color:#f0a45c}#code b{color:#fbf3e8;font-weight:500}#code u{text-decoration:none;color:#d9825a}
+#sc{position:absolute;inset:0;background:radial-gradient(75% 34% at 50% 45%,rgba(21,13,9,.96) 30%,rgba(21,13,9,.72) 65%,rgba(21,13,9,.12))}
+.t{position:absolute;left:20px;right:20px;top:860px;transform:translateY(-50%);text-align:center;direction:rtl;font-family:Al;font-weight:800;color:#fff;font-size:108px;line-height:1.36;white-space:nowrap}
+.t em{font-style:normal;color:#ffb067}.t small{display:block;font-size:62px;font-weight:600;line-height:1.5;margin-top:26px;color:#fbf3e8}
+#fs{position:absolute;top:1120px;left:0;right:0;text-align:center;font:700 56px Al;color:#fbf3e8}
+#site,#cup{position:absolute}#site{inset:0;width:1080px;height:1920px}#cup{filter:drop-shadow(0 70px 60px rgba(0,0,0,.45))}
+</style><div id=code></div><div id=sc></div><div class=t id=h>كيف بيكون<br><em>موقعك التفاعلي</em><br>لو احنا صممناه؟</div><div class=t id=e>اكتب <em>اسم محلك</em><small>وبقولك شو ممكن نسوي له</small></div><div id=fs>Fakhry Studio</div><img id=site><img id=cup src="../demo/demos/qahwa-house/assets/latte.webp"><script>
+let C,Y;const $=i=>document.getElementById(i),K=1080/390,IN=84,N=350,OUT=100,cl=x=>Math.max(0,Math.min(1,x)),out=x=>1-(1-x)**4,io=x=>x<.5?4*x**3:1-(-2*x+2)**3/2;
+window.TOTAL=IN+N-20+OUT;
+async function init(){C=await(await fetch('code.json')).json();Y=await(await fetch('y.json')).json();await Promise.all([800,600].map(w=>document.fonts.load(w+' 50px Al','كيف Fa')));await document.fonts.ready;await $('cup').decode();window.__ready=1}
+function code(f,off){const p=off+f*.62,n=Math.floor(p),fr=p-n;let h='';for(let k=-36;k<=0;k++){const j=n+k;if(j<0)continue;const l=C[j%C.length],y=1604+k*44-io(cl(fr*2.2))*44+44;
+ h+=`<i style="top:${y}px">${j%C.length+1}</i><div style="top:${y}px${k==0?`;clip-path:inset(0 ${100-fr*100}% 0 0)`:''}">${l}</div>`}
+ $('code').innerHTML=h}
+let cur=-1;async function site(k){k=Math.max(0,Math.min(N-1,k));if(k!=cur){cur=k;$('site').src='take5/f'+String(k).padStart(3,'0')+'.jpg';await $('site').decode()}}
+window.renderAt=async f=>{const S=$('site').style,U=$('cup').style,o0=IN+N-20,end=f>=o0,cx=(Y.cup[0]+Y.cup[2]/2)*K,cy=(Y.cup[1]+Y.cup[3]/2)*K;
+ $('h').style.opacity=end?0:1;$('h').style.transform=`translateY(-50%) scale(${1+f*.0007})`;$('e').style.opacity=$('fs').style.opacity=end?1:0;
+ if(f<IN||end)code(end?f-o0:f,end?38-OUT*.62+C.length:38);
+ S.opacity=1;$('sc').style.background=end?'radial-gradient(85% 34% at 50% 50%,rgba(21,13,9,.98) 55%,rgba(21,13,9,.7) 78%,rgba(21,13,9,.12))':'';if(!end){await site(f-IN);const q=cl((f-64)/20);S.display=f>=64?'':'none';S.clipPath=q<1?`circle(${io(q)*1420+60}px at ${cx}px ${cy}px)`:'none';
+  const a=cl((f-54)/24);U.display=f<82?'':'none';U.opacity=1-cl((f-76)/6);U.width=Y.cup[2]*K+'px';U.left=Y.cup[0]*K+'px';U.top=Y.cup[1]*K+'px';U.transform=`translateY(${(1-out(a))*(1530-Math.sin(cl(f/54)*3.14)*45)}px) rotate(${(1-out(a))*-22}deg) scale(${1.5-.5*out(a)})`}
+ else{const g=f-o0,z=cl((g-OUT+16)/16);U.display=z>0?'':'none';U.opacity=1;U.width=Y.cup[2]*K+'px';U.left=Y.cup[0]*K+'px';U.top=Y.cup[1]*K+'px';U.transform=`translateY(${1530+(1-out(z))*420}px) rotate(-22deg) scale(1.5)`;const q=cl(g/20);await site(N-20+g);S.display=q<1?'':'none';S.clipPath=`circle(${(1-io(q))*1420}px at 540px 1180px)`;S.opacity=1-cl((q-.72)/.2);const r=out(cl((g-18)/12));$('e').style.transform=`translateY(-50%) scale(${.9+.1*r})`;$('e').style.opacity=$('fs').style.opacity=r}}
+init()</script>
