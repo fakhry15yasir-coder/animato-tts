@@ -112,7 +112,9 @@ const World: React.FC<{w: W; b: number; bq: number; prev: string}> = ({w, b, bq,
         <div style={{position: 'absolute', left: 540 - R, top: 1920 * MID - 60 - R, width: 2 * R, height: 2 * R, borderRadius: '50%', boxShadow: `inset 0 0 ${120}px ${30}px rgba(255,255,255,${.55 * (1 - fl)})`}} />
         <AbsoluteFill style={{perspective: P3, perspectiveOrigin: `50% ${MID * 100}%`}}>
           <div style={{position: 'absolute', left: 540, top: 1920 * MID, width: 0, height: 0, transformStyle: 'preserve-3d', transform: `rotateX(${c.rx}deg) rotateY(${c.ry}deg) rotateZ(${c.rz}deg) scale(${c.z}) translate(${-c.x}px,${-c.y}px)`}}>
-            {ext < 100 && [0, 1, 2, 3, 4].map((i) => <div key={i} style={{position: 'absolute', left: -pad - ext, top: -pad - ext, width: 390 + 2 * pad + 2 * ext, height: 844 + 2 * pad + 2 * ext, borderRadius: 62 + ext, background: i === 4 ? '#0b0b0d' : i === 0 ? '#1b1b1f' : '#8d8d92', transform: `translateZ(${-14 + i * 3}px)`, boxShadow: i === 0 ? `0 60px 90px -10px rgba(0,0,0,${dark ? .55 : .3}), 0 14px 26px rgba(0,0,0,.18)` : i === 4 ? 'inset 0 0 0 1.6px #a9a9b0, inset 0 0 0 2.6px #2a2a2e' : undefined}} />)}
+            {/* 15 Pro Max: titanium side keys (action, volume, power) */}
+            {ext < 100 && [[0, 168, 30], [0, 226, 56], [0, 294, 56], [1, 250, 92]].map(([side, y, h]) => <div key={y} style={{position: 'absolute', left: side ? 390 + pad + ext - 1 : -pad - ext - 3, top: y, width: 4, height: h, borderRadius: 2, background: 'linear-gradient(90deg,#6d6963,#aaa59c,#6d6963)', transform: 'translateZ(-8px)'}} />)}
+            {ext < 100 && [0, 1, 2, 3, 4].map((i) => <div key={i} style={{position: 'absolute', left: -pad - ext, top: -pad - ext, width: 390 + 2 * pad + 2 * ext, height: 844 + 2 * pad + 2 * ext, borderRadius: 62 + ext, background: i === 4 ? '#0b0b0d' : i === 0 ? '#1b1b1f' : '#8f8a81', transform: `translateZ(${-14 + i * 3}px)`, boxShadow: i === 0 ? `0 60px 90px -10px rgba(0,0,0,${dark ? .55 : .3}), 0 14px 26px rgba(0,0,0,.18)` : i === 4 ? 'inset 0 0 0 2.2px #a39e95, inset 0 0 0 3.1px #35332f' : undefined}} />)}
             {<div style={{position: 'absolute', left: -ext, top: -ext, width: 390 + 2 * ext, height: 844 + 2 * ext, borderRadius: 54 + ext, overflow: 'hidden', background: wallCol}}>{ext > .5 && phoneIn > 0 && [['0,-844', '1,-1'], ['390,0', '-1,1'], ['390,-844', '-1,-1']].map(([t, k]) => <Img key={t} src={A(plate ? `${w.id}_plate.jpg` : `${w.id}/${String(fi).padStart(3, '0')}.jpg`)} style={{position: 'absolute', left: ext + +t.split(',')[0], top: ext + +t.split(',')[1], width: 390, height: 844, transform: `scale(${k})`, opacity: phoneIn}} />)}
               <div style={{position: 'absolute', left: ext, top: ext, width: 390, height: 844, opacity: phoneIn}}>
               {!plate || b > w.pull[1] - .35 ? <Img src={A(`${w.id}/${String(fi).padStart(3, '0')}.jpg`)} style={{position: 'absolute', top: hm > 0 && hm < 1 ? 844 * sw : 0, width: 390, height: 844}} /> : null}
@@ -120,6 +122,8 @@ const World: React.FC<{w: W; b: number; bq: number; prev: string}> = ({w, b, bq,
               {pop > 0 && <Img src={A('batla_plate.jpg')} style={{position: 'absolute', width: 390, height: 844}} />}
               {plate && <Img src={A(`${w.id}_plate.jpg`)} style={{position: 'absolute', width: 390, height: 844, opacity: 1 - seg(b, w.pull[1] - .3, w.pull[1])}} />}
             </div></div>}
+            {/* Dynamic Island, true to size on a 390-wide screen */}
+            {ext < 100 && <div style={{position: 'absolute', left: 138, top: 10 - ext, width: 114, height: 33.5, borderRadius: 17, background: '#000'}}><div style={{position: 'absolute', right: 10.5, top: 10.75, width: 12, height: 12, borderRadius: 6, background: 'radial-gradient(circle at 42% 38%,#2b3a63 0,#0d1226 45%,#05060a 75%)'}} /></div>}
           </div>
         </AbsoluteFill>
       </AbsoluteFill>

@@ -29,11 +29,12 @@ for i,(n,b,g,r,k) in enumerate(C):
     ff('-i',S+f'sfx/{n}.mp3','-af',f'aresample=48000,asetrate={int(48000*r)},aresample=48000,atrim={max(0,on[n]/r-lead):.4f}:{on[n]/r+k:.4f},asetpts=N/SR/TB,afade=t=in:d=0.003,afade=t=out:st={lead+k*.45:.3f}:d={k*.55:.3f},volume={g-1.6}dB','-ac','2',P+'assets/audio/'+o)
     A.append(f'<audio id="fx{i:02d}" data-start="{st-lead:.4f}" data-duration="{lead+k:.4f}" data-track-index="{11+i%4}" src="assets/audio/{o}"></audio>')
 M=[('shahda','شهدة',28,'#E9C48F','#4A2606'),('khatwa','خطوة',29,'#E9834F','#FFF6EC'),('salsal','صلصال',29.5,'#B4C2A2','#3B2417'),('hadaya','هدايا',30,'#F2EEE4','#0E4A33'),('qahwa-house','قهوة هاوس',30.5,'#CF8F5C','#33190A'),('bait-al-majlis','بيت المجلس',31,'#16261E','#EBCB86'),('sadu-home','سدو هوم',31.5,'#F3EEE8','#7A1D22')]
+SB={'bait-al-majlis':'#14211A','qahwa-house':'#C98B5A','sadu-home':'#F3EEE9','khatwa':'#E78159','hadaya':'#F3EFE6'}
 V='';J=''
 for i,(d,n,b,bg,c) in enumerate(M):
     e=M[i+1][2] if i<len(M)-1 else 32.75;a=fr(b);z=fr(e)-a;s=1 if i%2 else -1
     fs=250 if len(n)<7 else 158
-    V+=f'<section class="clip pan" id="p{i}" data-start="{a:.4f}" data-duration="{z:.4f}" data-track-index="2" style="background:{bg}"><div class="glow"></div><div class="nm" id="n{i}" style="color:{c};font-size:{fs}px"><span id="t{i}">{n[:2 if i==0 else (len(n)+1)//2]}</span><i style="background:{c}"></i></div><div class="st"><div class="ph" id="h{i}"><img src="assets/sites/{d}.jpg" alt=""></div></div></section>\n'
+    V+=f'<section class="clip pan" id="p{i}" data-start="{a:.4f}" data-duration="{z:.4f}" data-track-index="2" style="background:{bg}"><div class="glow"></div><div class="nm" id="n{i}" style="color:{c};font-size:{fs}px"><span id="t{i}">{n[:2 if i==0 else (len(n)+1)//2]}</span><i style="background:{c}"></i></div><div class="st"><div class="ph" id="h{i}"><u style="left:-24px;top:350px;height:62px"></u><u style="left:-24px;top:470px;height:116px"></u><u style="left:-24px;top:612px;height:116px"></u><u style="right:-24px;top:520px;height:190px"></u><div class="sc" style="background:{SB.get(d,bg)}"><img src="assets/sites/{d}.jpg" alt="" style="margin-top:{104 if d in SB else 0}px"></div><s></s></div></div></section>\n'
     x=max(z,.3)
     J+=f'tl.fromTo("#h{i}",{{y:{520 if i%3==0 else 90},x:{0 if i%3==0 else s*560},scale:{1.0 if i%3==0 else 1.18},rotationY:{s*34},rotationZ:{s*5},rotationX:8}},{{y:0,x:{s*26},scale:1,rotationY:{s*13},rotationZ:{s*-2},rotationX:4,duration:{min(.42,x):.3f},ease:"expo.out"}},{a:.4f});\n'
     if z>.4:J+=f'tl.to("#h{i}",{{rotationY:{s*6},scale:1.035,duration:{z-.42:.3f},ease:"none"}},{a+.42:.4f});\n'
@@ -64,14 +65,15 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#F5F0E8}}
 .nm{{position:absolute;left:0;width:1080px;top:270px;height:330px;display:flex;align-items:center;justify-content:center;direction:rtl;font-weight:800;line-height:1;white-space:nowrap}}
 .nm i{{flex:none;width:.075em;height:.92em;margin-right:.1em;border-radius:6px}}
 .st{{position:absolute;left:0;top:660px;width:1080px;height:1500px;perspective:2200px;perspective-origin:50% 20%}}
-.ph{{position:absolute;left:150px;top:0;width:780px;height:1688px;border-radius:104px;border:18px solid #0c0c0e;background:#0c0c0e;overflow:hidden;box-shadow:0 0 0 3px #a3a3aa,0 60px 110px rgba(0,0,0,.38)}}
-.ph img{{display:block;width:100%;border-radius:86px}}
+.ph{{position:absolute;left:150px;top:0;width:780px;height:1688px;border-radius:104px;border:18px solid #0c0c0e;background:#0c0c0e;box-shadow:0 0 0 5px #a39e95,0 0 0 6px #5e5a54,0 60px 110px rgba(0,0,0,.38)}}
+.sc{{position:absolute;inset:0;border-radius:86px;overflow:hidden}}.sc img{{display:block;width:100%}}
+.ph u,#sk u{{position:absolute;width:7px;border-radius:4px;background:linear-gradient(90deg,#6d6963,#aaa59c,#6d6963)}}.ph s,#sk s{{position:absolute;left:50%;top:20px;width:218px;height:64px;margin-left:-109px;border-radius:32px;background:#000}}.ph s::after,#sk s::after{{content:'';position:absolute;right:20px;top:20px;width:24px;height:24px;border-radius:12px;background:radial-gradient(circle at 42% 38%,#2b3a63 0,#0d1226 45%,#05060a 75%)}}
 #sel{{background:rgba(38,112,255,.42);z-index:6}}
 #line{{position:absolute;left:90px;width:900px;top:290px;text-align:center;direction:rtl;color:#2A1118;font-weight:800;line-height:1.16}}
 #l1,#l2,#l3{{display:block}}#l1{{font-size:132px;white-space:nowrap}}#l2{{font-size:98px;font-weight:700;color:#6E0F2B}}#l3{{font-size:104px;margin-top:20px}}
 #pill{{position:absolute;left:300px;width:480px;top:738px;height:118px;border-radius:60px;background:#6E0F2B;color:#FFF3EC;font-size:66px;font-weight:700;text-align:center;line-height:126px;direction:rtl}}
-#sk{{position:absolute;left:140px;top:930px;width:800px;height:1720px;border-radius:106px;border:18px solid #0c0c0e;background:#fff;box-shadow:0 0 0 3px #a3a3aa,0 50px 100px rgba(70,40,20,.24);overflow:hidden}}
-#gh{{position:absolute;right:78px;top:52px;font-size:92px;font-weight:800;line-height:1.2;color:#CFC6BB;direction:rtl;white-space:nowrap}}
+#sk{{position:absolute;left:140px;top:930px;width:800px;height:1720px;border-radius:106px;border:18px solid #0c0c0e;background:#fff;box-shadow:0 0 0 5px #a39e95,0 0 0 6px #5e5a54,0 50px 100px rgba(70,40,20,.24)}}
+#gh{{position:absolute;right:78px;top:114px;font-size:92px;font-weight:800;line-height:1.2;color:#CFC6BB;direction:rtl;white-space:nowrap}}
 #sk b{{position:absolute;background:#EFE9E0;display:block}}
 #cur{{position:absolute;left:530px;top:790px;width:20px;height:240px;border-radius:8px;background:#6E0F2B;z-index:4}}
 </style></head><body>
@@ -83,7 +85,7 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#F5F0E8}}
 <section id="end" class="clip" data-start="{dl:.4f}" data-duration="{DUR-dl:.4f}" data-track-index="2">
 <div id="line"><span id="l1">اكتب اسم محلك</span><span id="l2">في التعليقات</span><span id="l3">ونوريك شكل موقعك</span></div>
 <div id="pill">لأول 10 محلات</div>
-<div id="sk"><span id="gh">اسم محلك</span><b style="left:52px;top:84px;width:64px;height:12px;border-radius:6px"></b><b style="left:52px;top:108px;width:44px;height:12px;border-radius:6px"></b><b style="left:112px;top:216px;width:540px;height:540px;border-radius:270px"></b><b style="left:232px;top:810px;width:300px;height:60px;border-radius:30px"></b></div>
+<div id="sk"><u style="left:-24px;top:350px;height:62px"></u><u style="left:-24px;top:470px;height:116px"></u><u style="left:-24px;top:612px;height:116px"></u><u style="right:-24px;top:520px;height:190px"></u><s></s><span id="gh">اسم محلك</span><b style="left:52px;top:146px;width:64px;height:12px;border-radius:6px"></b><b style="left:52px;top:170px;width:44px;height:12px;border-radius:6px"></b><b style="left:112px;top:270px;width:540px;height:540px;border-radius:270px"></b><b style="left:232px;top:860px;width:300px;height:60px;border-radius:30px"></b></div>
 <div id="cur"></div></section>
 <audio id="ma" data-start="0" data-duration="{cut:.4f}" data-track-index="10" src="assets/audio/music-a.wav"></audio>
 <audio id="mb" data-start="{res:.4f}" data-duration="{DUR-res:.4f}" data-track-index="10" src="assets/audio/music-b.wav"></audio>
@@ -94,7 +96,7 @@ tl.to("#ask",{{y:-340,opacity:0,duration:.28,ease:"power3.in"}},{q:.4f});
 {J}
 tl.set("#cur",{{opacity:1}},{dl:.4f});{bl}
 tl.fromTo("#sk",{{y:1100,rotationX:0}},{{y:0,duration:.7,ease:"expo.out"}},{r:.4f});
-tl.fromTo("#cur",{{x:0,y:0,scaleX:1,scaleY:1}},{{x:324,y:149,scaleX:.42,scaleY:.4,duration:.62,ease:"expo.inOut"}},{r+.02:.4f});
+tl.fromTo("#cur",{{x:0,y:0,scaleX:1,scaleY:1}},{{x:324,y:211,scaleX:.42,scaleY:.4,duration:.62,ease:"expo.inOut"}},{r+.02:.4f});
 tl.fromTo("#l1",{{y:90,opacity:0,scale:.94}},{{y:0,opacity:1,scale:1,duration:.4,ease:"expo.out"}},{r:.4f});
 tl.fromTo("#l2",{{y:60,opacity:0}},{{y:0,opacity:1,duration:.4,ease:"expo.out"}},{fr(34.9):.4f});
 tl.fromTo("#l3",{{y:60,opacity:0}},{{y:0,opacity:1,duration:.4,ease:"expo.out"}},{fr(35.3):.4f});
