@@ -1,0 +1,4 @@
+/* node full.js list.txt outdir : shot k is t=k/960; the cart and payment close-ups are shot at double size */
+const fs=require('fs'),{open}=require('./r.js');const hi=k=>{const t=k/960;return(t>=10.4&&t<11.35)||(t>=11.9&&t<13.35)};
+(async()=>{const[,,lf,out]=process.argv;fs.mkdirSync(out,{recursive:true});const A=fs.readFileSync(lf,'utf8').split('\n').filter(Boolean).map(Number).filter(k=>!fs.existsSync(`${out}/${k}.jpg`)),t0=Date.now();
+for(const w of[2,1]){const L=A.filter(k=>hi(k)==(w==2));let i=0;await Promise.all([0,1,2,3].map(async()=>{if(!L.length)return;let o=await open(w),c=0;while(i<L.length){const k=L[i++];fs.writeFileSync(`${out}/${k}.tmp`,await o.shot(k/960,96));fs.renameSync(`${out}/${k}.tmp`,`${out}/${k}.jpg`);if(++c%400==0){await o.close();o=await open(w)}}await o.close()}))}console.log('done',A.length,(Date.now()-t0)/1000)})();

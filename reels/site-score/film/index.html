@@ -1,0 +1,106 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"./three/three.module.js","three/addons/":"./three/addons/"}}</script>
+<style>
+@font-face{font-family:Alx;src:url(f/Alexandria.woff2);font-weight:100 900;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Alx;src:url(f/Alexandria-latin.woff2);font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Plx;src:url(f/IBMPlexSansArabic-600-arabic.woff2);font-weight:600;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Plx;src:url(f/IBMPlexSansArabic-600-latin.woff2);font-weight:600;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Plx;src:url(f/IBMPlexSansArabic-500-arabic.woff2);font-weight:500;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Plx;src:url(f/IBMPlexSansArabic-500-latin.woff2);font-weight:500;unicode-range:U+0000-00FF,U+2000-206F}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fff}
+#st{position:absolute;inset:0;overflow:hidden;font-family:Alx;color:#1c1512;--g:linear-gradient(100deg,#ff9a2b,#ff4b2b 42%,#e5145f 78%,#ff7a3a)}
+.a{position:absolute}.c{position:absolute;left:0;top:0;white-space:nowrap}
+#bg,#viv{position:absolute;inset:0;width:1080px;height:1920px}
+#world{position:absolute;inset:0;perspective:2300px;perspective-origin:540px 960px}
+#world.m{-webkit-mask-image:linear-gradient(to bottom,transparent 650px,#000 735px);mask-image:linear-gradient(to bottom,transparent 650px,#000 735px)}
+#plane{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;transform-style:preserve-3d}
+/* product card: the store's own card, drawn large */
+#card{position:absolute;left:240px;top:640px;width:600px;height:950px;border-radius:60px;background:#fff;overflow:hidden;box-shadow:0 60px 110px -50px rgba(60,30,15,.42),0 6px 24px -8px rgba(60,30,15,.12);font-family:Plx}
+#ph{position:absolute;left:0;top:0;width:600px;height:600px;background:#ece9e4}
+#phc{position:absolute;inset:0;width:600px;height:600px}
+#scan{position:absolute;top:-20px;width:14px;height:640px;border-radius:9px;background:#fff;box-shadow:0 0 30px 10px #ffb27a,0 0 90px 34px rgba(255,75,43,.65)}
+#tt{right:54px;top:636px;font-weight:600;font-size:52px;line-height:1.4}
+#sm{right:54px;top:712px;font-weight:500;font-size:40px;line-height:1.5;opacity:.6}
+.sk{background:#d9d6d1;border-radius:14px}
+#pr{right:54px;top:798px;width:300px;height:110px;overflow:hidden;font-weight:600}
+#pr>div{position:absolute;right:0;top:0;height:110px;display:flex;align-items:center;gap:12px;white-space:nowrap}
+#pr .dg{display:inline-block;height:110px;overflow:hidden;font-size:68px;line-height:110px}
+#pr .dg i{display:block;font-style:normal;height:110px}
+#bt{position:absolute;left:44px;top:802px;width:212px;height:104px;border-radius:52px;overflow:hidden;background:#b9b5af;color:#fff;font-weight:600;font-size:42px}
+#bt>div{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px}
+#bt svg{width:46px;height:46px}
+/* score pill */
+#pill{position:absolute;left:0;top:0;background:#fff;box-shadow:0 26px 60px -22px rgba(80,20,10,.38),0 2px 10px rgba(80,20,10,.08)}
+#pill svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#pin{position:absolute;left:50%;top:50%;display:flex;direction:ltr;align-items:center;justify-content:center;font-weight:800;font-size:200px;line-height:240px;height:240px;white-space:nowrap}
+#num{position:relative;height:240px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent)}
+#num i{display:block;font-style:normal;height:240px;text-align:center}
+.gt{background:var(--g);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.w{position:absolute;left:0;top:0;white-space:nowrap;font-weight:800;line-height:1.5}
+/* cart + pay panel */
+#pan{position:absolute;left:0;top:0;transform-style:preserve-3d;font-family:Plx}
+.fc{position:absolute;inset:0;background:#fff;overflow:hidden;backface-visibility:hidden;box-shadow:0 70px 130px -50px rgba(60,30,15,.45),0 6px 24px -8px rgba(60,30,15,.12)}
+.grn{background:#0f6b4f;color:#fff}
+.btnG{position:absolute;border-radius:99px;display:flex;align-items:center;justify-content:center;font-weight:600;overflow:hidden}
+.opt{position:absolute;right:50px;left:50px;height:142px;border-radius:38px;border:4px solid rgba(31,42,36,.14);display:flex;align-items:center;gap:30px;padding:0 36px}
+.opt b{font-weight:600;font-size:42px;line-height:1.35}.opt em{font-style:normal;font-weight:500;font-size:31px;opacity:.65;line-height:1.35;display:block}
+.opt .t{flex:1}.lg{font:600 34px Plx;padding:10px 20px;border-radius:14px;background:#000;color:#fff;direction:ltr}
+.rd{width:48px;height:48px;border-radius:50%;border:4px solid rgba(31,42,36,.4);flex:none}
+#hl{position:absolute;right:50px;left:50px;height:142px;border-radius:38px;border:5px solid #0f6b4f;background:rgba(15,107,79,.1)}
+#hld{position:absolute;right:101px;width:26px;height:26px;border-radius:50%;background:#0f6b4f}
+#gl{position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none}
+#cur{position:absolute;left:0;top:0;width:120px;height:120px;filter:drop-shadow(0 12px 14px rgba(40,15,5,.35))}
+.rip{position:absolute;left:0;top:0;border-radius:50%;border:6px solid #1c1512}
+#fld{position:absolute;left:0;top:0;background:#fff;overflow:hidden;box-shadow:0 50px 100px -40px rgba(120,30,10,.5)}
+</style></head><body><div id="st" data-composition-id="score" data-width="1080" data-height="1920" data-start="0" data-duration="20.4">
+<canvas id="bg" width="270" height="480"></canvas>
+<div id="world"><div id="plane">
+ <div id="zin"><div id="card">
+  <div id="ph"><canvas id="phc" width="1200" height="1200"></canvas><div id="scan"></div></div>
+  <div class="a sk" id="s1" style="right:54px;top:652px;width:300px;height:42px"></div><div class="a sk" id="s2" style="right:54px;top:726px;width:210px;height:30px"></div>
+  <div class="a" id="tt">بوكس العيد</div><div class="a" id="sm">تمر وشوكولاتة وبخور</div>
+  <div class="a" id="pr"><div id="p0" style="font-size:50px;color:#8d8882">السعر خاص</div><div id="p1"><span style="display:flex;direction:ltr"><span class="dg"></span><span class="dg"></span><span class="dg"></span></span><span id="dh" style="font-size:42px;font-weight:500;opacity:.75">درهم</span></div></div>
+  <div id="bt"><div id="b0">راسلنا</div><div id="b1" class="grn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>أضف</div><div id="b2" style="background:#1f9d55"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path id="bk" pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
+ </div></div></div>
+ <div id="pw" style="position:absolute;inset:0;perspective:2300px;perspective-origin:540px 960px"><div id="pan"><div class="fc" id="f1">
+   <div class="a" id="bag" style="left:50%;top:50%"><svg viewBox="0 0 24 24" width="190" height="190" fill="none" stroke="#1f2a24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></div>
+   <div class="a" id="cin" style="left:50%;top:50%;width:800px;height:720px;margin:-360px -400px">
+    <div class="a" style="right:54px;top:44px;font-weight:600;font-size:58px">سلتك</div><div class="a" style="right:0;left:0;top:160px;height:3px;background:rgba(31,42,36,.12)"></div>
+    <img class="a" src="a/f-eid.webp" style="right:54px;top:200px;width:180px;height:180px;border-radius:36px">
+    <div class="a" style="right:268px;top:212px;font-weight:600;font-size:46px">بوكس العيد</div><div class="a" style="right:268px;top:290px;font-weight:500;font-size:42px;opacity:.7">299 درهم</div>
+    <div class="a" style="left:54px;top:252px;width:84px;height:84px;border-radius:50%;border:3px solid rgba(31,42,36,.2);display:grid;place-items:center;font-weight:600;font-size:40px">1</div>
+    <div class="a" style="right:0;left:0;top:420px;height:3px;background:rgba(31,42,36,.12)"></div>
+    <div class="a" style="right:54px;top:446px;font-weight:600;font-size:48px">الإجمالي</div><div class="a" style="left:54px;top:446px;font-weight:600;font-size:48px">299 درهم</div>
+    <div class="btnG grn" id="go" style="left:54px;right:54px;top:556px;height:122px;font-size:48px">إتمام الطلب</div>
+   </div></div>
+  <div class="fc" id="f2" style="transform:rotateY(180deg)"><div class="a" id="pin2" style="left:50%;top:50%;width:800px;height:910px;margin:-455px -400px">
+    <div class="a" style="right:54px;top:36px;font-weight:600;font-size:54px">طريقة الدفع</div>
+    <div id="hl"></div>
+    <div class="opt" id="visa" style="top:140px"><i class="rd"></i><div class="t"><b>بطاقة بنكية</b><em>فيزا، ماستركارد</em></div><span class="lg">VISA</span></div>
+    <div class="opt" style="top:298px"><i class="rd"></i><div class="t"><b style="direction:ltr">Apple Pay</b><em>إذا توفر</em></div><span class="lg">Apple Pay</span></div>
+    <div class="opt" style="top:456px"><i class="rd"></i><div class="t"><b>قسّطها على ٤ دفعات</b><em>tabby إذا توفر</em></div><span class="lg" style="background:#3bffc1;color:#000">tabby</span></div>
+    <div class="opt" style="top:614px;height:110px;border-radius:34px"><i class="rd"></i><div class="t"><b>الدفع عند الاستلام</b></div></div>
+    <div id="hld"></div><div class="btnG grn" style="left:54px;top:763px;width:692px;height:128px;font-size:50px;border-radius:64px">ادفع 299 درهم</div></div></div>
+ </div>
+ </div>
+ <div class="btnG grn" id="pay" style="left:0;top:0;border-radius:64px"><span id="payt" style="font-family:Plx;font-size:50px;white-space:nowrap">ادفع 299 درهم</span></div>
+ <svg class="a" id="ok" viewBox="0 0 84 84" fill="none" stroke-linecap="round" stroke-linejoin="round" style="left:0;top:0;width:430px;height:430px;overflow:visible"><circle id="okt" cx="42" cy="42" r="38" stroke="rgba(255,255,255,.22)" stroke-width="5"/><circle id="okc" cx="42" cy="42" r="38" stroke="#fff" stroke-width="5" pathLength="1"/><path id="okp" d="M26 43l11 11 21-23" stroke="#fff" stroke-width="6" pathLength="1"/></svg>
+ <div class="w" id="okm" style="font-family:Plx;font-weight:600;font-size:104px;color:#fff">تم استلام طلبك</div>
+ <div class="w" id="oks" style="font-family:Plx;font-weight:500;font-size:54px;color:#fff">جاري الدفع بشكل آمن…</div>
+</div>
+<div class="a" id="bdg" style="left:0;top:0;width:104px;height:104px;border-radius:50%;background:#0f6b4f;color:#fff;font:600 58px/104px Plx;text-align:center">1</div>
+<canvas id="viv" width="540" height="240"></canvas>
+<canvas id="gl"></canvas>
+<div id="caps"></div>
+<div id="hook"><div class="w" id="h1" style="font-size:232px;color:#fff">موقعك</div><div class="w" id="h2" style="font-size:148px;color:#fff">كم من</div></div>
+<div id="off"><div class="w" id="o1" style="font-size:112px">متجر كامل</div><div class="w gt" id="o2" style="font-size:250px;font-weight:900;line-height:1.2">500</div><div class="w" id="o3" style="font-size:96px">من</div><div class="w" id="o4" style="font-size:112px">درهم</div></div>
+<div id="pill"><svg><rect id="rg0" fill="none" stroke="rgba(28,21,18,.08)" stroke-width="12"/><rect id="rg" fill="none" stroke="url(#gg)" stroke-width="12" stroke-linecap="round" pathLength="100"/><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#ff9a2b"/><stop offset=".5" stop-color="#ff4b2b"/><stop offset="1" stop-color="#e5145f"/></linearGradient></defs></svg>
+ <div id="pin"><span id="qm" class="gt">؟</span><span id="num"><span id="col" style="display:block"></span></span><span id="sl" style="color:#a59d96;font-weight:600">/10</span></div></div>
+<div id="fld"></div><div class="w" id="ft" style="font-family:Plx;font-weight:600;font-size:150px">موقع</div><div class="a" id="car" style="left:0;top:0;width:9px;height:150px;border-radius:4px;background:#ff4b2b"></div>
+<div class="a" id="snd" style="left:0;top:0;width:172px;height:172px;border-radius:50%;background:var(--g);display:grid;place-items:center"><svg width="86" height="86" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></div>
+<div class="w" id="e1" style="font-size:118px">علّق بـ</div><div class="w" id="e2" style="font-size:83px;color:#fff">وأرسل لك التفاصيل</div>
+<div class="rip" id="rip"></div>
+<svg id="cur" viewBox="0 0 48 48"><path d="M10 6l30 14.5-13 4.6L21 39z" fill="#1c1512" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/></svg>
+</div>
+<script src="gsap.min.js"></script><script type="module" src="film.js"></script></body></html>
