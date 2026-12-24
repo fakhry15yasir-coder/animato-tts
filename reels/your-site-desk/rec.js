@@ -1,0 +1,8 @@
+const PH=!!process.env.PHONE;const {chromium}=require('playwright');const fs=require('fs'),VT=require('./vt.js');const [,,out,sel]=process.argv;fs.mkdirSync(out,{recursive:true});
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:PH?{width:393,height:852}:{width:1240,height:720},deviceScaleFactor:PH?2:1.5});p.on('pageerror',e=>console.log('ERR',e.message));
+await p.addInitScript('if(window.top!==window)('+VT.toString()+')()');await p.goto('http://127.0.0.1:8131/demos/_d/'+(PH?'phone':'stage')+'.html',{waitUntil:'load'});await p.waitForTimeout(700);await p.addScriptTag({path:__dirname+'/film.js'});
+await p.evaluate(()=>prep());for(let i=0;i<5;i++){await p.evaluate(()=>step(12));await p.waitForTimeout(80)}
+const fy=await p.evaluate(()=>top_('.film'));await p.evaluate(y=>F.contentWindow.scrollTo(0,y),fy);await p.waitForTimeout(200);await p.evaluate(()=>step(120));await p.evaluate(()=>F.contentWindow.scrollTo(0,0));await p.waitForTimeout(100);await p.evaluate(()=>warm());
+const N=await p.evaluate(()=>window.N);const m=/^(\d+)\/(\d+)$/.exec(sel);let lo=0,hi=N,S=null;if(m){lo=Math.floor(N*(m[1]-1)/m[2]);hi=Math.floor(N*m[1]/m[2])}else{S=new Set(sel.split(',').map(Number));hi=Math.max(...S)+1}
+const C=[];for(let i=0;i<hi;i++){C.push(await p.evaluate(i=>film(i),i));await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));if(i<lo||(S&&!S.has(i)))continue;await p.screenshot({path:`${out}/${String(i).padStart(4,'0')}.jpg`,type:'jpeg',quality:94})}
+if(!m||m[1]==m[2])fs.writeFileSync(out+'/cur.json',JSON.stringify(C));await b.close()})().catch(e=>{console.log(e.message);process.exit(1)})
