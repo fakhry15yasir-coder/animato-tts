@@ -1,0 +1,5 @@
+const {chromium}=require('playwright');const [,,times,out='st',sub='4']=process.argv;const fs=require('fs');fs.mkdirSync(out,{recursive:true});
+(async()=>{const T=times.split(',').map(Number);const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+await Promise.all([0,1,2].map(async w=>{const mine=T.filter((_,i)=>i%3==w);if(!mine.length)return;const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('console',m=>/error|warn/.test(m.type())&&console.log(m.text().slice(0,300)));p.on('pageerror',e=>console.log('ERR',e.message));
+await p.goto('http://127.0.0.1:8124/index.html?sub='+sub);await p.waitForFunction('window.__ready',null,{timeout:60000});
+for(const t of mine){const a=Date.now();const u=await p.evaluate(t=>{renderAt(t);return document.getElementById('gl').toDataURL('image/jpeg',.92)},t);fs.writeFileSync(`${out}/${t.toFixed(2).padStart(5,'0')}.jpg`,Buffer.from(u.split(',')[1],'base64'));if(w==0)console.log(t,Date.now()-a,'ms')}}));await b.close()})()
