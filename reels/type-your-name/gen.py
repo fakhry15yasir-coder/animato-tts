@@ -82,7 +82,7 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#F5F0E8}}
 {V}<div id="sel" class="clip" data-start="{sel:.4f}" data-duration="{dl-sel:.4f}" data-track-index="3"></div>
 <section id="end" class="clip" data-start="{dl:.4f}" data-duration="{DUR-dl:.4f}" data-track-index="2">
 <div id="line"><span id="l1">اكتب اسم محلك</span><span id="l2">في التعليقات</span><span id="l3">ونوريك شكل موقعك</span></div>
-<div id="pill">لأول 20 محل</div>
+<div id="pill">لأول 10 محلات</div>
 <div id="sk"><span id="gh">اسم محلك</span><b style="left:52px;top:84px;width:64px;height:12px;border-radius:6px"></b><b style="left:52px;top:108px;width:44px;height:12px;border-radius:6px"></b><b style="left:112px;top:216px;width:540px;height:540px;border-radius:270px"></b><b style="left:232px;top:810px;width:300px;height:60px;border-radius:30px"></b></div>
 <div id="cur"></div></section>
 <audio id="ma" data-start="0" data-duration="{cut:.4f}" data-track-index="10" src="assets/audio/music-a.wav"></audio>
