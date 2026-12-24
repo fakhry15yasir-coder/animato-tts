@@ -1,0 +1,4 @@
+// node comp.js NEW_outdir N [frames,csv]
+const {chromium}=require('playwright');const fs=require('fs');const[,,out,Ns,csv]=process.argv,N=+Ns;fs.mkdirSync(out);const q=csv?csv.split(',').map(Number):[...Array(150).keys()];
+(async()=>{const b=await chromium.launch();await Promise.all([0,1,2,3].map(async()=>{const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+__dirname+'/c3.html');await p.waitForFunction('window.ok');
+while(q.length){const f=q.shift(),t=f/30,m=(t>2.1&&t<2.9)||(t>3.95&&t<4.4)?8:(t>2.85&&t<3.95)?N:1;const nm=j=>`${out}/${String(f*N+j).padStart(5,'0')}.jpg`;for(let j=0;j<m;j++){const g=N/m;await p.evaluate(([f,s])=>renderAt(f,s),[f,j/m*.55]);await p.screenshot({path:nm(j*g),type:'jpeg',quality:94});for(let k=1;k<g;k++)fs.linkSync(nm(j*g),nm(j*g+k))}}}));await b.close()})()
