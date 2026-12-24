@@ -3,7 +3,7 @@ from lib import *
 from lib import _poly
 from PIL import Image
 import cv2
-SITE='/tmp/claude-0/s/630984714550/scratchpad/sites/demos/batla/assets/';FR=522;s=reset(frames=FR,samples=8);s.cycles.transparent_max_bounces=10
+SITE='/tmp/claude-0/s/630984714550/scratchpad/sites/demos/batla/assets/';FR=522;s=reset(frames=FR,samples=5);s.cycles.transparent_max_bounces=8;s.cycles.max_bounces=3
 U=3/390;H=800*U;Dp=4.2;X=lambda p:(p-195)*U;Z=lambda p:H-p*U;WJ=json.load(open(f'{D}/wall.json'))
 kf=lambda o,p,f,**k:o.keyframe_insert(p,frame=f,**k)
 def hk(d,p,K):  # keyed number on a datablock
