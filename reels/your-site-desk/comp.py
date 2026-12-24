@@ -58,7 +58,7 @@ for i in todo:
     out=bg*(1-al3)+lit; out=1-(1-out)*(1-bloom(lit,12,2)*.12)*(1-bloom(lit,60)*.13)
     if PHD:
         f=(cv2.imread(f"{os.environ['PHFR']}/{i:04d}.jpg").astype(np.float32)/255)**2.2; fh,fw=f.shape[:2]; mp=f.mean((0,1)); mon=np.maximum(mean,.02)**2.2
-        d=np.clip(out[dc],0,1)**2.2; out[dc]=(d*shd+(d+.0012)*glow*mp/np.maximum(mon,.06)*.55)**(1/2.2)
+        pe=0 if i<90 else 1-(1-min(1,(i-89)/9))**4; d=np.clip(out[dc],0,1)**2.2; out[dc]=(d*(1+(shd-1)*pe)+(d+.0012)*glow*pe*mp/np.maximum(mon,.06)*.55)**(1/2.2)
         q4=cv2.getPerspectiveTransform(np.float32([[0,0],[fw,0],[fw,fh],[0,fh]]),pq); sc=cv2.warpPerspective(cv2.GaussianBlur(f,(0,0),.45),q4,(pw,ph),flags=cv2.INTER_LINEAR)*pm
         lay=pM*mon*1.4+pK*PKG*np.float32([.86,.95,1])*(1-.6*pm)+pS*mp*1.7+sc*.93; pbl=cv2.GaussianBlur(cv2.resize(sc,(pw//8,ph//8),interpolation=cv2.INTER_AREA),(0,0),4)
     for im,t0,t1 in((hook,-1,89/30+.07),(cta,13.65,END+1)):
@@ -66,8 +66,8 @@ for i in todo:
         if q>0: A=im[...,3:]*q; hh_,ww_=im.shape[:2]; X_=22 if PHD else 0; Y_=TY-8 if PHD else TY; out[Y_:Y_+hh_,X_:X_+ww_]=out[Y_:Y_+hh_,X_:X_+ww_]*(1-A)+im[...,:3]*A
     sx,sy,rot=shake(t); A=cv2.getRotationMatrix2D((540,960),rot,1.045+.03*t/END); A[0,2]+=sx; A[1,2]+=sy
     out=cv2.warpAffine(out,A,(1080,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
-    if PHD:   # phone is laid in at its own resolution, straight into the finished frame, so its text stays crisp
-        T2=np.vstack([A,[0,0,1]])@np.array([[.5,0,px-.25],[0,.5,py-.25],[0,0,1]]); T8=np.vstack([A,[0,0,1]])@np.array([[4,0,px],[0,4,py],[0,0,1]])
+    if PHD and pe>0:   # phone enters with the site; laid in at its own resolution, straight into the finished frame, so its text stays crisp
+        T2=np.vstack([A,[0,0,1]])@np.array([[.5,0,px-.25],[0,.5,py-.25],[0,0,1]]); T8=np.vstack([A,[0,0,1]])@np.array([[4,0,px],[0,4,py],[0,0,1]]); T2[1,2]+=(1-pe)*900; T8[1,2]+=(1-pe)*900
         l=cv2.warpAffine(lay,T2[:2],(1080,H),flags=cv2.INTER_LINEAR); al=cv2.warpAffine(pa,T2[:2],(1080,H),flags=cv2.INTER_LINEAR)[...,None]; gl=cv2.warpAffine(pbl,T8[:2],(1080,H),flags=cv2.INTER_LINEAR)
         out=np.clip((np.clip(out,0,1)**2.2)*(1-al)+l+gl*.010,0,1)**(1/2.2)
     n=cv2.GaussianBlur(np.random.default_rng(i).normal(0,.014,(H,1080)).astype(np.float32),(0,0),.8)
