@@ -30,5 +30,5 @@ def shape(text,font,tr=0):
         assert i.codepoint!=0,(text,font);p=pathops.Path();gs[order[i.codepoint]].draw(TransformPen(p.getPen(glyphSet=gs),(1/u,0,0,1/u,(x+ps.x_offset)/u,ps.y_offset/u)));x+=ps.x_advance+(tr[i.cluster] if isinstance(tr,tuple) else tr)*u;c,b=segs(p)
         if c:GG.append(c);B.append(b)
     return{'c':GG,'b':[min(b[0] for b in B)/1000,min(b[1] for b in B)/1000,max(b[2] for b in B)/1000,max(b[3] for b in B)/1000]}
-T={'hal':('هالموقع','a800'),'bay':('للبيع','a900'),'e1':('أصمم موقعك','a900'),'e2':('وأبيعه لك جاهز','a900'),'mn':('من','a800'),'300':('300','l900'),'dh':('درهم','a800'),'fs':('Fakhry Studio','l800'),**{'g'+c:(c,'br') for c in 'SPANIH'}}
+T={'w1a':('اطلب','a800'),'w1b':('موقعك','a900'),'w2a':('أبيع','a800'),'w2b':('مواقع','a900'),'w3a':('تبا موقع','a800'),'w3b':('مثله؟','a900'),'hal':('هالموقع','a800'),'bay':('للبيع','a900'),'e1':('أصمم موقعك','a900'),'e2':('وأبيعه لك جاهز','a900'),'mn':('من','a800'),'300':('300','l900'),'dh':('درهم','a800'),'fs':('Fakhry Studio','l800'),**{'g'+c:(c,'br') for c in 'SPANIH'}}
 json.dump({k:shape(*v) for k,v in T.items()},open('glyphs.json','w'));print({k:len(v['c']) for k,v in json.load(open('glyphs.json')).items()})
