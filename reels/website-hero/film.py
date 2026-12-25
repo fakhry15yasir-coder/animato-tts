@@ -45,12 +45,12 @@ def bottle():
     obj(slab('label',.80,.926,.012,.02,.003),'label back',GOLD(),B,(0,-.385,1.37),(R90,0,0)); plane('label art',.79,.915,lb,B,(0,-.398,1.37),(R90,0,0))
     B.rotation_euler.z=math.radians(-18); return B
 _bm={}
-def bubble(t,s=1,mt=None,tm=None,tail='l',size=.62,padx=.66,back=None,h=.98,both=False):
+def bubble(t,s=1,mt=None,tm=None,tail='l',size=.62,padx=.66,back=None,h=.98,both=False,bs=None):
     """chat bubble lying in XY, front = +Z"""
     k=(t,s,tail,size)
     if k not in _bm:
         me,tw,th=text_mesh(t,700,size*s,.03*s,.007*s); w=tw+padx*s
-        if back: w=max(w,text_mesh(back,700,size*s,.03*s,.007*s)[1]+padx*s)
+        if back: w=max(w,text_mesh(back,700,(bs or size)*s,.03*s,.007*s)[1]+padx*s)
         b=slab('bub '+t,w,h*s,.40*s,.34*s,.12*s,'l')
         if tail=='r': b.transform(Matrix.Scale(-1,4,(1,0,0))); b.flip_normals()
         _bm[k]=(b,me,w)
@@ -253,7 +253,7 @@ def E():
     P=phone(sc_=1)
     def fp(t): q=t-q0; u=out(q/.5); return ((0,.35,Z0+.5*math.sin(math.pi*cl(q/.42))),(math.radians(-3),0,math.radians(lerp(6,354,u))+math.radians(4)*math.sin(q*1.3)*u),1)
     bake(P,n0-1,n1+1,fp); K_=.56
-    G=bubble('وموقعك بكم؟',K_,INK(),CREAM(),'l',.62,.7); b2=bubble('من 500 درهم',K_,GREEN(),TINK(),'r',.62,.7,back='وموقعك بكم؟'); b2.parent=G; b2.location=(0,0,-.17*K_); b2.rotation_euler=(0,math.pi,0)
+    PR='من 300 إلى 800 درهم'; G=bubble('وموقعك بكم؟',K_,INK(),CREAM(),'l',.62,.7,back=PR,bs=.54); b2=bubble(PR,K_,GREEN(),TINK(),'r',.54,.7,back='وموقعك بكم؟',bs=.62); b2.parent=G; b2.location=(0,0,-.17*K_); b2.rotation_euler=(0,math.pi,0)
     fl=q0+2*BEAT
     def fn(t):
         u=cl((t-q0-.02)/.18); z=lerp(7.5,2.74,u*u); s=t-q0-.20
@@ -276,6 +276,8 @@ n0,n1={'F':F,'A':A,'B':Bs,'C':C,'D':D,'E':E}[SHOT](); sc.frame_start,sc.frame_en
 if arg('save',''): bpy.ops.file.pack_all() if arg('pack','') else 0; bpy.ops.wm.save_as_mainfile(filepath=f'{HERE}/blend/{SHOT}.blend',compress=True)
 O=arg('out','out'); os.makedirs(O,exist_ok=True); W,K=map(int,arg('w','0/1').split('/')); F=arg('f',f'{n0}:{n1}'); print('RANGE',SHOT,n0,n1)
 fs=[int(x) for x in F.split(',')] if ':' not in F else list(range(*map(int,F.split(':'))))
+CR=arg('crop','')
+if CR: a_,b_=map(float,CR.split(',')); sc.render.use_border=sc.render.use_crop_to_border=True; sc.render.border_min_x,sc.render.border_max_x,sc.render.border_min_y,sc.render.border_max_y=0,1,1-b_,1-a_
 for f in fs[W::K]:
     p=os.path.abspath(f'{O}/{f:04d}.jpg')
     if os.path.exists(p): continue
