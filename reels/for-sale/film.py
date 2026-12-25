@@ -295,7 +295,7 @@ def burst(o,p1,rot,order,out=11,drift=(0,0,0),face=.85,t0=9,back=(48,61),fn=None
         else:R=(rot[0]*w,rot[1]*w,rot[2]*w+bill(f,face)*w)
         z=shake(f,b,.05,.2,.35);return h.lerp(P,w)+Vector((0,-abs(z),0)),R,1
     bake(o,g,0,75);return o
-ring=el(A,'ring',t,lift=.01);burst(ring,(0,-1.3,6.3),(0,0,0),0)
+ring=el(A,'ring',t,lift=.01);burst(ring,(0,-1.3,6.3),(0,0,0),0,t0=11.5) # after the bottle, so it never crosses it
 # bottle with its real 360 spin
 bw=el(A,'bottle',t,lift=.09);bm_=bpy.data.materials['dar-al-oud_bottle'];nt=bm_.node_tree;ti=[n for n in nt.nodes if n.type=='TEX_IMAGE'][0]
 SP=[img(f'{D}/spin/{i:03d}.png') for i in range(1,121)]
@@ -328,7 +328,7 @@ def deepm(o,y,dx,dz,order,face,t0=93,back=121,s=1.):
         w=seg(f,t0+order,t0+11+order,'b')*(1-seg(f,back+order*.7,back+5+order*.7,'i'));fl=.05*math.sin(f*.1+order)*w;return h+Vector((dx*w,y*w,dz*w+fl)),(.38*w*face,0,az(f)*face*w),mix(1,s,w)
     bake(o,g,76,154);return o
 deepm(elm(A,'mark',lift=.02),-.75,0,.45,0,.3,s=1.12);deepm(elm(A,'jar',lift=.05),-2.5,-.25,1.05,1,.9,s=1.75);deepm(elm(A,'p'),-.6,0,.1,2,.4,s=1.15);deepm(elm(A,'btn',.10,.05),-.5,0,-.04,3,.4,s=1.12);deepm(elm(A,'rq',.08),-.5,0,.05,2,.4)
-bake(DUO,lambda f:((mix(2.3,1.42,seg(f,97,109,'o')),-1.42,2.52+15*(1-seg(f,98,109,'i2'))+abs(shake(f,109,.22,.10,.22))),(0,0,mix(1.5,.06,seg(f,97,114,'o'))),.45),76,154)
+bake(DUO,lambda f:((mix(2.3,1.42,seg(f,97,109,'o')),-1.42,2.52+15*(1-seg(f,98,109,'i2'))+(40 if f<97 else 0)+abs(shake(f,109,.22,.10,.22))),(0,0,mix(1.5,.06,seg(f,97,114,'o'))),.45),76,154)
 # ---------- coffee: the word orbits the glass
 A='qahwa-house';t=TW[2]
 def pop(o,y,dx,dz,order,face=.5,t0=149,back=184,s=1.):
@@ -355,7 +355,7 @@ for i in range(3,8):
     if mc:opening(LID[s],H0-4,H0+3)
     for n in(MM['L'][s] if mc else META['L'][s]):
         th={'go':(.14,'#2B120A'),'btn':(.14,'#241c14'),'rq':(.12,'#25D366')}.get(n,(0,None));o=(elm(s,n,.08 if n!='prod' else 0,.05 if n=='btn' and s=='miqat' else None,lift=.03) if mc else el(s,n,t,*th,lift=.05)) if n!='btn' or mc else el(s,n,t,.14,{'milaqa':'#5E0B26','hadaya':'#0F5B42','miqat':'#1E1812','salsal':'#241A12'}[s],{'miqat':.16,'salsal':.18}.get(s))
-        h=Vector(o['home']);am={'prod':2.6,'btn':1.0,'go':1.0,'rq':.7}[n]*(.62 if mc else 1);sc_=(.45 if mc else .10) if n=='prod' else 0
+        h=Vector(o['home']);am={'prod':2.6,'btn':1.0,'go':1.0,'rq':.12 if s in('khatwa','milaqa') else .7}[n]*(.62 if mc else 1);sc_=(.45 if mc else .10) if n=='prod' else 0
         def g(f,h=h,am=am,sc_=sc_,H0=H0):
             x=f-H0;w=0 if x<0 else E['b'](cl(x/6))*math.exp(-max(0,x-6)*.10);return h+Vector((0,-am*w,.12*w)),(0,.10*w*(1 if am>2 else 0),az(f)*.6*w),1+sc_*w
         bake(o,g,H0-6,H0+60)
@@ -411,6 +411,7 @@ gi_=G.new('NodeGroupInput');go=G.new('NodeGroupOutput');mp=G.new('GeometryNodeMe
 L.new(gi_.outputs[0],mp.inputs['Mesh']);L.new(mp.outputs[0],sp.inputs['Geometry']);L.new([o for o in na.outputs if o.enabled][0],cx.inputs[2]);L.new(cx.outputs[0],sp.inputs['Offset']);L.new(sp.outputs[0],ip.inputs['Points']);L.new(oi.outputs['Geometry'],ip.inputs['Instance']);L.new(ip.outputs[0],go.inputs[0]);GR.modifiers.new('g','NODES').node_group=ng
 HT=[(HIT[i],PX[i],SY0,WORLD[i],1.) for i in range(8)]+[(CITY,PX[7],SY0,NIGHT,.8)]
 SMALL=[(t0,x,y) for x,y,t0 in SIGNS]
+NOCLIP=True
 def floor(f):
     h=(JH-.5)*.05;col=np.tile(np.array(hx(WORLD[0])),(NP,1));gl=np.zeros(NP)
     H=HT if f<=CUT+.5 else[(END,0,SY0,WORLD[0],.8)]
@@ -426,6 +427,10 @@ def floor(f):
     for x,y,hh,t0 in PL:
         if f<t0-1 or f>CUT+.5:continue
         hh=hh-(14*seg(f,139,151) if x==PX[1] else 0);m=(np.abs(X-x)<3.22)&(Y>y-1.95)&(Y<y+(3.6 if x==PX[1] else 2.6));h[m]=np.maximum(h[m]*.12+(hh+min(0,rise(f,t0,9 if t0<100 else 6))),h[m]*.5)
+    if f<CUT+.5: # the wave never rises over the sign's lower edge
+        for i_,x in enumerate(PX):
+            if HIT[i_]<=f<CITY+12:
+                d=np.maximum(np.maximum(np.abs(X-x)-1.7,0),np.maximum(np.abs(Y-SY0)-1.2,0));h=np.where(Y<SY0+.5,np.minimum(h,.30+d*1.1),h) if NOCLIP else h
     col=col*(.86+.28*JC[:,None]);AH.data.foreach_set('value',h.astype('f'));AC.data.foreach_set('color',np.c_[col,gl*.8+.06].astype('f').ravel());me.update()
 floor.me=me
 PL+=[(PX[MAIN.index(s_)],0.,h_,HIT[MAIN.index(s_)]-3) for s_,h_ in MACS.items()]
@@ -469,6 +474,8 @@ def setup(f):
     far=kf(f,[(CITY-2,(26,60)),(330,(84,118))]) if f<=CUT+.5 else(26,60);mr.inputs[1].default_value,mr.inputs[2].default_value=far
     for o in LT:o.data.energy=o.data['e']*e
     ti.image=SP[spin_idx(f)];cd_.dof.focus_distance=focus(f);cd_.dof.aperture_fstop=kf(f,[(0,3.2),(CITY,3.2),(320,1.2)]) if f<CUT+.5 else 4.
+    gl_=max([seg(f,a-1,a+1)*(1-seg(f,b-3,b)) for a,b in list(zip(LEAP,HIT))[1:4]]+[seg(f,463,465)*(1-seg(f,472,476))])   # matte while it spins: no pink flash
+    I_=RED.node_tree.nodes['Principled BSDF'].inputs;I_['Coat Weight'].default_value=mix(.55,.03,gl_);I_['Specular IOR Level'].default_value=mix(.5,.08,gl_);I_['Roughness'].default_value=mix(.24,.5,gl_)
     k=seg(f,349,CUT,'s') if f<=CUT+.5 else 0   # the sign keeps its brightness while it covers the lens
     for m_,e0,e1 in((RED,.0001,.55),(CREAM,.22,.75),(bpy.data.materials['yel'],.3,.75)):m_.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=mix(e0,e1,k)
     for r,(a,b_) in VIS:

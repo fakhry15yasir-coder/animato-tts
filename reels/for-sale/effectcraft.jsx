@@ -14,7 +14,7 @@ for(var i=0;i<HITS.length;i++){
   var s=c.layers.addSolid(hex('#FFE7C2'),'flash'+i,W,H,1);s.blendingMode=BlendingMode.ADD;s.inPoint=t/FPS;s.outPoint=(t+6)/FPS;
   tr(s,'ADBE Opacity').setValuesAtTimes([t/FPS,(t+1)/FPS,(t+5)/FPS],[big?9:5,big?4:2,0]);
   // خطوط شرار تطلع من مكان الضربة
-  var l=c.layers.addShape();l.name='sparks'+i;l.blendingMode=BlendingMode.ADD;l.inPoint=t/FPS;l.outPoint=Math.min(N/FPS,(t+13)/FPS);tr(l,'ADBE Position').setValue([x,y]);
+  var l=c.layers.addShape();l.name='sparks'+i;l.inPoint=t/FPS;l.outPoint=Math.min(N/FPS,(t+13)/FPS);tr(l,'ADBE Position').setValue([x,y]);tr(l,'ADBE Opacity').setValuesAtTimes([t/FPS,(t+(big?5:3))/FPS,(t+(big?9:7))/FPS],[100,100,0]);
   for(var k=0;k<n;k++){
     var side=k%2,a=side?Math.PI*(1.01+.17*rnd(k+i*31)):Math.PI*(1.82+.17*rnd(k+i*31)),r0=(big?190:170)+60*rnd(k*3+i),r1=r0+(big?330:220)*(.4+.75*rnd(k*7+i*5)),ca=Math.cos(a),sa=Math.sin(a)*.85;
     var G=l.property('ADBE Root Vectors Group').addProperty('ADBE Vector Group').property('ADBE Vectors Group');
@@ -23,6 +23,6 @@ for(var i=0;i<HITS.length;i++){
     var T=G.addProperty('ADBE Vector Filter - Trim'),d=2*rnd(k*11+i);
     T.property('ADBE Vector Trim Start').setValuesAtTimes([(t+d)/FPS,(t+3+d)/FPS,(t+10+d)/FPS],[0,38,100]);
     T.property('ADBE Vector Trim End').setValuesAtTimes([(t+d)/FPS,(t+3+d)/FPS,(t+8+d)/FPS],[0,82,100]);
-    var q=G.addProperty('ADBE Vector Graphic - Stroke');q.property('ADBE Vector Stroke Color').setValue(hex(k%3?'#FFC873':'#FFF1D8').concat([1]));q.property('ADBE Vector Stroke Width').setValue(big?2+2.5*rnd(k*5):1.5+2*rnd(k*5));q.property('ADBE Vector Stroke Line Cap').setValue(2);
+    var q=G.addProperty('ADBE Vector Graphic - Stroke');q.property('ADBE Vector Stroke Color').setValue(hex(k%3?'#FFB731':'#FFDB8A').concat([1]));q.property('ADBE Vector Stroke Width').setValue(big?2+2.5*rnd(k*5):1.5+2*rnd(k*5));q.property('ADBE Vector Stroke Line Cap').setValue(2);
   }
 }
